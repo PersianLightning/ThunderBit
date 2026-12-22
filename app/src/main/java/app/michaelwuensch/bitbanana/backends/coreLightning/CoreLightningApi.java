@@ -69,16 +69,22 @@ import com.github.ElementsProject.lightning.cln.TlvStream;
 import com.github.ElementsProject.lightning.cln.WaitsendpayRequest;
 import com.github.ElementsProject.lightning.cln.WithdrawRequest;
 import com.github.ElementsProject.lightning.cln.XpayRequest;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 import app.michaelwuensch.bitbanana.R;
 import app.michaelwuensch.bitbanana.backendConfigs.BackendConfig;
 import app.michaelwuensch.bitbanana.backends.Api;
+import app.michaelwuensch.bitbanana.backends.BackendManager;
 import app.michaelwuensch.bitbanana.backends.coreLightning.connection.CoreLightningConnection;
+import app.michaelwuensch.bitbanana.backends.coreLightning.connection.CoreLightningRestClient;
 import app.michaelwuensch.bitbanana.backends.coreLightning.services.CoreLightningNodeService;
 import app.michaelwuensch.bitbanana.baseClasses.App;
 import app.michaelwuensch.bitbanana.models.BBLogItem;
@@ -119,6 +125,7 @@ import app.michaelwuensch.bitbanana.models.SignMessageResponse;
 import app.michaelwuensch.bitbanana.models.TimestampedMessage;
 import app.michaelwuensch.bitbanana.models.Utxo;
 import app.michaelwuensch.bitbanana.models.VerifyMessageResponse;
+import app.michaelwuensch.bitbanana.models.Watchtower;
 import app.michaelwuensch.bitbanana.util.ApiUtil;
 import app.michaelwuensch.bitbanana.util.BBLog;
 import app.michaelwuensch.bitbanana.util.InvoiceUtil;
@@ -1632,6 +1639,238 @@ public class CoreLightningApi extends Api {
                 })
                 .doOnSuccess(response -> BBLog.d(LOG_TAG, "getFeeEstimates success."))
                 .doOnError(throwable -> BBLog.w(LOG_TAG, "getFeeEstimates failed: " + throwable.fillInStackTrace()));
+    }
+
+    @Override
+    public Single<List<Watchtower>> listWatchtowers() {
+        BBLog.d(LOG_TAG, "listWatchtowers called.");
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "listtowers", new JsonObject())
+                .map(CoreLightningApi::parseTeosListTowersResponse)
+                .doOnSuccess(response -> BBLog.d(LOG_TAG, "listWatchtowers success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "listWatchtowers failed: " + throwable.getMessage()));
+    }
+
+    @Override
+    public Single<Watchtower> getWatchtower(String pubKey) {
+        BBLog.d(LOG_TAG, "getWatchtower called.");
+        JsonObject params = new JsonObject();
+        params.addProperty("tower_id", pubKey);
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "gettowerinfo", params)
+                .map(element -> {
+                    if (element == null || !element.isJsonObject()) {
+                        throw new RuntimeException("Invalid gettowerinfo response.");
+                    }
+                    return parseTeosTowerInfo(pubKey, element.getAsJsonObject(), true);
+                })
+                .doOnSuccess(response -> BBLog.d(LOG_TAG, "getWatchtower success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "getWatchtower failed: " + throwable.getMessage()));
+    }
+
+    @Override
+    public Completable addWatchtower(String pubKey, String address) {
+        BBLog.d(LOG_TAG, "addWatchtower called.");
+        JsonObject params = buildTeosRegisterTowerParams(pubKey, address);
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "registertower", params)
+                .ignoreElement()
+                .doOnComplete(() -> BBLog.d(LOG_TAG, "addWatchtower success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "addWatchtower failed: " + throwable.getMessage()));
+    }
+
+    @Override
+    public Completable removeWatchtower(String pubKey) {
+        BBLog.d(LOG_TAG, "removeWatchtower called.");
+        JsonObject params = new JsonObject();
+        params.addProperty("tower_id", pubKey);
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "abandontower", params)
+                .ignoreElement()
+                .doOnComplete(() -> BBLog.d(LOG_TAG, "removeWatchtower success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "removeWatchtower failed: " + throwable.getMessage()));
+    }
+
+    @Override
+    public Single<String> pingWatchtower(String pubKey) {
+        BBLog.d(LOG_TAG, "pingWatchtower called.");
+        JsonObject params = new JsonObject();
+        params.addProperty("tower_id", pubKey);
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "pingtower", params)
+                .map(CoreLightningApi::extractTeosMessage)
+                .doOnSuccess(response -> BBLog.d(LOG_TAG, "pingWatchtower success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "pingWatchtower failed: " + throwable.getMessage()));
+    }
+
+    @Override
+    public Single<String> retryWatchtower(String pubKey) {
+        BBLog.d(LOG_TAG, "retryWatchtower called.");
+        JsonObject params = new JsonObject();
+        params.addProperty("tower_id", pubKey);
+        return CoreLightningRestClient.callRpc(BackendManager.getCurrentBackendConfig(), "retrytower", params)
+                .map(CoreLightningApi::extractTeosMessage)
+                .doOnSuccess(response -> BBLog.d(LOG_TAG, "retryWatchtower success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "retryWatchtower failed: " + throwable.getMessage()));
+    }
+
+    static List<Watchtower> parseTeosListTowersResponse(JsonElement element) {
+        if (element == null || !element.isJsonObject()) {
+            return Collections.emptyList();
+        }
+        List<Watchtower> watchtowers = new ArrayList<>();
+        for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject().entrySet()) {
+            if (entry.getValue() != null && entry.getValue().isJsonObject()) {
+                watchtowers.add(parseTeosTowerInfo(entry.getKey(), entry.getValue().getAsJsonObject(), false));
+            }
+        }
+        return watchtowers;
+    }
+
+    static Watchtower parseTeosTowerInfo(String pubKey, JsonObject towerObj, boolean isFullInfo) {
+        String netAddr = getJsonString(towerObj, "net_addr");
+        String displayAddr = stripHttpSchemeAndTrailingSlash(netAddr);
+        List<String> addresses = Collections.singletonList(displayAddr);
+
+        String status = getJsonString(towerObj, "status");
+        boolean isActive = "reachable".equalsIgnoreCase(status);
+        long availableSlots = getJsonLong(towerObj, "available_slots");
+        long subscriptionStart = getJsonLong(towerObj, "subscription_start");
+        long subscriptionExpiry = getJsonLong(towerObj, "subscription_expiry");
+
+        int appointmentsCount = -1;
+        if (isFullInfo) {
+            appointmentsCount = 0;
+            if (towerObj.has("appointments") && !towerObj.get("appointments").isJsonNull()) {
+                JsonElement appts = towerObj.get("appointments");
+                if (appts.isJsonObject()) {
+                    appointmentsCount = appts.getAsJsonObject().size();
+                } else if (appts.isJsonArray()) {
+                    appointmentsCount = appts.getAsJsonArray().size();
+                }
+            }
+        }
+
+        int pendingCount = getJsonArraySize(towerObj, "pending_appointments");
+        int invalidCount = getJsonArraySize(towerObj, "invalid_appointments");
+        boolean hasMisbehavingProof = towerObj.has("misbehaving_proof") && !towerObj.get("misbehaving_proof").isJsonNull();
+
+        return Watchtower.newBuilder()
+                .setPubKey(pubKey)
+                .setAddresses(addresses)
+                .setIsActive(isActive)
+                .setSessions(Collections.emptyList())
+                .setIsTeos(true)
+                .setTeosStatus(status)
+                .setAvailableSlots(availableSlots)
+                .setSubscriptionStart(subscriptionStart)
+                .setSubscriptionExpiry(subscriptionExpiry)
+                .setAppointmentsCount(appointmentsCount)
+                .setPendingAppointmentsCount(pendingCount)
+                .setInvalidAppointmentsCount(invalidCount)
+                .setHasMisbehavingProof(hasMisbehavingProof)
+                .build();
+    }
+
+    static JsonObject buildTeosRegisterTowerParams(String pubKey, String address) {
+        JsonObject params = new JsonObject();
+        params.addProperty("tower_id", pubKey);
+
+        String cleaned = stripHttpSchemeAndTrailingSlash(address);
+        String host = cleaned;
+        Integer port = null;
+
+        if (cleaned.startsWith("[")) {
+            int closeBracket = cleaned.indexOf(']');
+            if (closeBracket > 1) {
+                host = cleaned.substring(1, closeBracket);
+                if (closeBracket + 2 < cleaned.length() && cleaned.charAt(closeBracket + 1) == ':') {
+                    port = parsePort(cleaned.substring(closeBracket + 2));
+                }
+            }
+        } else {
+            int firstColon = cleaned.indexOf(':');
+            int lastColon = cleaned.lastIndexOf(':');
+            if (firstColon > 0 && firstColon == lastColon) {
+                host = cleaned.substring(0, lastColon);
+                port = parsePort(cleaned.substring(lastColon + 1));
+            }
+        }
+
+        params.addProperty("host", host);
+        if (port != null) {
+            params.addProperty("port", port);
+        }
+        return params;
+    }
+
+    static String extractTeosMessage(JsonElement element) {
+        if (element == null || element.isJsonNull()) {
+            return "";
+        }
+        if (element.isJsonPrimitive()) {
+            return element.getAsString();
+        }
+        if (element.isJsonObject()) {
+            JsonObject obj = element.getAsJsonObject();
+            if (obj.has("result") && obj.get("result").isJsonPrimitive()) {
+                return obj.get("result").getAsString();
+            }
+            if (obj.has("message") && obj.get("message").isJsonPrimitive()) {
+                return obj.get("message").getAsString();
+            }
+        }
+        return element.toString();
+    }
+
+    private static String stripHttpSchemeAndTrailingSlash(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String result = raw.trim();
+        String lower = result.toLowerCase(Locale.ROOT);
+        if (lower.startsWith("http://")) {
+            result = result.substring("http://".length());
+        } else if (lower.startsWith("https://")) {
+            result = result.substring("https://".length());
+        }
+        while (result.endsWith("/")) {
+            result = result.substring(0, result.length() - 1);
+        }
+        return result;
+    }
+
+    private static Integer parsePort(String rawPort) {
+        if (rawPort == null || rawPort.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            int p = Integer.parseInt(rawPort.trim());
+            if (p > 0 && p <= 65535) {
+                return p;
+            }
+        } catch (NumberFormatException ignored) {
+        }
+        return null;
+    }
+
+    private static String getJsonString(JsonObject obj, String key) {
+        if (obj.has(key) && !obj.get(key).isJsonNull()) {
+            return obj.get(key).getAsString();
+        }
+        return "";
+    }
+
+    private static long getJsonLong(JsonObject obj, String key) {
+        if (obj.has(key) && !obj.get(key).isJsonNull()) {
+            try {
+                return obj.get(key).getAsLong();
+            } catch (Exception ignored) {
+            }
+        }
+        return 0L;
+    }
+
+    private static int getJsonArraySize(JsonObject obj, String key) {
+        if (obj.has(key) && obj.get(key).isJsonArray()) {
+            return obj.get(key).getAsJsonArray().size();
+        }
+        return 0;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package app.michaelwuensch.bitbanana.listViews.watchtowerSessions;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -8,6 +9,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.menu.MenuBuilder;
@@ -22,6 +24,8 @@ import java.util.concurrent.TimeUnit;
 import app.michaelwuensch.bitbanana.R;
 import app.michaelwuensch.bitbanana.backends.BackendManager;
 import app.michaelwuensch.bitbanana.baseClasses.BaseAppCompatActivity;
+import app.michaelwuensch.bitbanana.customView.BBButton;
+import app.michaelwuensch.bitbanana.customView.BBInfoLineView;
 import app.michaelwuensch.bitbanana.listViews.contacts.ScanContactActivity;
 import app.michaelwuensch.bitbanana.listViews.watchtowerSessions.itemDetails.SessionDetailBSDFragment;
 import app.michaelwuensch.bitbanana.listViews.watchtowerSessions.items.WatchtowerSessionListItem;
@@ -60,6 +64,17 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
     private Menu mMenu;
     private List<WatchtowerSessionListItem> mSessionItems;
     private TextView mTvSessionsHeading;
+    private View mSessionsContainer;
+    private View mTeosDetailsContainer;
+    private BBInfoLineView mTeosAvailableSlots;
+    private BBInfoLineView mTeosSubscriptionStart;
+    private BBInfoLineView mTeosSubscriptionExpiry;
+    private BBInfoLineView mTeosAcceptedAppointments;
+    private BBInfoLineView mTeosPendingAppointments;
+    private BBInfoLineView mTeosInvalidAppointments;
+    private TextView mTeosMisbehavingWarning;
+    private BBButton mTeosPingButton;
+    private BBButton mTeosRetryButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +88,20 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
         mTVAddress = findViewById(R.id.remoteAddress);
         mIvAddressCopyIcon = findViewById(R.id.remoteAddressCopyIcon);
         mTvSessionsHeading = findViewById(R.id.sessionsHeading);
+        mSessionsContainer = findViewById(R.id.sessionsContainer);
+        mTeosDetailsContainer = findViewById(R.id.teosDetailsContainer);
+        mTeosAvailableSlots = findViewById(R.id.teosAvailableSlots);
+        mTeosSubscriptionStart = findViewById(R.id.teosSubscriptionStart);
+        mTeosSubscriptionExpiry = findViewById(R.id.teosSubscriptionExpiry);
+        mTeosAcceptedAppointments = findViewById(R.id.teosAcceptedAppointments);
+        mTeosPendingAppointments = findViewById(R.id.teosPendingAppointments);
+        mTeosInvalidAppointments = findViewById(R.id.teosInvalidAppointments);
+        mTeosMisbehavingWarning = findViewById(R.id.teosMisbehavingWarning);
+        mTeosPingButton = findViewById(R.id.teosPingButton);
+        mTeosRetryButton = findViewById(R.id.teosRetryButton);
+
+        mTeosPingButton.setOnClickListener(v -> pingTeosWatchtower());
+        mTeosRetryButton.setOnClickListener(v -> retryTeosWatchtower());
 
         mCompositeDisposable = new CompositeDisposable();
 
@@ -95,7 +124,12 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
         mRecyclerView.setAdapter(mAdapter);
 
 
-        bindWatchtower(mWatchtower);
+        if (mWatchtower != null) {
+            bindWatchtower(mWatchtower);
+            if (mWatchtower.isTeos() && mWatchtower.getAppointmentsCount() < 0) {
+                reloadWatchtowerInfo();
+            }
+        }
     }
 
     private void bindWatchtower(Watchtower watchtower) {
@@ -103,7 +137,9 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
 
         updateMenuVisibilities();
 
-        if (watchtower.getIsActive()) {
+        if (watchtower.isTeos()) {
+            bindTeosStatus(watchtower);
+        } else if (watchtower.getIsActive()) {
             mIvState.setImageDrawable(AppCompatResources.getDrawable(WatchtowerDetailsActivity.this, R.drawable.outline_visibility_24));
             mTvState.setText(R.string.active);
             mTvState.setTextColor(getResources().getColor(R.color.green));
@@ -116,10 +152,99 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
         ////// General section
         mTvPubkey.setText(watchtower.getPubKey());
         mIvPubkeyCopyIcon.setOnClickListener(view1 -> ClipBoardUtil.copyToClipboard(WatchtowerDetailsActivity.this, "WatchtowerPubKey", watchtower.getPubKey()));
-        mTVAddress.setText(watchtower.getAddress().get(0));
-        mIvAddressCopyIcon.setOnClickListener(view1 -> ClipBoardUtil.copyToClipboard(WatchtowerDetailsActivity.this, "WatchtowerAddress", watchtower.getAddress().get(0)));
 
-        updateSessionsDisplayList();
+        String address = getFirstAddress(watchtower);
+        mTVAddress.setText(address);
+        mIvAddressCopyIcon.setVisibility(address.isEmpty() ? View.GONE : View.VISIBLE);
+        mIvAddressCopyIcon.setOnClickListener(view1 -> {
+            if (!address.isEmpty()) {
+                ClipBoardUtil.copyToClipboard(WatchtowerDetailsActivity.this, "WatchtowerAddress", address);
+            }
+        });
+
+        if (watchtower.isTeos()) {
+            mTvSessionsHeading.setVisibility(View.GONE);
+            mSessionsContainer.setVisibility(View.GONE);
+            mTeosDetailsContainer.setVisibility(View.VISIBLE);
+            bindTeosDetails(watchtower);
+        } else {
+            mTvSessionsHeading.setVisibility(View.VISIBLE);
+            mSessionsContainer.setVisibility(View.VISIBLE);
+            mTeosDetailsContainer.setVisibility(View.GONE);
+            updateSessionsDisplayList();
+        }
+    }
+
+    private void bindTeosStatus(Watchtower watchtower) {
+        String status = watchtower.getTeosStatus() != null ? watchtower.getTeosStatus() : "";
+        switch (status) {
+            case "reachable":
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_24));
+                mTvState.setText(R.string.teos_status_reachable);
+                mTvState.setTextColor(getResources().getColor(R.color.green));
+                break;
+            case "temporary_unreachable":
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_off_24));
+                mTvState.setText(R.string.teos_status_temporary_unreachable);
+                mTvState.setTextColor(getResources().getColor(R.color.banana_yellow));
+                break;
+            case "unreachable":
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_off_24));
+                mTvState.setText(R.string.teos_status_unreachable);
+                mTvState.setTextColor(getResources().getColor(R.color.red));
+                break;
+            case "subscription_error":
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_off_24));
+                mTvState.setText(R.string.teos_status_subscription_error);
+                mTvState.setTextColor(getResources().getColor(R.color.red));
+                break;
+            case "misbehaving":
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_off_24));
+                mTvState.setText(R.string.teos_status_misbehaving);
+                mTvState.setTextColor(getResources().getColor(R.color.red));
+                break;
+            default:
+                mIvState.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.outline_visibility_off_24));
+                mTvState.setText(status.isEmpty() ? getString(R.string.inactive) : status);
+                mTvState.setTextColor(getResources().getColor(R.color.red));
+                break;
+        }
+    }
+
+    private void bindTeosDetails(Watchtower watchtower) {
+        mTeosAvailableSlots.setData(String.valueOf(watchtower.getAvailableSlots()));
+        mTeosSubscriptionStart.setData(String.valueOf(watchtower.getSubscriptionStart()));
+
+        long expiry = watchtower.getSubscriptionExpiry();
+        String expiryText = String.valueOf(expiry);
+        if (expiry > 0 && Wallet.getInstance().getCurrentNodeInfo() != null && Wallet.getInstance().getCurrentNodeInfo().getBlockHeight() > 0) {
+            long remaining = expiry - Wallet.getInstance().getCurrentNodeInfo().getBlockHeight();
+            if (remaining > 0) {
+                expiryText = expiry + " (" + getString(R.string.teos_blocks_remaining, remaining) + ")";
+            } else {
+                expiryText = expiry + " (" + getString(R.string.teos_subscription_expired) + ")";
+            }
+        }
+        mTeosSubscriptionExpiry.setData(expiryText);
+
+        if (watchtower.getAppointmentsCount() >= 0) {
+            mTeosAcceptedAppointments.setVisibility(View.VISIBLE);
+            mTeosAcceptedAppointments.setData(String.valueOf(watchtower.getAppointmentsCount()));
+        } else {
+            mTeosAcceptedAppointments.setVisibility(View.GONE);
+        }
+
+        mTeosPendingAppointments.setData(String.valueOf(watchtower.getPendingAppointmentsCount()));
+        mTeosInvalidAppointments.setData(String.valueOf(watchtower.getInvalidAppointmentsCount()));
+        mTeosMisbehavingWarning.setVisibility(watchtower.hasMisbehavingProof() ? View.VISIBLE : View.GONE);
+        mTeosRetryButton.setVisibility(watchtower.isTeosRetryable() ? View.VISIBLE : View.GONE);
+    }
+
+    private static String getFirstAddress(Watchtower watchtower) {
+        if (watchtower != null && watchtower.getAddress() != null && !watchtower.getAddress().isEmpty() && watchtower.getAddress().get(0) != null) {
+            return watchtower.getAddress().get(0);
+        }
+        return "";
     }
 
     private void updateSessionsDisplayList() {
@@ -206,7 +331,7 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
     }
 
     private void reactivateWatchtower() {
-        mCompositeDisposable.add(BackendManager.api().addWatchtower(mWatchtower.getPubKey(), mWatchtower.getAddress().get(0))
+        mCompositeDisposable.add(BackendManager.api().addWatchtower(mWatchtower.getPubKey(), getFirstAddress(mWatchtower))
                 .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
                 .subscribe(() -> {
                     BBLog.d(LOG_TAG, "Successfully added watchtower.");
@@ -217,7 +342,56 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
                 }));
     }
 
+    private void pingTeosWatchtower() {
+        mTeosPingButton.setEnabled(false);
+        mCompositeDisposable.add(BackendManager.api().pingWatchtower(mWatchtower.getPubKey())
+                .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
+                .subscribe(response -> {
+                    mTeosPingButton.setEnabled(true);
+                    String msg = (response != null && !response.trim().isEmpty())
+                            ? response
+                            : getString(R.string.teos_status_reachable);
+                    Toast.makeText(WatchtowerDetailsActivity.this, msg, Toast.LENGTH_LONG).show();
+                    reloadWatchtowerInfo();
+                }, throwable -> {
+                    mTeosPingButton.setEnabled(true);
+                    BBLog.e(LOG_TAG, "Error pinging watchtower: " + throwable.getMessage());
+                    showError(throwable.getMessage(), RefConstants.ERROR_DURATION_MEDIUM);
+                    reloadWatchtowerInfo();
+                }));
+    }
+
+    private void retryTeosWatchtower() {
+        mTeosRetryButton.setEnabled(false);
+        mCompositeDisposable.add(BackendManager.api().retryWatchtower(mWatchtower.getPubKey())
+                .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
+                .subscribe(response -> {
+                    mTeosRetryButton.setEnabled(true);
+                    String msg = (response != null && !response.trim().isEmpty())
+                            ? response
+                            : getString(R.string.teos_retry_pending);
+                    Toast.makeText(WatchtowerDetailsActivity.this, msg, Toast.LENGTH_LONG).show();
+                    reloadWatchtowerInfo();
+                }, throwable -> {
+                    mTeosRetryButton.setEnabled(true);
+                    BBLog.e(LOG_TAG, "Error retrying watchtower: " + throwable.getMessage());
+                    showError(throwable.getMessage(), RefConstants.ERROR_DURATION_MEDIUM);
+                    reloadWatchtowerInfo();
+                }));
+    }
+
     private void removeWatchtower() {
+        if (mWatchtower.isTeos()) {
+            new AlertDialog.Builder(WatchtowerDetailsActivity.this)
+                    .setTitle(R.string.teos_abandon_tower)
+                    .setMessage(R.string.teos_abandon_tower_confirm)
+                    .setCancelable(true)
+                    .setPositiveButton(R.string.teos_abandon_tower, (dialog, whichButton) -> removeWatchtowerPart2())
+                    .setNegativeButton(R.string.cancel, (dialog, whichButton) -> {
+                    })
+                    .show();
+            return;
+        }
         if (mWatchtower.hasNonExhaustedSessions())
             new UserGuardian(WatchtowerDetailsActivity.this, new UserGuardian.OnGuardianConfirmedListener() {
                 @Override
@@ -240,7 +414,8 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
                 .subscribe(() -> {
                     BBLog.d(LOG_TAG, "Successfully removed watchtower.");
                     Intent intentRemoveWatchtower = new Intent();
-                    intentRemoveWatchtower.putExtra(ScanContactActivity.EXTRA_NODE_URI, LightningNodeUriParser.parseNodeUri(mWatchtower.getPubKey() + "@" + mWatchtower.getAddress()));
+                    String address = getFirstAddress(mWatchtower);
+                    intentRemoveWatchtower.putExtra(ScanContactActivity.EXTRA_NODE_URI, LightningNodeUriParser.parseNodeUri(mWatchtower.getPubKey() + "@" + address));
                     setResult(RESPONSE_CODE_REMOVE_WATCHTOWER, intentRemoveWatchtower);
                     finish();
                 }, throwable -> {
@@ -264,8 +439,15 @@ public class WatchtowerDetailsActivity extends BaseAppCompatActivity implements 
 
     private void updateMenuVisibilities() {
         if (mMenu != null && mWatchtower != null) {
-            mMenu.findItem(R.id.action_deactivate).setVisible(mWatchtower.getIsActive());
-            mMenu.findItem(R.id.action_reactivate).setVisible(!mWatchtower.getIsActive());
+            if (mWatchtower.isTeos()) {
+                mMenu.findItem(R.id.action_deactivate).setVisible(false);
+                mMenu.findItem(R.id.action_reactivate).setVisible(false);
+                mMenu.findItem(R.id.action_remove).setTitle(R.string.teos_abandon_tower);
+            } else {
+                mMenu.findItem(R.id.action_deactivate).setVisible(mWatchtower.getIsActive());
+                mMenu.findItem(R.id.action_reactivate).setVisible(!mWatchtower.getIsActive());
+                mMenu.findItem(R.id.action_remove).setTitle(R.string.remove);
+            }
         }
     }
 

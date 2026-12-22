@@ -25,10 +25,13 @@ import androidx.appcompat.widget.SwitchCompat;
 import com.google.common.io.BaseEncoding;
 import com.google.gson.Gson;
 
+import java.util.Locale;
+
 import app.michaelwuensch.bitbanana.R;
 import app.michaelwuensch.bitbanana.backendConfigs.BackendConfig;
 import app.michaelwuensch.bitbanana.backendConfigs.BackendConfigsManager;
 import app.michaelwuensch.bitbanana.backendConfigs.nostrWalletConnect.NostrWalletConnectUrlParser;
+import app.michaelwuensch.bitbanana.backends.coreLightning.connection.CoreLightningRestClient;
 import app.michaelwuensch.bitbanana.baseClasses.BaseAppCompatActivity;
 import app.michaelwuensch.bitbanana.connection.vpn.VPNUtil;
 import app.michaelwuensch.bitbanana.customView.BBButton;
@@ -73,8 +76,13 @@ public class ManualSetup extends BaseAppCompatActivity {
     private View mSpTypeLayout;
     private Spinner mSpType;
     private View mVerifyCertVisibilityLayout;
+    private View mClnRestSectionLayout;
+    private BBInputFieldView mEtClnRestUrl;
+    private BBInputFieldView mEtClnRestRune;
+    private SwitchCompat mSwClnRestVerify;
     private boolean mHasTorRelay;
     private boolean mHostIsTor;
+    private boolean mHideClnRestVerify;
 
     private int mPreviousSpinnerPosition = 0;
 
@@ -111,9 +119,15 @@ public class ManualSetup extends BaseAppCompatActivity {
         mSpTypeLayout = findViewById(R.id.typeSpinnerLayout);
         mSpType = findViewById(R.id.typeSpinner);
         mVerifyCertVisibilityLayout = findViewById(R.id.verifyCertVisibilityLayout);
+        mClnRestSectionLayout = findViewById(R.id.clnRestSectionLayout);
+        mEtClnRestUrl = findViewById(R.id.inputClnRestUrl);
+        mEtClnRestRune = findViewById(R.id.inputClnRestRune);
+        mSwClnRestVerify = findViewById(R.id.clnRestVerifyCertSwitch);
 
         mEtName.setSingleLine(true);
         mEtHost.setSingleLine(true);
+        mEtClnRestUrl.setSingleLine(true);
+        mEtClnRestUrl.getEditText().setHint("https://host:3010");
         mEtPort.getEditText().setFilters(new InputFilter[]{new InputFilterPortRange()});
         mEtPort.setInputType(InputType.TYPE_CLASS_NUMBER);
         mEtPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -143,6 +157,7 @@ public class ManualSetup extends BaseAppCompatActivity {
                         mVpnAutomationLayout.setVisibility(View.VISIBLE);
                         mSwTor.setVisibility(View.VISIBLE);
                         mVerifyCertVisibilityLayout.setVisibility(View.VISIBLE);
+                        mClnRestSectionLayout.setVisibility(View.GONE);
                         mPreviousSpinnerPosition = 0;
                         break;
                     case 1:
@@ -159,6 +174,7 @@ public class ManualSetup extends BaseAppCompatActivity {
                         mVpnAutomationLayout.setVisibility(View.VISIBLE);
                         mSwTor.setVisibility(View.VISIBLE);
                         mVerifyCertVisibilityLayout.setVisibility(View.VISIBLE);
+                        mClnRestSectionLayout.setVisibility(View.VISIBLE);
                         mPreviousSpinnerPosition = 1;
                         break;
                     case 2:
@@ -175,6 +191,7 @@ public class ManualSetup extends BaseAppCompatActivity {
                         mVpnAutomationLayout.setVisibility(View.VISIBLE);
                         mSwTor.setVisibility(View.VISIBLE);
                         mVerifyCertVisibilityLayout.setVisibility(View.GONE);
+                        mClnRestSectionLayout.setVisibility(View.GONE);
                         mPreviousSpinnerPosition = 2;
                         break;
                     case 3:
@@ -195,6 +212,7 @@ public class ManualSetup extends BaseAppCompatActivity {
                             mVpnAutomationLayout.setVisibility(View.VISIBLE);
                             mSwTor.setVisibility(View.VISIBLE);
                             mVerifyCertVisibilityLayout.setVisibility(View.GONE);
+                            mClnRestSectionLayout.setVisibility(View.GONE);
 
                             mEtFullConnectString.setDescription("Nostr Wallet Connect URL");
                             mEtFullConnectString.getEditText().setHint("nostr+walletconnect://");
@@ -247,6 +265,9 @@ public class ManualSetup extends BaseAppCompatActivity {
             }
             mEtUser.setValue(BackendConfig.getUser());
             mEtPassword.setValue(BackendConfig.getPassword());
+            mEtClnRestUrl.setValue(BackendConfig.getClnRestUrl());
+            mEtClnRestRune.setValue(BackendConfig.getClnRestRune());
+            mSwClnRestVerify.setChecked(BackendConfig.getClnRestVerifyCertificate());
 
             // Delay is necessary to hide the Type Spinner. Without set selection function doesn't work.
             new Handler().postDelayed(new Runnable() {
@@ -261,6 +282,7 @@ public class ManualSetup extends BaseAppCompatActivity {
             mSpType.setSelection(0);
             // Certificate verification is enabled by default.
             mSwVerify.setChecked(true);
+            mSwClnRestVerify.setChecked(true);
         }
 
         // A Tor relay can only be reached using Tor. Therefore we enable Tor as soon as a Tor relay gets entered.
@@ -334,6 +356,49 @@ public class ManualSetup extends BaseAppCompatActivity {
             }
         });
 
+        mHideClnRestVerify = shouldHideClnRestVerifySwitch(mEtClnRestUrl.getData());
+        mSwClnRestVerify.setVisibility(mHideClnRestVerify ? View.GONE : View.VISIBLE);
+        mEtClnRestUrl.getEditText().addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                boolean hide = shouldHideClnRestVerifySwitch(s.toString());
+                if (hide != mHideClnRestVerify) {
+                    mSwClnRestVerify.setVisibility(hide ? View.GONE : View.VISIBLE);
+                    mHideClnRestVerify = hide;
+                }
+            }
+        });
+
+        mSwClnRestVerify.setOnClickListener(new OnSingleClickListener() {
+            @Override
+            public void onSingleClick(View v) {
+                if (!mSwClnRestVerify.isChecked()) {
+                    mSwClnRestVerify.setChecked(true);
+                    new UserGuardian(ManualSetup.this, new UserGuardian.OnGuardianConfirmedListener() {
+                        @Override
+                        public void onConfirmed() {
+                            mSwClnRestVerify.setChecked(false);
+                        }
+
+                        @Override
+                        public void onCancelled() {
+
+                        }
+                    }).securityCertificateVerification();
+                }
+            }
+        });
+
         mVpnHelpButton.setVisibility(FeatureManager.isHelpButtonsEnabled() ? View.VISIBLE : View.GONE);
         mVpnHelpButton.setOnClickListener(new OnSingleClickListener() {
             @Override
@@ -393,6 +458,21 @@ public class ManualSetup extends BaseAppCompatActivity {
         backendConfig.setClientKey(mEtClientKey.getData());
         backendConfig.setUser(mEtUser.getData());
         backendConfig.setPassword(mEtPassword.getData());
+        if (mSpType.getSelectedItemPosition() == 1) {
+            String clnRestUrl = mEtClnRestUrl.getData() != null ? mEtClnRestUrl.getData().trim() : null;
+            if (clnRestUrl != null && clnRestUrl.isEmpty())
+                clnRestUrl = null;
+            String clnRestRune = mEtClnRestRune.getData() != null ? mEtClnRestRune.getData().trim() : null;
+            if (clnRestRune != null && clnRestRune.isEmpty())
+                clnRestRune = null;
+            backendConfig.setClnRestUrl(clnRestUrl);
+            backendConfig.setClnRestRune(clnRestRune);
+            if (clnRestUrl != null || clnRestRune != null
+                    || (mOriginalBackendConfig != null && mOriginalBackendConfig.hasClnRestVerifyCertificate())
+                    || !mSwClnRestVerify.isChecked()) {
+                backendConfig.setClnRestVerifyCertificate(mSwClnRestVerify.isChecked());
+            }
+        }
         if (mOriginalBackendConfig != null) {
             // Add all data that cannot be set manually
             backendConfig.setId(mOriginalBackendConfig.getId());
@@ -466,6 +546,17 @@ public class ManualSetup extends BaseAppCompatActivity {
                     showError(getString(R.string.error_input_field_empty, getString(R.string.client_key)), RefConstants.ERROR_DURATION_SHORT);
                 else
                     showError(getString(R.string.error_input_invalid_data, getString(R.string.client_key)), RefConstants.ERROR_DURATION_SHORT);
+                return;
+            }
+
+            String clnRestUrl = mEtClnRestUrl.getData() != null ? mEtClnRestUrl.getData().trim() : "";
+            String clnRestRune = mEtClnRestRune.getData() != null ? mEtClnRestRune.getData().trim() : "";
+            if (!clnRestUrl.isEmpty() ^ !clnRestRune.isEmpty()) {
+                showError(getString(R.string.error_cln_rest_incomplete), RefConstants.ERROR_DURATION_MEDIUM);
+                return;
+            }
+            if (!clnRestUrl.isEmpty() && CoreLightningRestClient.normalizeBaseUrl(clnRestUrl) == null) {
+                showError(getString(R.string.error_cln_rest_invalid_url), RefConstants.ERROR_DURATION_SHORT);
                 return;
             }
         }
@@ -585,7 +676,9 @@ public class ManualSetup extends BaseAppCompatActivity {
                     mEtClientCertificate.getData() != null ||
                     mEtClientKey.getData() != null ||
                     mEtUser.getData() != null ||
-                    mEtPassword.getData() != null) {
+                    mEtPassword.getData() != null ||
+                    mEtClnRestUrl.getData() != null ||
+                    mEtClnRestRune.getData() != null) {
 
                 new AlertDialog.Builder(this)
                         .setMessage(R.string.unsaved_changes)
@@ -606,6 +699,14 @@ public class ManualSetup extends BaseAppCompatActivity {
                 ManualSetup.super.onBackPressed();
             }
         }
+    }
+
+    private boolean shouldHideClnRestVerifySwitch(String rawUrl) {
+        if (rawUrl == null || rawUrl.trim().isEmpty()) {
+            return false;
+        }
+        String lower = rawUrl.trim().toLowerCase(Locale.ROOT);
+        return lower.startsWith("http://") || CoreLightningRestClient.isOnionUrl(lower);
     }
 
     @Override

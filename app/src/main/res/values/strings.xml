@@ -1080,4 +1080,38 @@
     <string name="end_date">End Date</string>
 
     <string name="payment_in_progress">Payment in progress…</string>
+
+    <string name="cln_rest_section_title">CLN REST / Watchtower (Optional)</string>
+    <string name="cln_rest_url">CLN REST URL</string>
+    <string name="cln_rest_rune">CLN REST Rune</string>
+    <string name="cln_rest_verify_certificate">Verify REST Certificate</string>
+    <string name="error_cln_rest_incomplete">Please provide both CLN REST URL and CLN REST Rune, or leave both empty.</string>
+    <string name="error_cln_rest_invalid_url">Invalid CLN REST URL.</string>
+
+    <string name="help_dialog_scan_watchtower_teos">QR-Codes containing the following are valid:\n\n- pubkey@host:port\n- pubkey@host (default port 9814)</string>
+    <string name="error_invalid_teos_watchtower_connection_data">Please ensure the data is in one of the following formats:\n\n- pubkey@host:port\n- pubkey@host</string>
+    <string name="cln_watchtower_rest_not_configured">CLN Watchtower (TEOS) requires configuring the optional CLN REST URL and Rune.\n\nOpen Node Details → Change Connection to add them.</string>
+    <string name="cln_watchtower_error">CLN Watchtower (TEOS) error:\n\n%1$s</string>
+    <string name="cln_watchtower_unavailable">Unable to reach CLN Watchtower (TEOS) plugin. Ensure clnrest and watchtower-plugin are running.</string>
+    <string name="cln_watchtower_add_failed">Failed to register watchtower.</string>
+
+    <string name="teos_status_reachable">Reachable</string>
+    <string name="teos_status_temporary_unreachable">Temporarily Unreachable</string>
+    <string name="teos_status_unreachable">Unreachable</string>
+    <string name="teos_status_subscription_error">Subscription Error</string>
+    <string name="teos_status_misbehaving">Misbehaving</string>
+    <string name="teos_subscription_and_appointments">Subscription &amp; Appointments</string>
+    <string name="teos_available_slots">Available Slots</string>
+    <string name="teos_subscription_start">Subscription Start Block</string>
+    <string name="teos_subscription_expiry">Subscription Expiry Block</string>
+    <string name="teos_blocks_remaining">%1$d blocks left</string>
+    <string name="teos_subscription_expired">Expired</string>
+    <string name="teos_accepted_appointments">Accepted Appointments</string>
+    <string name="teos_pending_appointments">Pending Appointments</string>
+    <string name="teos_invalid_appointments">Invalid Appointments</string>
+    <string name="teos_misbehaving_proof_warning">Warning: Misbehaving proof detected! This tower may have cheated or failed to fulfill its duties.</string>
+    <string name="teos_ping_tower">Ping Tower</string>
+    <string name="teos_retry_pending">Retry Pending</string>
+    <string name="teos_abandon_tower">Abandon Tower</string>
+    <string name="teos_abandon_tower_confirm">Abandoning this TEOS watchtower will stop sending backups to it and permanently wipe its local data on your CLN watchtower plugin. Continue?</string>
 </resources>

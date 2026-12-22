@@ -298,6 +298,11 @@ public class RemoteConnectUtil {
                             backendConfig.setVpnConfig(config.getVpnConfig());
                             backendConfig.setUseTor(config.getUseTor());
                             backendConfig.setVerifyCertificate(config.getVerifyCertificate());
+                            backendConfig.setClnRestUrl(config.getClnRestUrl());
+                            backendConfig.setClnRestRune(config.getClnRestRune());
+                            if (config.hasClnRestVerifyCertificate()) {
+                                backendConfig.setClnRestVerifyCertificate(config.getClnRestVerifyCertificate());
+                            }
                             break;
                         case LND_CONNECT:
                             backendConfig.setBackendType(config.getBackendType());

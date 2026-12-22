@@ -24,8 +24,10 @@ import java.util.concurrent.TimeUnit;
 
 import app.michaelwuensch.bitbanana.OwnWatchtowerActivity;
 import app.michaelwuensch.bitbanana.R;
+import app.michaelwuensch.bitbanana.backendConfigs.BackendConfig;
 import app.michaelwuensch.bitbanana.backendConfigs.BackendConfigsManager;
 import app.michaelwuensch.bitbanana.backends.BackendManager;
+import app.michaelwuensch.bitbanana.backends.coreLightning.connection.CoreLightningRestClient;
 import app.michaelwuensch.bitbanana.baseClasses.BaseAppCompatActivity;
 import app.michaelwuensch.bitbanana.customView.BBButton;
 import app.michaelwuensch.bitbanana.listViews.watchtowerSessions.WatchtowerDetailsActivity;
@@ -37,6 +39,7 @@ import app.michaelwuensch.bitbanana.util.ApiUtil;
 import app.michaelwuensch.bitbanana.util.BBLog;
 import app.michaelwuensch.bitbanana.util.FeatureManager;
 import app.michaelwuensch.bitbanana.util.HelpDialogUtil;
+import app.michaelwuensch.bitbanana.util.RefConstants;
 import app.michaelwuensch.bitbanana.wallet.Wallet;
 import app.michaelwuensch.bitbanana.wallet.Wallet_NodesAndPeers;
 import io.reactivex.rxjava3.core.Observable;
@@ -189,6 +192,19 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                                 }
                                 , throwable -> {
                                     BBLog.w(LOG_TAG, "Fetching watchtower list failed." + throwable.getMessage());
+                                    mFab.setVisibility(View.GONE);
+                                    if (isClnRestNotConfigured(throwable)) {
+                                        mClientNotActiveText.setText(R.string.cln_watchtower_rest_not_configured);
+                                    } else if (BackendManager.getCurrentBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC) {
+                                        String errMsg = throwable.getMessage();
+                                        if (errMsg != null && !errMsg.trim().isEmpty()) {
+                                            mClientNotActiveText.setText(getString(R.string.cln_watchtower_error, errMsg));
+                                        } else {
+                                            mClientNotActiveText.setText(R.string.cln_watchtower_unavailable);
+                                        }
+                                    } else {
+                                        mClientNotActiveText.setText(R.string.lnd_watchtower_client_inactive);
+                                    }
                                     mClientNotActiveText.setVisibility(View.VISIBLE);
                                     mEmptyListText.setVisibility(View.GONE);
                                 }));
@@ -283,13 +299,18 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
             if (data != null) {
                 LightningNodeUri nodeUri = (LightningNodeUri) data.getSerializableExtra(ScanWatchtowerActivity.EXTRA_NODE_URI);
                 if (nodeUri != null) {
-                    mCompositeDisposable.add(BackendManager.api().addWatchtower(nodeUri.getPubKey(), nodeUri.getHost() + ":" + nodeUri.getPort())
+                    String address = nodeUri.hasPort() ? nodeUri.getHost() + ":" + nodeUri.getPort() : nodeUri.getHost();
+                    mCompositeDisposable.add(BackendManager.api().addWatchtower(nodeUri.getPubKey(), address)
                             .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
                             .subscribe(() -> {
                                 BBLog.d(LOG_TAG, "Successfully added watchtower.");
                                 updateWatchtowersDisplayList();
                             }, throwable -> {
                                 BBLog.e(LOG_TAG, "Error adding watchtower: " + throwable.getMessage());
+                                String errMsg = throwable.getMessage() != null && !throwable.getMessage().trim().isEmpty()
+                                        ? throwable.getMessage()
+                                        : getString(R.string.cln_watchtower_add_failed);
+                                showError(errMsg, RefConstants.ERROR_DURATION_MEDIUM);
                             }));
                 }
             }
@@ -305,5 +326,18 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                 }, 500);
             }
         }
+    }
+
+    private static boolean isClnRestNotConfigured(Throwable throwable) {
+        Throwable current = throwable;
+        int depth = 0;
+        while (current != null && depth < 10) {
+            if (current instanceof CoreLightningRestClient.ClnRestNotConfiguredException) {
+                return true;
+            }
+            current = current.getCause();
+            depth++;
+        }
+        return false;
     }
 }

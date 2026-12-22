@@ -213,6 +213,49 @@
                     android:textAlignment="viewStart" />
             </FrameLayout>
 
+            <LinearLayout
+                android:id="@+id/clnRestSectionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="15dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cln_rest_section_title"
+                    android:textSize="18sp" />
+
+                <app.michaelwuensch.bitbanana.customView.BBInputFieldView
+                    android:id="@+id/inputClnRestUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:inputLabel="@string/cln_rest_url"
+                    app:inputLabelDetails=""
+                    app:maxLines="2" />
+
+                <app.michaelwuensch.bitbanana.customView.BBInputFieldView
+                    android:id="@+id/inputClnRestRune"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:inputLabel="@string/cln_rest_rune"
+                    app:inputLabelDetails=""
+                    app:maxLines="3"
+                    app:maxLinesFocused="5" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/clnRestVerifyCertSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="@string/cln_rest_verify_certificate"
+                    android:textAlignment="viewStart" />
+
+            </LinearLayout>
+
             <app.michaelwuensch.bitbanana.customView.BBButton
                 android:id="@+id/saveButton"
                 android:layout_width="match_parent"

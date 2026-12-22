@@ -936,4 +936,38 @@
     <string name="error_withdraw_min_amount" comment="Parameters are:  %1$s: amount">حداقل مبلغ مجاز توسط پرداخت‌کننده %1$s است</string>
     <string name="error_nfc_no_withdrawal">داده NFC نامعتبر است: فقط دستورهای برداشت در اینجا پذیرفته می‌شوند.</string>
     <string name="payment_in_progress">پرداخت در حال انجام…</string>
+
+    <string name="cln_rest_section_title">CLN REST / برج نگهبان (اختیاری)</string>
+    <string name="cln_rest_url">آدرس CLN REST</string>
+    <string name="cln_rest_rune">رون (Rune) سرویس CLN REST</string>
+    <string name="cln_rest_verify_certificate">تأیید گواهی REST</string>
+    <string name="error_cln_rest_incomplete">لطفاً هر دو فیلد آدرس CLN REST و رون (Rune) را وارد کنید یا هر دو را خالی بگذارید.</string>
+    <string name="error_cln_rest_invalid_url">آدرس CLN REST نامعتبر است.</string>
+
+    <string name="help_dialog_scan_watchtower_teos">کدهای QR شامل موارد زیر معتبر هستند:\n\n- pubkey@host:port\n- pubkey@host (پورت پیش‌فرض 9814)</string>
+    <string name="error_invalid_teos_watchtower_connection_data">لطفاً مطمئن شوید داده‌ها در یکی از قالب‌های زیر هستند:\n\n- pubkey@host:port\n- pubkey@host</string>
+    <string name="cln_watchtower_rest_not_configured">برج نگهبان CLN (TEOS) نیازمند پیکربندی فیلدهای اختیاری آدرس CLN REST و رون (Rune) است.\n\nبرای افزودن آن‌ها به جزئیات نود ← تغییر اتصال بروید.</string>
+    <string name="cln_watchtower_error">خطای برج نگهبان CLN (TEOS):\n\n%1$s</string>
+    <string name="cln_watchtower_unavailable">امکان ارتباط با افزونه برج نگهبان CLN (TEOS) وجود ندارد. مطمئن شوید clnrest و watchtower-plugin در حال اجرا هستند.</string>
+    <string name="cln_watchtower_add_failed">ثبت برج نگهبان ناموفق بود.</string>
+
+    <string name="teos_status_reachable">در دسترس</string>
+    <string name="teos_status_temporary_unreachable">موقتاً خارج از دسترس</string>
+    <string name="teos_status_unreachable">خارج از دسترس</string>
+    <string name="teos_status_subscription_error">خطای اشتراک</string>
+    <string name="teos_status_misbehaving">رفتار مخرب</string>
+    <string name="teos_subscription_and_appointments">اشتراک و قرارها (Appointments)</string>
+    <string name="teos_available_slots">ظرفیت باقی‌مانده</string>
+    <string name="teos_subscription_start">بلاک شروع اشتراک</string>
+    <string name="teos_subscription_expiry">بلاک انقضای اشتراک</string>
+    <string name="teos_blocks_remaining">%1$d بلاک باقی‌مانده</string>
+    <string name="teos_subscription_expired">منقضی شده</string>
+    <string name="teos_accepted_appointments">قرارهای پذیرفته‌شده</string>
+    <string name="teos_pending_appointments">قرارهای در انتظار</string>
+    <string name="teos_invalid_appointments">قرارهای نامعتبر</string>
+    <string name="teos_misbehaving_proof_warning">هشدار: مدرک تخلف (Misbehaving Proof) شناسایی شد! ممکن است این برج نگهبان تقلب کرده یا به تعهدات خود عمل نکرده باشد.</string>
+    <string name="teos_ping_tower">بررسی اتصال (Ping)</string>
+    <string name="teos_retry_pending">تلاش مجدد قرارهای معلق</string>
+    <string name="teos_abandon_tower">رها کردن برج نگهبان</string>
+    <string name="teos_abandon_tower_confirm">رها کردن این برج نگهبان TEOS باعث توقف ارسال پشتیبان به آن و پاک شدن دائمی اطلاعات محلی آن در افزونه برج نگهبان CLN می‌شود. آیا ادامه می‌دهید؟</string>
 </resources>

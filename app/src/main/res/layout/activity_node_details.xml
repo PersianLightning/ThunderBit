@@ -148,6 +148,22 @@
                     app:infoLine_label="@string/client_key" />
 
                 <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                    android:id="@+id/clnRestUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:infoLine_dataWidth="180dp"
+                    app:infoLine_ellipsizeMiddle="true"
+                    app:infoLine_label="@string/cln_rest_url" />
+
+                <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                    android:id="@+id/clnRestRune"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:infoLine_dataWidth="120dp"
+                    app:infoLine_ellipsizeMiddle="true"
+                    app:infoLine_label="@string/cln_rest_rune" />
+
+                <app.michaelwuensch.bitbanana.customView.BBInfoLineView
                     android:id="@+id/user"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

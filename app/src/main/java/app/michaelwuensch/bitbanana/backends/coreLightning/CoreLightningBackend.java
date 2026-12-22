@@ -47,5 +47,6 @@ public class CoreLightningBackend extends Backend {
         FeatureQuickReceiveLnAddress = new BackendFeature(true);
         FeatureQuickReceiveOnChainAddress = new BackendFeature(true);
         FeatureQuickReceiveBolt12 = new BackendFeature(true);
+        FeatureWatchtowers = new BackendFeature(true);
     }
 }

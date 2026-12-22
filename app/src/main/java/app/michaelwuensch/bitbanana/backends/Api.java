@@ -192,6 +192,14 @@ public class Api {
         return Single.error(unsupportedException());
     }
 
+    public Single<String> pingWatchtower(String pubKey) {
+        return Single.error(unsupportedException());
+    }
+
+    public Single<String> retryWatchtower(String pubKey) {
+        return Single.error(unsupportedException());
+    }
+
     public Single<CreateInvoiceResponse> createInvoice(CreateInvoiceRequest createInvoiceRequest) {
         return Single.error(unsupportedException());
     }

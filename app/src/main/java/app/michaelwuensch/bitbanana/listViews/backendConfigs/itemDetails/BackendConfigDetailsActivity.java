@@ -162,6 +162,28 @@ public class BackendConfigDetailsActivity extends BaseAppCompatActivity {
                 ilClientPrivateKey.setVisibility(View.GONE);
             }
 
+            // CLN REST URL
+            BBInfoLineView ilClnRestUrl = findViewById(R.id.clnRestUrl);
+            if (getWalletConfig().getBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC
+                    && getWalletConfig().getClnRestUrl() != null
+                    && !getWalletConfig().getClnRestUrl().trim().isEmpty()) {
+                ilClnRestUrl.setVisibility(View.VISIBLE);
+                ilClnRestUrl.setData(getWalletConfig().getClnRestUrl());
+            } else {
+                ilClnRestUrl.setVisibility(View.GONE);
+            }
+
+            // CLN REST Rune
+            BBInfoLineView ilClnRestRune = findViewById(R.id.clnRestRune);
+            if (getWalletConfig().getBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC
+                    && getWalletConfig().getClnRestRune() != null
+                    && !getWalletConfig().getClnRestRune().trim().isEmpty()) {
+                ilClnRestRune.setVisibility(View.VISIBLE);
+                ilClnRestRune.setData(getWalletConfig().getClnRestRune());
+            } else {
+                ilClnRestRune.setVisibility(View.GONE);
+            }
+
             // Username
             BBInfoLineView ilUsername = findViewById(R.id.user);
             if (getWalletConfig().getUser() != null && getWalletConfig().getBackendType() == BackendConfig.BackendType.LND_HUB) {

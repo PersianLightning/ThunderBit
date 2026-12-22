@@ -133,8 +133,10 @@
             android:textSize="16sp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sessionsContainer"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
             <TextView
                 android:id="@+id/listEmpty"
@@ -157,6 +159,104 @@
                 android:scrollbarThumbVertical="@drawable/scrollbar_vertical_thumb"
                 android:scrollbars="vertical" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ScrollView
+            android:id="@+id/teosDetailsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="20dp"
+            android:layout_weight="1"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/teos_subscription_and_appointments"
+                    android:textColor="@color/banana_yellow"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/rounded_rectangle_seablue"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosAvailableSlots"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:infoLine_label="@string/teos_available_slots" />
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosSubscriptionStart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:infoLine_label="@string/teos_subscription_start" />
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosSubscriptionExpiry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:infoLine_label="@string/teos_subscription_expiry" />
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosAcceptedAppointments"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:infoLine_label="@string/teos_accepted_appointments" />
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosPendingAppointments"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:infoLine_label="@string/teos_pending_appointments" />
+
+                    <app.michaelwuensch.bitbanana.customView.BBInfoLineView
+                        android:id="@+id/teosInvalidAppointments"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:infoLine_label="@string/teos_invalid_appointments" />
+
+                    <TextView
+                        android:id="@+id/teosMisbehavingWarning"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/teos_misbehaving_proof_warning"
+                        android:textColor="@color/red"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <app.michaelwuensch.bitbanana.customView.BBButton
+                    android:id="@+id/teosPingButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="16dp"
+                    app:bbbutton_bright="true"
+                    app:bbbutton_text="@string/teos_ping_tower" />
+
+                <app.michaelwuensch.bitbanana.customView.BBButton
+                    android:id="@+id/teosRetryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    app:bbbutton_text="@string/teos_retry_pending" />
+
+            </LinearLayout>
+
+        </ScrollView>
 
     </LinearLayout>
 

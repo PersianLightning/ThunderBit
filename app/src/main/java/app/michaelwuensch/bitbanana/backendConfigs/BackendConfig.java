@@ -163,6 +163,21 @@ public class BackendConfig implements Comparable<BackendConfig> {
      */
     private Boolean addedInEmergencyMode;
 
+    /**
+     * Optional Core Lightning REST (clnrest) base URL (e.g. "https://host:3010" or "http://xyz.onion:3010").
+     */
+    private String clnRestUrl;
+
+    /**
+     * Optional Core Lightning REST (clnrest) rune string for authentication.
+     */
+    private String clnRestRune;
+
+    /**
+     * Whether or not the server certificate for CLN REST should be verified. Defaults to true when null.
+     */
+    private Boolean clnRestVerifyCertificate;
+
 
     public BackendConfig() {
 
@@ -396,6 +411,41 @@ public class BackendConfig implements Comparable<BackendConfig> {
         this.addedInEmergencyMode = addedInEmergencyMode;
     }
 
+    public String getClnRestUrl() {
+        return clnRestUrl;
+    }
+
+    public void setClnRestUrl(String clnRestUrl) {
+        this.clnRestUrl = clnRestUrl;
+    }
+
+    public String getClnRestRune() {
+        return clnRestRune;
+    }
+
+    public void setClnRestRune(String clnRestRune) {
+        this.clnRestRune = clnRestRune;
+    }
+
+    public boolean hasClnRestVerifyCertificate() {
+        return this.clnRestVerifyCertificate != null;
+    }
+
+    public boolean getClnRestVerifyCertificate() {
+        if (this.clnRestVerifyCertificate == null)
+            return true;
+        return this.clnRestVerifyCertificate;
+    }
+
+    public void setClnRestVerifyCertificate(boolean clnRestVerifyCertificate) {
+        this.clnRestVerifyCertificate = clnRestVerifyCertificate;
+    }
+
+    public boolean hasClnRestConfig() {
+        return clnRestUrl != null && !clnRestUrl.trim().isEmpty()
+                && clnRestRune != null && !clnRestRune.trim().isEmpty();
+    }
+
     public boolean isLocal() {
         if (this.location != null)
             return this.location == Location.LOCAL;
@@ -437,6 +487,10 @@ public class BackendConfig implements Comparable<BackendConfig> {
         copy.setAvatarMaterial(getAvatarMaterial());
         copy.setQuickReceiveConfig(getQuickReceiveConfig());
         copy.setAddedInEmergencyMode(wasAddedInEmergencyMode());
+        copy.setClnRestUrl(getClnRestUrl());
+        copy.setClnRestRune(getClnRestRune());
+        if (this.clnRestVerifyCertificate != null)
+            copy.setClnRestVerifyCertificate(this.clnRestVerifyCertificate);
         return copy;
     }
 
