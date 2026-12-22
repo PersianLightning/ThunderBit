@@ -31,14 +31,8 @@ public class FeeEstimationUtil {
     private static final String LOG_TAG = FeeEstimationUtil.class.getSimpleName();
 
     private static final String INTERNAL = "Internal";
-    private static final String BLOCKSTREAM = "Blockstream";
-    private static final String BLOCKSTREAM_TOR = "Blockstream (v3 Tor)";
-    private static final String BLOCKSTREAM_HOST = "https://blockstream.info";
-    private static final String BLOCKSTREAM_TOR_HOST = "http://explorerzydxu5ecjrkwceayqybizmpjjznk5izmitf2modhcusuqlid.onion";
-    private static final String MEMPOOL = "Mempool.space";
-    private static final String MEMPOOL_TOR = "Mempool (v3 Tor)";
-    private static final String MEMPOOL_HOST = "https://mempool.space";
-    private static final String MEMPOOL_TOR_HOST = "http://mempoolhqx4isw62xs7abwphsq7ldayuidyx2v2oethdhhj6mlo2r6ad.onion";
+    private static final String MEMPOOL_GUIDE = "Mempool.guide";
+    private static final String MEMPOOL_GUIDE_HOST = "https://mempool.guide";
 
     private final Set<FeeEstimationListener> mFeeEstimationListeners = new HashSet<>();
 
@@ -65,25 +59,15 @@ public class FeeEstimationUtil {
                 if (BackendManager.getCurrentBackend().supportsOnChainFeeEstimation())
                     sendInternalRequest();
                 else
-                    sendMempoolRequest(MEMPOOL_HOST);
-                break;
-            case BLOCKSTREAM:
-                sendBlockstreamRequest(BLOCKSTREAM_HOST);
-                break;
-            case BLOCKSTREAM_TOR:
-                sendBlockstreamRequest(BLOCKSTREAM_TOR_HOST);
-                break;
-            case MEMPOOL:
-                sendMempoolRequest(MEMPOOL_HOST);
-                break;
-            case MEMPOOL_TOR:
-                sendMempoolRequest(MEMPOOL_TOR_HOST);
+                    sendMempoolRequest(MEMPOOL_GUIDE_HOST);
                 break;
             case "Custom":
                 sendMempoolRequest(PrefsUtil.getCustomFeeEstimationProviderHost());
                 break;
+            case MEMPOOL_GUIDE:
             default:
-                sendMempoolRequest(MEMPOOL_HOST);
+                sendMempoolRequest(MEMPOOL_GUIDE_HOST);
+                break;
         }
 
         BBLog.v(LOG_TAG, "Fee estimation request initiated");
@@ -177,45 +161,6 @@ public class FeeEstimationUtil {
 
 
     /**
-     * Creates and sends a request that fetches fee estimate data from blockstream.
-     * When executed this request saves the result in shared preferences.
-     */
-    private void sendBlockstreamRequest(String host) {
-
-        Request request = new Request.Builder()
-                .url(host + "/api/fee-estimates")
-                .build();
-
-        HttpClient.getInstance().getClient().newCall(request).enqueue(new Callback() {
-            @Override
-            public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                BBLog.w(LOG_TAG, "Fetching fee estimates from blockstream failed");
-            }
-
-            @Override
-            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
-                BBLog.v(LOG_TAG, "Received fee estimates from blockstream");
-                String responseData = response.body().string();
-                JSONObject responseJson = null;
-                try {
-                    responseJson = new JSONObject(responseData);
-                } catch (JSONException e) {
-                    BBLog.w(LOG_TAG, "blockstream response could not be parsed as json");
-                    BBLog.printStackTrace(e);
-                    if (responseData.toLowerCase().contains("cloudflare") && responseData.toLowerCase().contains("captcha-bypass")) {
-                        broadcastFeeEstimationUpdateFailed(FeeEstimationListener.ERROR_CLOUDFLARE_BLOCKED_TOR, RefConstants.ERROR_DURATION_VERY_LONG);
-                    }
-                }
-                if (responseJson != null) {
-                    FeeEstimates estimates = parseBlockstreamResponse(responseJson);
-                    applyFeeEstimatesAndSaveInPreferences(estimates);
-                }
-            }
-        });
-    }
-
-
-    /**
      * This function parses a mempool recommended fee estimation response.
      */
     public FeeEstimates parseMempoolResponse(JSONObject response) {
@@ -235,31 +180,6 @@ public class FeeEstimationUtil {
                     estimates.setMinimumFee(response.getInt(type));
             } catch (JSONException e) {
                 BBLog.e(LOG_TAG, "Unable to read fee estimate from mempool response.");
-            }
-        }
-        return estimates;
-    }
-
-    /**
-     * This function parses a blockstream recommended fee estimation response.
-     */
-    public FeeEstimates parseBlockstreamResponse(JSONObject response) {
-        FeeEstimates estimates = new FeeEstimates();
-        // loop through all returned keys
-        Iterator<String> iter = response.keys();
-        while (iter.hasNext()) {
-            String type = iter.next();
-            try {
-                if (type.equals("1"))
-                    estimates.setNextBlockFee((int) response.getDouble(type));
-                if (type.equals("6"))
-                    estimates.setHourFee((int) response.getDouble(type));
-                if (type.equals("144"))
-                    estimates.setDayFee((int) response.getDouble(type));
-                if (type.equals("1008"))
-                    estimates.setMinimumFee((int) response.getDouble(type));
-            } catch (JSONException e) {
-                BBLog.e(LOG_TAG, "Unable to read fee estimate from blockstream response.");
             }
         }
         return estimates;

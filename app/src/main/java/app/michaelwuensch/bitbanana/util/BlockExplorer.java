@@ -42,37 +42,17 @@ public class BlockExplorer {
         mContext = ctx;
         String explorer = PrefsUtil.getBlockExplorer();
         boolean isMainnet = Wallet.getInstance().getNetworkWithFallback() == BackendConfig.Network.MAINNET;
-        String networkID = "";
         mUrl = "";
         mIsNetworkSupported = true;
 
         switch (explorer) {
-            case "BlockCypher":
-                networkID = isMainnet ? "btc" : "btc-testnet";
-                mUrl = "https://live.blockcypher.com/" + networkID + "/tx/" + transactionID;
-                break;
-            case "Blockstream":
-                networkID = isMainnet ? "" : "testnet/";
-                mUrl = "https://blockstream.info/" + networkID + "tx/" + transactionID;
-                break;
-            case "Blockstream (v3 Tor)":
-                networkID = isMainnet ? "" : "testnet/";
-                mUrl = "http://explorerzydxu5ecjrkwceayqybizmpjjznk5izmitf2modhcusuqlid.onion/" + networkID + "tx/" + transactionID;
-                break;
-            case "Mempool.space":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://mempool.space/tx/" + transactionID;
-                break;
-            case "Blockchain Reader (Yogh)":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://yogh.io/#tx:id:" + transactionID;
-                break;
-            case "OXT":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://oxt.me/transaction/" + transactionID;
-                break;
             case "Custom":
                 mUrl = PrefsUtil.getCustomBlockExplorerHost() + PrefsUtil.getCustomBlockExplorerTransactionSuffix() + transactionID;
+                break;
+            case "Mempool.guide":
+            default:
+                mIsNetworkSupported = isMainnet;
+                mUrl = "https://mempool.guide/tx/" + transactionID;
                 break;
         }
 
@@ -114,37 +94,17 @@ public class BlockExplorer {
         mContext = ctx;
         String explorer = PrefsUtil.getBlockExplorer();
         boolean isMainnet = Wallet.getInstance().getNetworkWithFallback() == BackendConfig.Network.MAINNET;
-        String networkID = "";
         mUrl = "";
         mIsNetworkSupported = true;
 
         switch (explorer) {
-            case "BlockCypher":
-                networkID = isMainnet ? "btc" : "btc-testnet";
-                mUrl = "https://live.blockcypher.com/" + networkID + "/address/" + address;
-                break;
-            case "Blockstream":
-                networkID = isMainnet ? "" : "testnet/";
-                mUrl = "https://blockstream.info/" + networkID + "address/" + address;
-                break;
-            case "Blockstream (v3 Tor)":
-                networkID = isMainnet ? "" : "testnet/";
-                mUrl = "http://explorerzydxu5ecjrkwceayqybizmpjjznk5izmitf2modhcusuqlid.onion/" + networkID + "address/" + address;
-                break;
-            case "Mempool.space":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://mempool.space/address/" + address;
-                break;
-            case "Blockchain Reader (Yogh)":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://yogh.io/#addr:id:" + address;
-                break;
-            case "OXT":
-                mIsNetworkSupported = isMainnet;
-                mUrl = "https://oxt.me/address/" + address;
-                break;
             case "Custom":
                 mUrl = PrefsUtil.getCustomBlockExplorerHost() + PrefsUtil.getCustomBlockExplorerAddressSuffix() + address;
+                break;
+            case "Mempool.guide":
+            default:
+                mIsNetworkSupported = isMainnet;
+                mUrl = "https://mempool.guide/address/" + address;
                 break;
         }
 

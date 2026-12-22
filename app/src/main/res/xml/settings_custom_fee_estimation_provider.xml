@@ -12,7 +12,7 @@
         app:iconSpaceReserved="false" />
 
     <EditTextPreference
-        android:defaultValue="https://mempool.space"
+        android:defaultValue="https://mempool.guide"
         android:dialogMessage="@string/settings_custom_fee_estimation_provider_host_description"
         android:key="customFeeEstimationProviderHost"
         android:title="@string/host"

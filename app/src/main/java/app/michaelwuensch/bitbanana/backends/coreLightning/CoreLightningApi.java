@@ -19,6 +19,9 @@ import com.github.ElementsProject.lightning.cln.DisableofferRequest;
 import com.github.ElementsProject.lightning.cln.DisconnectRequest;
 import com.github.ElementsProject.lightning.cln.EnableofferRequest;
 import com.github.ElementsProject.lightning.cln.Feerate;
+import com.github.ElementsProject.lightning.cln.FeeratesPerkb;
+import com.github.ElementsProject.lightning.cln.FeeratesPerkbEstimates;
+import com.github.ElementsProject.lightning.cln.FeeratesRequest;
 import com.github.ElementsProject.lightning.cln.FetchinvoiceRequest;
 import com.github.ElementsProject.lightning.cln.FundchannelRequest;
 import com.github.ElementsProject.lightning.cln.GetinfoRequest;
@@ -96,6 +99,7 @@ import app.michaelwuensch.bitbanana.models.CreateInvoiceRequest;
 import app.michaelwuensch.bitbanana.models.CreateInvoiceResponse;
 import app.michaelwuensch.bitbanana.models.CurrentNodeInfo;
 import app.michaelwuensch.bitbanana.models.CustomRecord;
+import app.michaelwuensch.bitbanana.models.FeeEstimateResponse;
 import app.michaelwuensch.bitbanana.models.FetchInvoiceFromOfferRequest;
 import app.michaelwuensch.bitbanana.models.Forward;
 import app.michaelwuensch.bitbanana.models.Lease;
@@ -918,14 +922,18 @@ public class CoreLightningApi extends Api {
                 .map(response -> {
                     List<Bolt12Offer> bolt12OfferList = new ArrayList<>();
                     for (ListoffersOffers offer : response.getOffersList()) {
-                        bolt12OfferList.add(Bolt12Offer.newBuilder()
-                                .setDecodedBolt12(InvoiceUtil.decodeBolt12(offer.getBolt12()))
-                                .setOfferId(ApiUtil.StringFromHexByteString(offer.getOfferId()))
-                                .setLabel(offer.getLabel())
-                                .setIsActive(offer.getActive())
-                                .setIsSingleUse(offer.getSingleUse())
-                                .setWasAlreadyUsed(offer.getUsed())
-                                .build());
+                        try {
+                            bolt12OfferList.add(Bolt12Offer.newBuilder()
+                                    .setDecodedBolt12(InvoiceUtil.decodeBolt12(offer.getBolt12()))
+                                    .setOfferId(ApiUtil.StringFromHexByteString(offer.getOfferId()))
+                                    .setLabel(offer.getLabel())
+                                    .setIsActive(offer.getActive())
+                                    .setIsSingleUse(offer.getSingleUse())
+                                    .setWasAlreadyUsed(offer.getUsed())
+                                    .build());
+                        } catch (Exception e) {
+                            BBLog.w(LOG_TAG, "Skipping undecodable BOLT12 offer: " + e.getMessage());
+                        }
                     }
                     return bolt12OfferList;
                 })
@@ -1564,6 +1572,66 @@ public class CoreLightningApi extends Api {
                 })
                 .doOnSuccess(response -> BBLog.d(LOG_TAG, "fetchInvoiceFromBolt12Offer success."))
                 .doOnError(throwable -> BBLog.w(LOG_TAG, "fetchInvoiceFromBolt12Offer failed: " + throwable.fillInStackTrace()));
+    }
+
+    @Override
+    public Single<FeeEstimateResponse> getFeeEstimates() {
+        BBLog.d(LOG_TAG, "getFeeEstimates called.");
+        FeeratesRequest request = FeeratesRequest.newBuilder()
+                .setStyle(FeeratesRequest.FeeratesStyle.PERKB)
+                .build();
+
+        return CoreLightningNodeService().feerates(request)
+                .map(response -> {
+                    if (!response.hasPerkb()) {
+                        throw new RuntimeException("CLN feerates response missing perkb data.");
+                    }
+                    FeeratesPerkb perkb = response.getPerkb();
+                    int rawMin = (perkb.hasFloor() && perkb.getFloor() > 0) ? perkb.getFloor() : perkb.getMinAcceptable();
+                    int minFee = Math.max(1, rawMin / 1000);
+
+                    int nextBlockFee = (perkb.hasOpening() && perkb.getOpening() > 0)
+                            ? Math.max(minFee, perkb.getOpening() / 1000)
+                            : minFee;
+                    int hourFee = nextBlockFee;
+                    int dayFee = minFee;
+
+                    int bestNextBlockDiff = Integer.MAX_VALUE;
+                    int bestHourDiff = Integer.MAX_VALUE;
+                    int bestDayDiff = Integer.MAX_VALUE;
+
+                    for (FeeratesPerkbEstimates est : perkb.getEstimatesList()) {
+                        int blocks = est.getBlockcount();
+                        int satPerVByte = Math.max(1, est.getFeerate() / 1000);
+
+                        int nextBlockDiff = Math.abs(blocks - 2);
+                        if (nextBlockDiff < bestNextBlockDiff) {
+                            bestNextBlockDiff = nextBlockDiff;
+                            nextBlockFee = satPerVByte;
+                        }
+
+                        int hourDiff = Math.abs(blocks - 6);
+                        if (hourDiff < bestHourDiff) {
+                            bestHourDiff = hourDiff;
+                            hourFee = satPerVByte;
+                        }
+
+                        int dayDiff = Math.abs(blocks - 100);
+                        if (dayDiff < bestDayDiff) {
+                            bestDayDiff = dayDiff;
+                            dayFee = satPerVByte;
+                        }
+                    }
+
+                    return FeeEstimateResponse.newBuilder()
+                            .setNextBlockFee(nextBlockFee)
+                            .setHourFee(hourFee)
+                            .setDayFee(dayFee)
+                            .setMinimumFee(minFee)
+                            .build();
+                })
+                .doOnSuccess(response -> BBLog.d(LOG_TAG, "getFeeEstimates success."))
+                .doOnError(throwable -> BBLog.w(LOG_TAG, "getFeeEstimates failed: " + throwable.fillInStackTrace()));
     }
 
     @Override

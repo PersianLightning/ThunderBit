@@ -22,6 +22,7 @@ public class CoreLightningBackend extends Backend {
         FeatureBolt12Sending = new BackendFeature(true);
         FeatureOnChainReceive = new BackendFeature(true);
         FeatureOnChainSending = new BackendFeature(true);
+        FeatureOnChainFeeEstimation = new BackendFeature(true);
         FeatureBalanceDetails = new BackendFeature(true);
         FeatureChannelManagement = new BackendFeature(true);
         FeatureMessageSigningByNodePrivateKey = new BackendFeature(true);

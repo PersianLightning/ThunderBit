@@ -1,6 +1,7 @@
 package app.michaelwuensch.bitbanana.util;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.After;
 import org.junit.Before;
@@ -104,5 +105,24 @@ public class BBCurrencyTest {
         assertEquals(btc.formatValueAsTextInputString(btc.TextInputToValueInMsats("0.00000001"), false, false, 8), btc.formatTextInputString("0.00000001", false, 8));
         assertEquals("1.23456789", btc.formatTextInputString("1.23456789", false, 8));
         assertEquals(btc.formatValueAsTextInputString(btc.TextInputToValueInMsats("1.23456789"), false, false, 8), btc.formatTextInputString("1.23456789", false, 8));
+    }
+
+    @Test
+    public void xbtAndMxbtUnitsMatchBtcAndMbtcBehavior() {
+        BBCurrency xbt = new BBCurrency(BBCurrency.CURRENCY_CODE_XBT);
+        assertTrue(BBCurrency.isBitcoinCurrencyCode(BBCurrency.CURRENCY_CODE_XBT));
+        assertEquals(BBCurrency.RATE_BTC, xbt.getRate(), 0.0);
+        assertEquals(BBCurrency.SYMBOL_XBT, xbt.getSymbol());
+        assertEquals(BBCurrency.MAX_INTEGER_DIGITS_BTC, xbt.getMaxIntegerDigits());
+        assertEquals(BBCurrency.MAX_FRACTION_DIGITS_BTC, xbt.getMaxFractionsDigits());
+        assertEquals("1.23456789", xbt.formatValueAsTextInputString(xbt.TextInputToValueInMsats("1.23456789"), false, false, 8));
+
+        BBCurrency mxbt = new BBCurrency(BBCurrency.CURRENCY_CODE_MXBT);
+        assertTrue(BBCurrency.isBitcoinCurrencyCode(BBCurrency.CURRENCY_CODE_MXBT));
+        assertEquals(BBCurrency.RATE_MBTC, mxbt.getRate(), 0.0);
+        assertEquals(BBCurrency.SYMBOL_MXBT, mxbt.getSymbol());
+        assertEquals(BBCurrency.MAX_INTEGER_DIGITS_MBTC, mxbt.getMaxIntegerDigits());
+        assertEquals(BBCurrency.MAX_FRACTION_DIGITS_MBTC, mxbt.getMaxFractionsDigits());
+        assertEquals("1.23456", mxbt.formatValueAsTextInputString(mxbt.TextInputToValueInMsats("1.23456"), false, false, 5));
     }
 }

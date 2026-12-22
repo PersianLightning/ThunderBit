@@ -220,7 +220,7 @@ public class SettingsFragment extends BBPreferenceFragmentCompat {
     }
 
     private String CurrencyCodeToDisplayString(String code) {
-        return code.replace("ccBTC", "BTC").replace("ccMBTC", "mBTC").replace("ccBIT", "bit").replace("ccSAT", "sat");
+        return code.replace("ccXBT", "XBT").replace("ccMXBT", "mXBT").replace("ccBTC", "BTC").replace("ccMBTC", "mBTC").replace("ccBIT", "bit").replace("ccSAT", "sat");
     }
 
     private void updateAppLockText() {

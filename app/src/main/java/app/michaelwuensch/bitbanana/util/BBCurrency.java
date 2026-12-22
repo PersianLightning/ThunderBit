@@ -24,6 +24,14 @@ import java.util.regex.Pattern;
  */
 public class BBCurrency {
 
+    // XBT unit constants
+    public static final String CURRENCY_CODE_XBT = "ccXBT";
+    public static final String SYMBOL_XBT = "XBT";
+
+    // mXBT unit constants
+    public static final String CURRENCY_CODE_MXBT = "ccMXBT";
+    public static final String SYMBOL_MXBT = "mXBT";
+
     // BTC unit constants
     public static final String CURRENCY_CODE_BTC = "ccBTC";
     public static final String SYMBOL_BTC = "BTC";
@@ -115,8 +123,10 @@ public class BBCurrency {
     public double getRate() {
         if (mIsBitcoin) {
             switch (getCode()) {
+                case CURRENCY_CODE_XBT:
                 case CURRENCY_CODE_BTC:
                     return RATE_BTC;
+                case CURRENCY_CODE_MXBT:
                 case CURRENCY_CODE_MBTC:
                     return RATE_MBTC;
                 case CURRENCY_CODE_BIT:
@@ -135,6 +145,10 @@ public class BBCurrency {
     public String getSymbol() {
         if (mIsBitcoin) {
             switch (getCode()) {
+                case CURRENCY_CODE_XBT:
+                    return SYMBOL_XBT;
+                case CURRENCY_CODE_MXBT:
+                    return SYMBOL_MXBT;
                 case CURRENCY_CODE_BTC:
                     if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                         return "\u20BF";
@@ -175,8 +189,10 @@ public class BBCurrency {
     public int getMaxIntegerDigits() {
         if (mIsBitcoin) {
             switch (getCode()) {
+                case CURRENCY_CODE_XBT:
                 case CURRENCY_CODE_BTC:
                     return MAX_INTEGER_DIGITS_BTC;
+                case CURRENCY_CODE_MXBT:
                 case CURRENCY_CODE_MBTC:
                     return MAX_INTEGER_DIGITS_MBTC;
                 case CURRENCY_CODE_BIT:
@@ -193,8 +209,10 @@ public class BBCurrency {
     public int getMaxFractionsDigits() {
         if (mIsBitcoin) {
             switch (getCode()) {
+                case CURRENCY_CODE_XBT:
                 case CURRENCY_CODE_BTC:
                     return MAX_FRACTION_DIGITS_BTC;
+                case CURRENCY_CODE_MXBT:
                 case CURRENCY_CODE_MBTC:
                     return MAX_FRACTION_DIGITS_MBTC;
                 case CURRENCY_CODE_BIT:
@@ -435,7 +453,7 @@ public class BBCurrency {
     }
 
     public static boolean isBitcoinCurrencyCode(String currencyCode) {
-        return (currencyCode.equals(CURRENCY_CODE_BTC) || currencyCode.equals(CURRENCY_CODE_MBTC) || currencyCode.equals(CURRENCY_CODE_BIT) || currencyCode.equals(CURRENCY_CODE_SATOSHI));
+        return (currencyCode.equals(CURRENCY_CODE_XBT) || currencyCode.equals(CURRENCY_CODE_MXBT) || currencyCode.equals(CURRENCY_CODE_BTC) || currencyCode.equals(CURRENCY_CODE_MBTC) || currencyCode.equals(CURRENCY_CODE_BIT) || currencyCode.equals(CURRENCY_CODE_SATOSHI));
     }
 
     public static String stripGrouping(String input) {

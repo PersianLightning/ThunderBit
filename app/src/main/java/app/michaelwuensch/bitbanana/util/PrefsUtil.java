@@ -230,19 +230,19 @@ public class PrefsUtil {
     }
 
     public static String getBlockExplorer() {
-        return getPrefs().getString(BLOCK_EXPLORER, "Mempool.space");
+        return getPrefs().getString(BLOCK_EXPLORER, "Mempool.guide");
     }
 
     public static String getExchangeRateProvider() {
-        return getPrefs().getString(EXCHANGE_RATE_PROVIDER, "Coinbase");
+        return getPrefs().getString(EXCHANGE_RATE_PROVIDER, "Mempool.guide");
     }
 
     public static String getFeeEstimationProvider() {
-        return getPrefs().getString(FEE_ESTIMATION_PROVIDER, "Internal");
+        return getPrefs().getString(FEE_ESTIMATION_PROVIDER, "Mempool.guide");
     }
 
     public static String getCustomBlockExplorerHost() {
-        String host = getPrefs().getString(CUSTOM_BLOCK_EXPLORER_HOST, "https://mempool.space");
+        String host = getPrefs().getString(CUSTOM_BLOCK_EXPLORER_HOST, "https://mempool.guide");
         return applyHostOverride(host);
     }
 
@@ -264,11 +264,11 @@ public class PrefsUtil {
     }
 
     public static String getCustomExchangeRateProviderHost() {
-        return getPrefs().getString(CUSTOM_EXCHANGE_RATE_PROVIDER_HOST, "https://mempool.space");
+        return getPrefs().getString(CUSTOM_EXCHANGE_RATE_PROVIDER_HOST, "https://mempool.guide");
     }
 
     public static String getCustomFeeEstimationProviderHost() {
-        return getPrefs().getString(CUSTOM_FEE_ESTIMATION_PROVIDER_HOST, "https://mempool.space");
+        return getPrefs().getString(CUSTOM_FEE_ESTIMATION_PROVIDER_HOST, "https://mempool.guide");
     }
 
     public static String getCustomBlockExplorerAddressSuffix() {

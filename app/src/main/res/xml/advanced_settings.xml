@@ -6,7 +6,7 @@
         app:iconSpaceReserved="false">
 
         <ListPreference
-            android:defaultValue="Mempool.space"
+            android:defaultValue="Mempool.guide"
             android:dialogTitle="@string/settings_blockExplorer"
             android:entries="@array/blockExplorerDisplayValues"
             android:entryValues="@array/blockExplorer"
@@ -21,7 +21,7 @@
             app:iconSpaceReserved="false" />
 
         <ListPreference
-            android:defaultValue="Coinbase"
+            android:defaultValue="Mempool.guide"
             android:dialogTitle="@string/settings_exchangeRateProvider"
             android:entries="@array/exchangeRateProviderDisplayValues"
             android:entryValues="@array/exchangeRateProvider"
@@ -36,7 +36,7 @@
             app:iconSpaceReserved="false" />
 
         <ListPreference
-            android:defaultValue="Internal"
+            android:defaultValue="Mempool.guide"
             android:dialogTitle="@string/settings_feeEstimationProvider"
             android:entries="@array/feeEstimationProviderDisplayValues"
             android:entryValues="@array/feeEstimationProvider"

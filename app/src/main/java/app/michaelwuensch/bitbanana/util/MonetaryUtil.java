@@ -112,6 +112,8 @@ public class MonetaryUtil {
                 return;
 
         switch (currencyCode) {
+            case BBCurrency.CURRENCY_CODE_XBT:
+            case BBCurrency.CURRENCY_CODE_MXBT:
             case BBCurrency.CURRENCY_CODE_BTC:
             case BBCurrency.CURRENCY_CODE_MBTC:
             case BBCurrency.CURRENCY_CODE_BIT:

@@ -6,6 +6,8 @@
     </string-array>
 
     <string-array name="btcCurrencyCodes">
+        <item>ccXBT</item>
+        <item>ccMXBT</item>
         <item>ccBTC</item>
         <item>ccMBTC</item>
         <item>ccBIT</item>
@@ -13,6 +15,8 @@
     </string-array>
 
     <string-array name="btcUnitDisplayValues">
+        <item>Bitcoin (XBT)</item>
+        <item>Milli Bitcoin (mXBT)</item>
         <item>Bitcoin (BTC)</item>
         <item>Milli Bitcoin (mBTC)</item>
         <item>Bit (bit)</item>
@@ -44,38 +48,22 @@
     </string-array>
 
     <string-array name="blockExplorer">
-        <item>Blockchain Reader (Yogh)</item>
-        <item>BlockCypher</item>
-        <item>Blockstream</item>
-        <item>Blockstream (v3 Tor)</item>
-        <item>Mempool.space</item>
-        <item>OXT</item>
+        <item>Mempool.guide</item>
         <item>Custom</item>
     </string-array>
 
     <string-array name="blockExplorerDisplayValues">
-        <item>Blockchain Reader (Yogh)</item>
-        <item>BlockCypher</item>
-        <item>Blockstream</item>
-        <item>Blockstream (v3 Tor)</item>
-        <item>Mempool.space</item>
-        <item>OXT</item>
+        <item>Mempool.guide</item>
         <item>@string/settings_custom</item>
     </string-array>
 
     <string-array name="exchangeRateProvider">
-        <item>Blockchain.info</item>
-        <item>Coinbase</item>
-        <item>Mempool.space</item>
-        <item>Mempool (v3 Tor)</item>
+        <item>Mempool.guide</item>
         <item>Custom</item>
     </string-array>
 
     <string-array name="exchangeRateProviderDisplayValues">
-        <item>Blockchain.info</item>
-        <item>Coinbase</item>
-        <item>Mempool.space</item>
-        <item>Mempool (v3 Tor)</item>
+        <item>Mempool.guide</item>
         <item>@string/settings_custom</item>
     </string-array>
 
@@ -84,20 +72,14 @@
     </string-array>
 
     <string-array name="feeEstimationProviderDisplayValues">
+        <item>Mempool.guide</item>
         <item>@string/settings_node_fee_estimates</item>
-        <item>Blockstream</item>
-        <item>Blockstream (v3 Tor)</item>
-        <item>Mempool.space</item>
-        <item>Mempool (v3 Tor)</item>
         <item>@string/settings_custom</item>
     </string-array>
 
     <string-array name="feeEstimationProvider">
+        <item>Mempool.guide</item>
         <item>Internal</item>
-        <item>Blockstream</item>
-        <item>Blockstream (v3 Tor)</item>
-        <item>Mempool.space</item>
-        <item>Mempool (v3 Tor)</item>
         <item>Custom</item>
     </string-array>
 

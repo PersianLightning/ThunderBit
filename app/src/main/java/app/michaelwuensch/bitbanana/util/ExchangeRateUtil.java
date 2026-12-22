@@ -2,7 +2,6 @@ package app.michaelwuensch.bitbanana.util;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.icu.util.Currency;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
@@ -15,7 +14,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -33,14 +31,9 @@ public class ExchangeRateUtil {
 
     private static final String LOG_TAG = ExchangeRateUtil.class.getSimpleName();
 
-    private static final String BLOCKCHAIN_INFO = "Blockchain.info";
-    private static final String COINBASE = "Coinbase";
-    private static final String MEMPOOL = "Mempool.space";
-    private static final String MEMPOOL_TOR = "Mempool (v3 Tor)";
-    private static final String MEMPOOL_HOST = "https://mempool.space";
-    private static final String MEMPOOL_TOR_HOST = "http://mempoolhqx4isw62xs7abwphsq7ldayuidyx2v2oethdhhj6mlo2r6ad.onion";
+    private static final String MEMPOOL_GUIDE = "Mempool.guide";
+    private static final String MEMPOOL_GUIDE_HOST = "https://mempool.guide";
     private static final String RATE = "rate";
-    private static final String SYMBOL = "symbol";
     private static final String TIMESTAMP = "timestamp";
 
     private final Set<ExchangeRateUtil.ExchangeRateListener> mExchangeRateListeners = new HashSet<>();
@@ -67,23 +60,13 @@ public class ExchangeRateUtil {
             String provider = PrefsUtil.getExchangeRateProvider();
 
             switch (provider) {
-                case BLOCKCHAIN_INFO:
-                    sendBlockchainInfoRequest();
-                    break;
-                case COINBASE:
-                    sendCoinbaseRequest();
-                    break;
-                case MEMPOOL:
-                    sendMempoolRequest(MEMPOOL_HOST);
-                    break;
-                case MEMPOOL_TOR:
-                    sendMempoolRequest(MEMPOOL_TOR_HOST);
-                    break;
                 case "Custom":
                     sendMempoolRequest(PrefsUtil.getCustomExchangeRateProviderHost());
                     break;
+                case MEMPOOL_GUIDE:
                 default:
-                    sendBlockchainInfoRequest();
+                    sendMempoolRequest(MEMPOOL_GUIDE_HOST);
+                    break;
             }
 
             BBLog.d(LOG_TAG, "Exchange rate request initiated");
@@ -156,84 +139,6 @@ public class ExchangeRateUtil {
 
 
     /**
-     * Creates and sends a request that fetches fiat exchange rate data from "blockchain.info".
-     * When executed this request saves the result in shared preferences and
-     * updates the currentCurrency of the MonetaryUtil Singleton.
-     */
-    private void sendBlockchainInfoRequest() {
-
-        Request rateRequest = new Request.Builder()
-                .url("https://blockchain.info/ticker")
-                .build();
-
-        HttpClient.getInstance().getClient().newCall(rateRequest).enqueue(new Callback() {
-            @Override
-            public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                BBLog.w(LOG_TAG, "Fetching exchange rates from blockchain.info failed");
-            }
-
-            @Override
-            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
-                BBLog.d(LOG_TAG, "Received exchange rates from blockchain.info");
-                String responseData = response.body().string();
-                JSONObject responseJson = null;
-                try {
-                    responseJson = new JSONObject(responseData);
-                } catch (JSONException e) {
-                    BBLog.w(LOG_TAG, "blockchain.info response could not be parsed as json");
-                    BBLog.printStackTrace(e);
-                    if (responseData.toLowerCase().contains("cloudflare") && responseData.toLowerCase().contains("captcha-bypass")) {
-                        broadcastExchangeRateUpdateFailed(ExchangeRateListener.ERROR_CLOUDFLARE_BLOCKED_TOR, RefConstants.ERROR_DURATION_VERY_LONG);
-                    }
-                }
-                if (responseJson != null) {
-                    JSONObject responseRates = parseBlockchainInfoResponse(responseJson);
-                    applyExchangeRatesAndSaveInPreferences(responseRates);
-                }
-            }
-        });
-    }
-
-    /**
-     * Creates and sends a request that fetches fiat exchange rate data from Coinbase.
-     * When executed this request saves the result in shared preferences and
-     * updates the currentCurrency of the MonetaryUtil Singleton.
-     */
-    private void sendCoinbaseRequest() {
-
-        Request rateRequest = new Request.Builder()
-                .url("https://api.coinbase.com/v2/exchange-rates?currency=BTC")
-                .build();
-
-        HttpClient.getInstance().getClient().newCall(rateRequest).enqueue(new Callback() {
-            @Override
-            public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                BBLog.w(LOG_TAG, "Fetching exchange rates from coinbase failed");
-            }
-
-            @Override
-            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
-                BBLog.d(LOG_TAG, "Received exchange rates from coinbase");
-                String responseData = response.body().string();
-                JSONObject responseJson = null;
-                try {
-                    responseJson = new JSONObject(responseData);
-                } catch (JSONException e) {
-                    BBLog.w(LOG_TAG, "Coinbase response could not be parsed as json");
-                    BBLog.printStackTrace(e);
-                    if (responseData.toLowerCase().contains("cloudflare") && responseData.toLowerCase().contains("captcha-bypass") || responseData.toLowerCase().contains("challenge")) {
-                        broadcastExchangeRateUpdateFailed(ExchangeRateListener.ERROR_CLOUDFLARE_BLOCKED_TOR, RefConstants.ERROR_DURATION_VERY_LONG);
-                    }
-                }
-                if (responseJson != null) {
-                    JSONObject responseRates = parseCoinbaseResponse(responseJson, false);
-                    applyExchangeRatesAndSaveInPreferences(responseRates);
-                }
-            }
-        });
-    }
-
-    /**
      * This function parses a mempool exchange rate response.
      * All the response parser functions return a similar formatted JSON Object
      * {"USD":{"rate":0.1231, "timestamp":...},"EUR":{...}}
@@ -254,7 +159,7 @@ public class ExchangeRateUtil {
                 continue;
             try {
                 JSONObject currentCurrency = new JSONObject();
-                currentCurrency.put(RATE, response.getInt(fiatCode) * BBCurrency.RATE_BTC);
+                currentCurrency.put(RATE, response.getDouble(fiatCode) * BBCurrency.RATE_BTC);
                 currentCurrency.put(TIMESTAMP, System.currentTimeMillis() / 1000);
                 sortedRates.put(fiatCode, currentCurrency);
             } catch (JSONException e) {
@@ -269,97 +174,6 @@ public class ExchangeRateUtil {
             } catch (JSONException ignored) {
 
             }
-        }
-
-        return formattedRates;
-    }
-
-    /**
-     * This function parses a blockchain.info exchange rate response.
-     * All the response parser functions return a similar formatted JSON Object
-     * {"USD":{"rate":0.1231, "timestamp":...},"EUR":{...}}
-     *
-     * @param response a JSON response that comes from Blockchain.info
-     * @return
-     */
-    public JSONObject parseBlockchainInfoResponse(JSONObject response) {
-
-        JSONObject formattedRates = new JSONObject();
-        // loop through all returned currencies
-        Iterator<String> iter = response.keys();
-        while (iter.hasNext()) {
-            String fiatCode = iter.next();
-            try {
-                JSONObject ReceivedCurrency = response.getJSONObject(fiatCode);
-                JSONObject currentCurrency = new JSONObject();
-                currentCurrency.put(RATE, ReceivedCurrency.getDouble("15m") * BBCurrency.RATE_BTC);
-                currentCurrency.put(SYMBOL, ReceivedCurrency.getString("symbol"));
-                currentCurrency.put(TIMESTAMP, System.currentTimeMillis() / 1000);
-                formattedRates.put(fiatCode, currentCurrency);
-            } catch (JSONException e) {
-                BBLog.e(LOG_TAG, "Unable to read exchange rate from blockchain.info response.");
-            }
-        }
-
-        // Switch order as blockchain.info has USD first. We want to have it alphabetically.
-        try {
-            JSONObject tempCurrency = formattedRates.getJSONObject("USD");
-            formattedRates.remove("USD");
-            formattedRates.put("USD", tempCurrency);
-        } catch (JSONException e) {
-            BBLog.printStackTrace(e);
-        }
-
-        return formattedRates;
-    }
-
-    /**
-     * This function parses a coinbase exchange rate response.
-     * All the response parser functions return a similar formatted JSON Object
-     * {"USD":{"rate":0.1231, "timestamp":...},"EUR":{...}}
-     *
-     * @param response a JSON response that comes from Coinbases API
-     * @return
-     */
-    public JSONObject parseCoinbaseResponse(JSONObject response, boolean isUnitTest) {
-
-        JSONObject responseRates = null;
-        try {
-            responseRates = response.getJSONObject("data").getJSONObject("rates");
-        } catch (JSONException e) {
-            BBLog.printStackTrace(e);
-        }
-
-        JSONObject formattedRates = new JSONObject();
-        if (responseRates != null) {
-            Iterator<String> iter = responseRates.keys();
-            while (iter.hasNext()) {
-                String rateCode = iter.next();
-
-                try {
-                    if (isUnitTest) {
-                        // We cannot call android.icu stuff in unit tests. Anyway, that is just for filtering out shitcoins which we don't need to cover in the test. Therefore we just skip that part during tests.
-                    } else {
-                        Currency curr = Currency.getInstance(rateCode);
-                        if (curr.getName(Locale.US, Currency.LONG_NAME, null).equals(rateCode)
-                                && curr.getName(Locale.US, Currency.NARROW_SYMBOL_NAME, null).equals(rateCode))
-                            continue;
-                    }
-                } catch (Exception e) {
-                    continue;
-                }
-
-                try {
-                    JSONObject currentCurrency = new JSONObject();
-                    currentCurrency.put(RATE, responseRates.getDouble(rateCode) * BBCurrency.RATE_BTC);
-                    currentCurrency.put(TIMESTAMP, System.currentTimeMillis() / 1000);
-                    formattedRates.put(rateCode, currentCurrency);
-                } catch (JSONException e) {
-                    BBLog.e(LOG_TAG, "Unable to read exchange rate from coinbase response.");
-                }
-            }
-        } else {
-            return null;
         }
 
         return formattedRates;
