@@ -214,6 +214,9 @@ public class CoreLightningApi extends Api {
 
         return CoreLightningNodeService().listNodes(listnodesRequest)
                 .map(response -> {
+                    if (response.getNodesList().isEmpty()) {
+                        throw new RuntimeException("Node not found in gossip graph: " + pubKey);
+                    }
                     List<String> addresses = new ArrayList<>();
                     for (ListnodesNodesAddresses address : response.getNodes(0).getAddressesList())
                         addresses.add(address.getAddress());

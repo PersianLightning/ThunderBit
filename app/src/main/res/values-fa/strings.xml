@@ -947,6 +947,10 @@
     <string name="help_dialog_scan_watchtower_teos">کدهای QR شامل موارد زیر معتبر هستند:\n\n- pubkey@host:port\n- pubkey@host (پورت پیش‌فرض 9814)</string>
     <string name="error_invalid_teos_watchtower_connection_data">لطفاً مطمئن شوید داده‌ها در یکی از قالب‌های زیر هستند:\n\n- pubkey@host:port\n- pubkey@host</string>
     <string name="cln_watchtower_rest_not_configured">برج نگهبان CLN (TEOS) نیازمند پیکربندی فیلدهای اختیاری آدرس CLN REST و رون (Rune) است.\n\nبرای افزودن آن‌ها به جزئیات نود ← تغییر اتصال بروید.</string>
+    <string name="cln_watchtower_rest_not_configured_title">نیاز به پیکربندی CLN REST</string>
+    <string name="cln_watchtower_configure">پیکربندی اتصال</string>
+    <string name="cln_watchtower_configure_connection">پیکربندی اتصال</string>
+    <string name="help_dialog_watchtowers_cln_teos">در Core Lightning، برج‌های نگهبان از طریق افزونه TEOS (watchtower-plugin) و با استفاده از سرویس اختیاری CLN REST (clnrest) و رون (Rune) مدیریت می‌شوند.\n\nمی‌توانید برج‌های TEOS عمومی یا شخصی را ثبت کنید (pubkey@host:port یا pubkey@host با پورت پیش‌فرض 9814)، اتصال آن‌ها را با Ping بررسی کنید، قرارهای معلق را مجدداً تلاش کنید یا یک برج را رها کنید.\n\nبه یاد داشته باشید که برج نگهبان نمی‌تواند به دارایی شما دسترسی پیدا کند. تنها اقدام آن هنگام تقلب طرف مقابل، ارسال تراکنش جریمه و بازگرداندن وجوه به شماست.</string>
     <string name="cln_watchtower_error">خطای برج نگهبان CLN (TEOS):\n\n%1$s</string>
     <string name="cln_watchtower_unavailable">امکان ارتباط با افزونه برج نگهبان CLN (TEOS) وجود ندارد. مطمئن شوید clnrest و watchtower-plugin در حال اجرا هستند.</string>
     <string name="cln_watchtower_add_failed">ثبت برج نگهبان ناموفق بود.</string>

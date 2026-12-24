@@ -1,8 +1,10 @@
 package app.michaelwuensch.bitbanana.listViews.watchtowers;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -30,10 +32,12 @@ import app.michaelwuensch.bitbanana.backends.BackendManager;
 import app.michaelwuensch.bitbanana.backends.coreLightning.connection.CoreLightningRestClient;
 import app.michaelwuensch.bitbanana.baseClasses.BaseAppCompatActivity;
 import app.michaelwuensch.bitbanana.customView.BBButton;
+import app.michaelwuensch.bitbanana.listViews.backendConfigs.ManageBackendConfigsActivity;
 import app.michaelwuensch.bitbanana.listViews.watchtowerSessions.WatchtowerDetailsActivity;
 import app.michaelwuensch.bitbanana.listViews.watchtowers.items.WatchtowerListItem;
 import app.michaelwuensch.bitbanana.models.LightningNodeUri;
 import app.michaelwuensch.bitbanana.models.Watchtower;
+import app.michaelwuensch.bitbanana.setup.ManualSetup;
 import app.michaelwuensch.bitbanana.util.AliasManager;
 import app.michaelwuensch.bitbanana.util.ApiUtil;
 import app.michaelwuensch.bitbanana.util.BBLog;
@@ -42,8 +46,10 @@ import app.michaelwuensch.bitbanana.util.HelpDialogUtil;
 import app.michaelwuensch.bitbanana.util.RefConstants;
 import app.michaelwuensch.bitbanana.wallet.Wallet;
 import app.michaelwuensch.bitbanana.wallet.Wallet_NodesAndPeers;
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.Disposable;
 
 public class WatchtowersActivity extends BaseAppCompatActivity implements WatchtowerSelectListener, SwipeRefreshLayout.OnRefreshListener {
 
@@ -59,10 +65,16 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
     private List<WatchtowerListItem> mWatchtowerItems;
     private TextView mEmptyListText;
     private TextView mClientNotActiveText;
+    private View mClnRestSetupLayout;
+    private BBButton mClnRestConfigureButton;
     private View mOwnWatchtowerLayout;
     private BBButton mOwnWatchtowerButton;
     private LightningNodeUri mOwnWatchtowerUri;
     private CompositeDisposable mCompositeDisposable;
+    private Disposable mListWatchtowersDisposable;
+    private boolean mIsLoadingWatchtowers = false;
+    private boolean mSkipNextResumeRefresh = false;
+    private boolean mHasShownClnRestDialog = false;
     private FloatingActionButton mFab;
 
     @Override
@@ -71,16 +83,18 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
         setContentView(R.layout.activity_manage_watchtowers);
         mCompositeDisposable = new CompositeDisposable();
 
-        // Own watchtower
+        // Own watchtower (LND only; CLN does not expose an own watchtower server)
         mOwnWatchtowerLayout = findViewById(R.id.ownWatchtowerLayout);
         mOwnWatchtowerButton = findViewById(R.id.ownWatchtowerButton);
-        mCompositeDisposable.add(BackendManager.api().getOwnWatchtowerInfo().subscribe(response -> {
-                    mOwnWatchtowerLayout.setVisibility(View.VISIBLE);
-                    mOwnWatchtowerUri = response;
-                }
-                , throwable -> {
-                    BBLog.w(LOG_TAG, "Fetching own watchtower info failed." + throwable.getMessage());
-                }));
+        if (BackendManager.getCurrentBackendType() != BackendConfig.BackendType.CORE_LIGHTNING_GRPC) {
+            mCompositeDisposable.add(BackendManager.api().getOwnWatchtowerInfo().subscribe(response -> {
+                        mOwnWatchtowerLayout.setVisibility(View.VISIBLE);
+                        mOwnWatchtowerUri = response;
+                    }
+                    , throwable -> {
+                        BBLog.w(LOG_TAG, "Fetching own watchtower info failed." + throwable.getMessage());
+                    }));
+        }
         mOwnWatchtowerButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -98,7 +112,11 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
 
         mRecyclerView = findViewById(R.id.watchtowerList);
         mEmptyListText = findViewById(R.id.listEmpty);
+        mEmptyListText.setVisibility(View.GONE);
         mClientNotActiveText = findViewById(R.id.wtClientNotActive);
+        mClnRestSetupLayout = findViewById(R.id.clnRestSetupLayout);
+        mClnRestConfigureButton = findViewById(R.id.clnRestConfigureButton);
+        mClnRestConfigureButton.setOnClickListener(v -> openClnConnectionSettings());
 
         mWatchtowerItems = new ArrayList<>();
 
@@ -130,32 +148,69 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
     protected void onResume() {
         super.onResume();
 
+        if (mSkipNextResumeRefresh) {
+            mSkipNextResumeRefresh = false;
+            return;
+        }
+
         // Update the list
-        updateWatchtowersDisplayList();
+        updateWatchtowersDisplayList(false);
     }
 
-    private void updateWatchtowersDisplayList() {
+    private void updateWatchtowersDisplayList(boolean forceRefresh) {
 
         if (BackendConfigsManager.getInstance().hasAnyBackendConfigs()) {
             if (Wallet.getInstance().isConnectedToNode()) {
+                BackendConfig currentConfig = BackendManager.getCurrentBackendConfig();
+                if (BackendManager.getCurrentBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC
+                        && (currentConfig == null || !currentConfig.hasClnRestConfig())) {
+                    showClnRestNotConfiguredState();
+                    return;
+                }
+
+                mHasShownClnRestDialog = false;
+
+                if (!forceRefresh && mIsLoadingWatchtowers) {
+                    BBLog.d(LOG_TAG, "Skipping duplicate listWatchtowers request while one is already in flight.");
+                    return;
+                }
+
+                if (mListWatchtowersDisposable != null && !mListWatchtowersDisposable.isDisposed()) {
+                    mListWatchtowersDisposable.dispose();
+                }
 
                 BBLog.v(LOG_TAG, "Update Watchtower list.");
+                mIsLoadingWatchtowers = true;
+                mEmptyListText.setVisibility(View.GONE);
+                mClientNotActiveText.setVisibility(View.GONE);
+                mClnRestSetupLayout.setVisibility(View.GONE);
+                mSwipeRefreshLayout.post(() -> {
+                    if (mIsLoadingWatchtowers) {
+                        mSwipeRefreshLayout.setRefreshing(true);
+                    }
+                });
 
-                mCompositeDisposable.add(BackendManager.api().listWatchtowers()
+                mListWatchtowersDisposable = BackendManager.api().listWatchtowers()
                         .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .doFinally(() -> {
+                            mIsLoadingWatchtowers = false;
+                            mSwipeRefreshLayout.setRefreshing(false);
+                        })
                         .subscribe(response -> {
                                     BBLog.d(LOG_TAG, "List watchtowers successful.");
                                     mFab.setVisibility(View.VISIBLE);
                                     mClientNotActiveText.setVisibility(View.GONE);
+                                    mClnRestSetupLayout.setVisibility(View.GONE);
                                     mWatchtowerItems.clear();
                                     ArrayList<String> watchtowersToFetchInfo = new ArrayList<>();
                                     for (Watchtower watchtower : response) {
                                         WatchtowerListItem currItem = new WatchtowerListItem(watchtower);
                                         mWatchtowerItems.add(currItem);
-                                        if (!AliasManager.getInstance().hasUpToDateAliasInfo(watchtower.getPubKey()))
+                                        if (!watchtower.isTeos() && !AliasManager.getInstance().hasUpToDateAliasInfo(watchtower.getPubKey()))
                                             watchtowersToFetchInfo.add(watchtower.getPubKey());
                                     }
-                                    // Show "No watchtowers" if the list is empty
+                                    // Show "No watchtowers" only after a successful empty response
                                     if (mWatchtowerItems.size() == 0) {
                                         mEmptyListText.setVisibility(View.VISIBLE);
                                     } else {
@@ -174,7 +229,7 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                                     mAdapter.replaceAll(mWatchtowerItems);
 
 
-                                    // Fetch aliases for watchtowers if necessary
+                                    // Fetch aliases for non-TEOS watchtowers if necessary
                                     if (watchtowersToFetchInfo.size() > 0) {
                                         BBLog.d(LOG_TAG, "Fetching node info for " + watchtowersToFetchInfo.size() + " nodes.");
 
@@ -184,7 +239,7 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                                                     @Override
                                                     public void onNodeInfoFetched(String pubkey) {
                                                         if (pubkey.equals(watchtowersToFetchInfo.get(watchtowersToFetchInfo.size() - 1)))
-                                                            updateWatchtowersDisplayList();
+                                                            updateWatchtowersDisplayList(false);
                                                     }
                                                 }))
                                                 .subscribe());
@@ -194,7 +249,8 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                                     BBLog.w(LOG_TAG, "Fetching watchtower list failed." + throwable.getMessage());
                                     mFab.setVisibility(View.GONE);
                                     if (isClnRestNotConfigured(throwable)) {
-                                        mClientNotActiveText.setText(R.string.cln_watchtower_rest_not_configured);
+                                        showClnRestNotConfiguredState();
+                                        return;
                                     } else if (BackendManager.getCurrentBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC) {
                                         String errMsg = throwable.getMessage();
                                         if (errMsg != null && !errMsg.trim().isEmpty()) {
@@ -205,13 +261,46 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
                                     } else {
                                         mClientNotActiveText.setText(R.string.lnd_watchtower_client_inactive);
                                     }
+                                    mClnRestSetupLayout.setVisibility(View.GONE);
                                     mClientNotActiveText.setVisibility(View.VISIBLE);
                                     mEmptyListText.setVisibility(View.GONE);
-                                }));
-
-                // Remove refreshing symbol
-                mSwipeRefreshLayout.setRefreshing(false);
+                                });
+                mCompositeDisposable.add(mListWatchtowersDisposable);
             }
+        }
+    }
+
+    private void showClnRestNotConfiguredState() {
+        mIsLoadingWatchtowers = false;
+        mSwipeRefreshLayout.setRefreshing(false);
+        mFab.setVisibility(View.GONE);
+        mEmptyListText.setVisibility(View.GONE);
+        mClientNotActiveText.setVisibility(View.GONE);
+        mWatchtowerItems.clear();
+        mAdapter.replaceAll(mWatchtowerItems);
+        setTitle(getResources().getString(R.string.activity_watchtowers));
+        mClnRestSetupLayout.setVisibility(View.VISIBLE);
+
+        if (!mHasShownClnRestDialog && !isFinishing()) {
+            mHasShownClnRestDialog = true;
+            View titleView = LayoutInflater.from(this).inflate(R.layout.help_dialog_title, null);
+            new AlertDialog.Builder(this)
+                    .setCustomTitle(titleView)
+                    .setMessage(R.string.cln_watchtower_rest_not_configured)
+                    .setCancelable(true)
+                    .setPositiveButton(R.string.cln_watchtower_configure, (dialog, which) -> openClnConnectionSettings())
+                    .setNegativeButton(R.string.ok, (dialog, which) -> {
+                    })
+                    .show();
+        }
+    }
+
+    private void openClnConnectionSettings() {
+        BackendConfig currentConfig = BackendManager.getCurrentBackendConfig();
+        if (currentConfig != null && currentConfig.getId() != null) {
+            Intent intent = new Intent(WatchtowersActivity.this, ManualSetup.class);
+            intent.putExtra(ManageBackendConfigsActivity.NODE_ID, currentConfig.getId());
+            startActivity(intent);
         }
     }
 
@@ -276,7 +365,11 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
         int id = item.getItemId();
 
         if (id == R.id.helpButton) {
-            HelpDialogUtil.showDialog(WatchtowersActivity.this, getString(R.string.settings_featureWatchtowers_summary) + "\n\n" + getString(R.string.help_dialog_watchtowers));
+            if (BackendManager.getCurrentBackendType() == BackendConfig.BackendType.CORE_LIGHTNING_GRPC) {
+                HelpDialogUtil.showDialog(WatchtowersActivity.this, getString(R.string.settings_featureWatchtowers_summary) + "\n\n" + getString(R.string.help_dialog_watchtowers_cln_teos));
+            } else {
+                HelpDialogUtil.showDialog(WatchtowersActivity.this, getString(R.string.settings_featureWatchtowers_summary) + "\n\n" + getString(R.string.help_dialog_watchtowers));
+            }
             return true;
         }
 
@@ -286,7 +379,7 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
     @Override
     public void onRefresh() {
         if (BackendConfigsManager.getInstance().hasAnyBackendConfigs() && Wallet.getInstance().isConnectedToNode()) {
-            updateWatchtowersDisplayList();
+            updateWatchtowersDisplayList(true);
         } else {
             mSwipeRefreshLayout.setRefreshing(false);
         }
@@ -299,13 +392,17 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
             if (data != null) {
                 LightningNodeUri nodeUri = (LightningNodeUri) data.getSerializableExtra(ScanWatchtowerActivity.EXTRA_NODE_URI);
                 if (nodeUri != null) {
+                    mSkipNextResumeRefresh = true;
                     String address = nodeUri.hasPort() ? nodeUri.getHost() + ":" + nodeUri.getPort() : nodeUri.getHost();
+                    mSwipeRefreshLayout.setRefreshing(true);
                     mCompositeDisposable.add(BackendManager.api().addWatchtower(nodeUri.getPubKey(), address)
                             .timeout(ApiUtil.getBackendTimeout(), TimeUnit.SECONDS)
+                            .observeOn(AndroidSchedulers.mainThread())
                             .subscribe(() -> {
                                 BBLog.d(LOG_TAG, "Successfully added watchtower.");
-                                updateWatchtowersDisplayList();
+                                updateWatchtowersDisplayList(true);
                             }, throwable -> {
+                                mSwipeRefreshLayout.setRefreshing(false);
                                 BBLog.e(LOG_TAG, "Error adding watchtower: " + throwable.getMessage());
                                 String errMsg = throwable.getMessage() != null && !throwable.getMessage().trim().isEmpty()
                                         ? throwable.getMessage()
@@ -318,10 +415,11 @@ public class WatchtowersActivity extends BaseAppCompatActivity implements Watcht
 
         if (requestCode == REQUEST_CODE_WATCHTOWER_ACTION) {
             if (resultCode == WatchtowerDetailsActivity.RESPONSE_CODE_REMOVE_WATCHTOWER) {
+                mSkipNextResumeRefresh = true;
                 new Handler().postDelayed(new Runnable() {
                     @Override
                     public void run() {
-                        updateWatchtowersDisplayList();
+                        updateWatchtowersDisplayList(true);
                     }
                 }, 500);
             }
