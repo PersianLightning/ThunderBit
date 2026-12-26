@@ -1,10 +1,10 @@
 # ThunderBit Privacy Notice
 
-This Privacy Notice describes the privacy practices applicable to your use of the **ThunderBit** Android application (the "App"), maintained by **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
+This Privacy Notice describes the privacy practices applicable to your use of the **ThunderBit** Android application (the "App"), maintained by **Ali2k** ([github.com/Ali2kCom](https://github.com/Ali2kCom)) under **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
 
 ## 1. Zero Telemetry & Zero Tracking
 
-ThunderBit is a self-custodial, open-source Bitcoin Lightning node remote control. PersianLightning does **not** collect, store, transmit, or share personal data, analytics, crash telemetry, or tracking identifiers. There are no ads, third-party analytics SDKs, or user accounts.
+ThunderBit is a self-custodial, open-source Bitcoin Lightning node remote control. The maintainer (**Ali2k**) and **PersianLightning** do **not** collect, store, transmit, or share personal data, analytics, crash telemetry, or tracking identifiers. There are no ads, third-party analytics SDKs, or user accounts.
 
 ## 2. Network Connections You Control
 

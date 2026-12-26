@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub Release](https://badgen.net/github/release/PersianLightning/ThunderBit/?color=yellow)](https://github.com/PersianLightning/ThunderBit/releases/latest)
 
-**ThunderBit** is an open-source, self-custodial Android remote control for Bitcoin Lightning nodes, maintained by **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
+**ThunderBit** is an open-source, self-custodial Android remote control for Bitcoin Lightning nodes, maintained by **Ali2k** under **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
 
 ThunderBit is a fork of upstream [BitBanana](https://github.com/michaelWuensch/BitBanana) by Michael Wuensch (which itself forked from Zap Android). All upstream MIT attribution and core node-management capabilities are preserved.
 
@@ -35,7 +35,9 @@ ThunderBit is designed for verifiable, reproducible builds with zero proprietary
 - **Bug Reports & Issues**: [https://github.com/PersianLightning/ThunderBit/issues](https://github.com/PersianLightning/ThunderBit/issues)
 - **Privacy Notice**: [PRIVACY.md](PRIVACY.md)
 
-## License & Attribution
+## Maintainer & License
+
+ThunderBit is authored and maintained by **Ali2k** ([github.com/Ali2kCom](https://github.com/Ali2kCom)) and published under the **PersianLightning** organization ([github.com/PersianLightning/ThunderBit](https://github.com/PersianLightning/ThunderBit)).
 
 ThunderBit is released under the **MIT License** — see [LICENSE](LICENSE).
 Based on [BitBanana](https://github.com/michaelWuensch/BitBanana) (Copyright © 2019–present Michael Wuensch) and Zap Android (Copyright © 2019–present Jack Mallers).
