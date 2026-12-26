@@ -35,9 +35,6 @@ ThunderBit is designed for verifiable, reproducible builds with zero proprietary
 - **Bug Reports & Issues**: [https://github.com/PersianLightning/ThunderBit/issues](https://github.com/PersianLightning/ThunderBit/issues)
 - **Privacy Notice**: [PRIVACY.md](PRIVACY.md)
 
-## Maintainer & License
+## License & Attribution
 
-ThunderBit is authored and maintained by **Ali2k** ([github.com/Ali2kCom](https://github.com/Ali2kCom)) and published under the **PersianLightning** organization ([github.com/PersianLightning/ThunderBit](https://github.com/PersianLightning/ThunderBit)).
-
-ThunderBit is released under the **MIT License** — see [LICENSE](LICENSE).
-Based on [BitBanana](https://github.com/michaelWuensch/BitBanana) (Copyright © 2019–present Michael Wuensch) and Zap Android (Copyright © 2019–present Jack Mallers).
+ThunderBit is maintained by **Ali2k** under **PersianLightning** and released under the [MIT License](LICENSE), based on BitBanana (© 2019–present Michael Wuensch) and Zap Android (© 2019–present Jack Mallers).
