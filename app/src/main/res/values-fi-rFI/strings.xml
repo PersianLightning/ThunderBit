@@ -23,7 +23,7 @@
     <string name="today">Tänään</string>
     <string name="yesterday">Eilen</string>
     <string name="fee">Välityspalkkio</string>
-    <string name="confirmExit">Haluatko varmasti poistua BitBananaista / sovelluksesta?</string>
+    <string name="confirmExit">Haluatko varmasti poistua ThunderBitista / sovelluksesta?</string>
     <string name="or">tai</string>
     <string name="max_amount">Maksimi määrä:</string>
     <string name="min_amount">Pienini määrä:</string>
@@ -118,7 +118,7 @@
     <string name="channel_visibility_private">yksityinen</string>
     <string name="channel_visibility_public">julkinen</string>
     <string name="channel_visibility">Näkyvyys</string>
-    <string name="setup_connect_heading">Miten haluat käyttää BitBananaa?</string>
+    <string name="setup_connect_heading">Miten haluat käyttää ThunderBita?</string>
     <string name="setup_connect_local_description">Luo lompakko tällä puhelimella.</string>
     <string name="setup_connect_local_button">Luo Lompakko</string>
     <string name="setup_connect_remote_description">Etähallinnoi omaa solmua / nodea.</string>
@@ -148,7 +148,7 @@
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Aiot maksaa %1$s %% verkkomaksuina.\n\nMahdollisia ratkaisuja:\n- kokeile salamamaksua sen sijaan\n- valitse pienempi maksu, odota pidempään\n- yritä myöhemmin uudelleen\n- asioida isompi summa\n\nHaluatko silti jatkaa?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Olet antanut määrän fiat-valuutassa, mutta vaihtokurssien tiedot ovat vanhoja (päivitetty viimeksi %1$s tuntia sitten).\nVarmista verkkoyhteytesi toiminta tai pyydä maksua bitcoin-määräisenä.\n\nHaluatko jatkaa fiat-määräisenä?</string>
     <string name="guardian_remoteConnect">Oletko varma että haluat yhdistää \n\n%1$s\n\nVarmista palvelimen osoite huolellisesti.</string>
-    <string name="guardian_externalLink">Olet avaamassa selaimessa linkkiä joka sisältää luottamuksellista tietoa. BitBanana suojaa kaiken liikenteesi kun Tor-yhteydet ovat käytössä. Selaimesi ei näin tee. Käytä Tor-selainta, mikäli haluat säilyttää tämän yhteyden tiedot luottamuksellisina.</string>
+    <string name="guardian_externalLink">Olet avaamassa selaimessa linkkiä joka sisältää luottamuksellista tietoa. ThunderBit suojaa kaiken liikenteesi kun Tor-yhteydet ovat käytössä. Selaimesi ei näin tee. Käytä Tor-selainta, mikäli haluat säilyttää tämän yhteyden tiedot luottamuksellisina.</string>
     <string name="settings_category_general">Yleiset</string>
     <string name="settings_category_security">Turvallisuus</string>
     <string name="settings_category_help">Apua</string>
@@ -157,18 +157,18 @@
     <string name="settings_currency">Vaihtoehtoinen Yksikkö</string>
     <string name="settings_language">Kieli</string>
     <string name="settings_scan_clipboard">Tarkista leikepöytä</string>
-    <string name="settings_scan_clipboard_summary">Anna BitBananain automaattisesti tarkistaa leikepöytä.</string>
+    <string name="settings_scan_clipboard_summary">Anna ThunderBitin automaattisesti tarkistaa leikepöytä.</string>
     <string name="settings_systemLanguage">Järjestelmän kieli</string>
     <string name="settings_manageChannels">Hallitsee Salamakanavia</string>
     <string name="settings_scramblePin">Sekoita PIN näyttö</string>
     <string name="settings_preventScreenRecording">Estä näytön tallennus</string>
-    <string name="settings_hideTotalBalance_explanation">Kokonaissaldo on nyt piilotettu. Näytä saldo napauttamalla pääsivulla olevaa BitBanana-logoa.</string>
+    <string name="settings_hideTotalBalance_explanation">Kokonaissaldo on nyt piilotettu. Näytä saldo napauttamalla pääsivulla olevaa ThunderBit-logoa.</string>
     <string name="settings_resetSecurityWarnings">Palauta alkuperäiset turvallisuusilmoitukset</string>
     <string name="settings_help">Tarvitsetko apua?</string>
     <string name="settings_reportIssue">Ilmoita ongelmasta</string>
-    <string name="settings_about">Tietoa BitBananaista</string>
+    <string name="settings_about">Tietoa ThunderBitista</string>
     <string name="settings_advanced_settings">Edistyneet Asetukset</string>
-    <string name="settings_restartRequired">Muutoksen myötä BitBanana uudelleenkäynnistetään. Haluatko jatkaa?</string>
+    <string name="settings_restartRequired">Muutoksen myötä ThunderBit uudelleenkäynnistetään. Haluatko jatkaa?</string>
     <string name="settings_enableBiometrics">Ota biometriset tunnisteet käyttöön</string>
     <string name="settings_changePin">Vaihda/Poista PIN</string>
     <string name="settings_addPin">Suoja PIN-koodilla</string>
@@ -183,12 +183,12 @@
     <string name="error">Virhe</string>
     <string name="error_blockExplorer_title">Lohkoselain</string>
     <string name="error_blockExplorer_message" comment="Parameters are:  %1$s: Name of selected block explorer, %2$s: 'mainnet' or 'testnet'">"Nyt käytössä oleva lohkoketjuselain (%1$s) ei tuettuja %2$s. \nMene asetuksiin ja valitse jatkaaksesi toinen lohkoketjuselain (Explorer)."</string>
-    <string name="error_zeroAmountPaymentRequest">Tämän maksupyynnön summa on nolla. BitBanana ei tue nolla-summan maksuja, sillä niihin liittyy turvallisuus riskejä.</string>
+    <string name="error_zeroAmountPaymentRequest">Tämän maksupyynnön summa on nolla. ThunderBit ei tue nolla-summan maksuja, sillä niihin liittyy turvallisuus riskejä.</string>
     <string name="error_paymentRequestExpired">Tämä maksupyyntö on vanhentunut.</string>
     <string name="error_useTestnetRequest">Olet yhdistettynä TESTNET-verkkoon. Käytä TESTNET-osoitteita ja -maksupyyntöjä.</string>
     <string name="error_useMainnetRequest">Olet yhdistettynä MAINNET-verkkoon. Käytä MAINNET-osoitteita ja -maksupyyntöjä.</string>
     <string name="error_useRegtestRequest">Olet yhdistettynä REGTEST-verkkoon. Käytä REGTEST-osoitteita ja -maksupyyntöjä.</string>
-    <string name="error_cameraPermissionRequired">Jotta voit lukea QR-koodeja tulee sinun antaa BitBanana:lle kameran käyttöoikeus.</string>
+    <string name="error_cameraPermissionRequired">Jotta voit lukea QR-koodeja tulee sinun antaa ThunderBit:lle kameran käyttöoikeus.</string>
     <string name="error_emptyClipboardPayment">Leikepöydällä ei ole maksutietoa.</string>
     <string name="error_emptyClipboardConnect">Leikepöydällä ei ole yhteystietoa.</string>
     <string name="error_qr_code_result_null">QR-koodi ei luettavissa, ole hyvä ja yritä uudelleen.</string>
@@ -210,7 +210,7 @@
     <string name="error_connection_unknown">Yhteys epäonnistui.</string>
     <string name="error_connection_tor_bootstrapping">Tor käynnistys ei onnistunut.
 \n
-\nBitBanana Android sisältää sisäänrakennetun Tor-tuen. Mikäli käytät Orbot -sovellusta, poista BitBanana Orbotin Tor sovelluslistalta tai poista Orbot kokonaan käytöstä.</string>
+\nThunderBit Android sisältää sisäänrakennetun Tor-tuen. Mikäli käytät Orbot -sovellusta, poista ThunderBit Orbotin Tor sovelluslistalta tai poista Orbot kokonaan käytöstä.</string>
     <string name="error_connection_wallet_locked">Avaathan lompakon.</string>
     <string name="error_connection_btcpay_invalid_json">BTCPay-palvelimen konfiguraatiotiedot sisältävän JSON muoto on virheellinen.</string>
     <string name="error_connection_btcpay_invalid_config">BTCPay-palvelimen konfiguraatio ei sisällä BTC GRPC -määrityksiä.</string>
@@ -332,7 +332,7 @@
     <string name="drawer_menu_contacts">Yhteystiedot</string>
     <string name="drawer_menu_backup">Varmistus</string>
     <string name="drawer_menu_buy">Osta Bitcoineja</string>
-    <string name="support_contribute_description">Auta parantamaan BitBanana:ia.</string>
+    <string name="support_contribute_description">Auta parantamaan ThunderBit:ia.</string>
     <string name="support_issue_description">Löysitkö virheen? Välitä tieto meille!</string>
     <string name="support_privacy_description">Yksityisyytesi on meille täskeää.</string>
     <string name="support_help_description">Tutustu dokumentaatioon</string>
@@ -445,7 +445,7 @@
     <string name="activity_bolt12_create_offer">Luo maksukoodi</string>
     <string name="activity_forwarding">Reititys</string>
     <string name="demo_setupNodeFirst">Sinun on ensin muodostettava yhteys solmuun.</string>
-    <string name="guardian_oldNodeSoftwareVersion">On päivityksen aika!\n\nSolmu, johon olet yhteydessä, toimii %1$s:n vanhentuneessa versiossa. BitBanana ei enää tue %2$s edeltäviä versioita.</string>
+    <string name="guardian_oldNodeSoftwareVersion">On päivityksen aika!\n\nSolmu, johon olet yhteydessä, toimii %1$s:n vanhentuneessa versiossa. ThunderBit ei enää tue %2$s edeltäviä versioita.</string>
     <string name="guardian_zero_amount_invoice">Tämä lasku ei ilmoita summaa. Vaikka se on erittäin epätodennäköistä, laskuja, joissa ei ole tiettyä summaa, voidaan hyödyntää ja vastaanottaja saa siinä tapauksessa odotettua vähemmän. Jos mahdollista, käytä laskua tietyllä summalla.</string>
     <string name="guardian_backup_overrides_existing_data">Osa tiedoista on jo olemassa!\nVarmuuskopion palauttaminen poistaa kaikki seuraavat tiedot ennen palauttamista:\n\n- Solmuyhteystiedot\n- Yhteystiedot\n\nJatketaanko?</string>
     <string name="guardian_certificate_verification">Jos varmenteen vahvistus on poistettu käytöstä, olet alttiina välimieshyökkäykselle. Tee tämä vain, jos tiedät mitä olet tekemässä.\n\nSen sijaan on suositeltavaa määrittää varmenteen asetukset oikein.\nTämä tarkoittaa, että solmun varmenteessa on oltava tässä yhteysasetuksessa käyttämäsi isäntänimi. Lisää isäntänimi lnd.conf-tiedostoon tlsextradomain ennen varmenteen uudelleenluomista.</string>
@@ -461,13 +461,13 @@
     <string name="total">Yhteensä</string>
     <string name="change">Muuta</string>
     <string name="activity_payment_route">Maksureitti</string>
-    <string name="guardian_release_utxo">Et ole lukinnut tätä UTXO:ta BitBanana-käyttöliittymästä, mutta se on todennäköisesti lukittu hyvästä syystä. Avaa lukitus vain, jos olet varma, että se on välttämätöntä.</string>
+    <string name="guardian_release_utxo">Et ole lukinnut tätä UTXO:ta ThunderBit-käyttöliittymästä, mutta se on todennäköisesti lukittu hyvästä syystä. Avaa lukitus vain, jos olet varma, että se on välttämätöntä.</string>
     <string name="settings_currency_none">Ei mitään</string>
     <string name="settings_lockScreenTimeout">Automaattilukituksen aikakatkaisu</string>
     <string name="settings_hapticPin">Tuntopohjainen PIN-palaute</string>
     <string name="disable">Poista käytöstä</string>
     <string name="settings_custom">Mukautettu…</string>
-    <string name="settings_hideAllBalances_explanation">Kaikki saldot on nyt sumennettu ja kokonaissaldo piilotettu BitBanana-logon taakse. Voit näyttää saldosi väliaikaisesti napauttamalla mitä tahansa sumennettua kenttää tai BitBanana-logoa.</string>
+    <string name="settings_hideAllBalances_explanation">Kaikki saldot on nyt sumennettu ja kokonaissaldo piilotettu ThunderBit-logon taakse. Voit näyttää saldosi väliaikaisesti napauttamalla mitä tahansa sumennettua kenttää tai ThunderBit-logoa.</string>
     <string name="settings_hideBalance">Piilota saldo</string>
     <string name="settings_hideBalanceType_total">Vain kokonaissaldo</string>
     <string name="settings_payer_data">Maksuntunnistus</string>

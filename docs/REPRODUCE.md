@@ -8,7 +8,6 @@ Without reproducibility, there is no reliable method to ensure that the distribu
 
 ## What do you want to verify
 
-There are multiple ways to obtain BitBanana, and the verification process depends on the specific release you want to check.
+There are multiple ways to obtain ThunderBit, and the verification process depends on the specific release you want to check.
 
-- verify the [Playstore release](REPRODUCE_PLAYSTORE.md)
 - verify the [GitHub or F-Droid release](REPRODUCE_GITHUB.md)

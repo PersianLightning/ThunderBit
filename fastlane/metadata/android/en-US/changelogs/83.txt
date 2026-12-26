@@ -1,1 +1,0 @@
-Fixed the app lock not being applied in some cases after closing the app from the recent apps screen.

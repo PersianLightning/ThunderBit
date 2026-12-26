@@ -23,7 +23,7 @@
     <string name="today">今日</string>
     <string name="yesterday">昨日</string>
     <string name="fee">路由费</string>
-    <string name="confirmExit">确认退出BitBanana吗？</string>
+    <string name="confirmExit">确认退出ThunderBit吗？</string>
     <string name="or">或</string>
     <string name="max_amount">最大金额</string>
     <string name="min_amount">最小金额</string>
@@ -89,7 +89,7 @@
     <string name="settings_systemLanguage">系统语言</string>
     <string name="settings_help">需要帮助吗？</string>
     <string name="settings_reportIssue">报告问题</string>
-    <string name="settings_about">关于 BitBanana</string>
+    <string name="settings_about">关于 ThunderBit</string>
     <string name="settings_changePin">修改/移除 PIN</string>
     <string name="settings_blockExplorer">区块浏览器</string>
     <string name="settings_addressType">比特币地址类型</string>

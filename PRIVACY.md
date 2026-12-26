@@ -1,16 +1,22 @@
-This BitBanana Privacy Notice describes the privacy practices that are applicable to your use of the BitBanana mobile application (the “App”) provided by Michael Wünsch (the “Author”).
+# ThunderBit Privacy Notice
 
-### A. Privacy Practices. 
-The Author intends for users to be able to use the functionality of the App on a decentralized, anonymous basis. The Author therefore does not collect, use, maintain or share any personal information about you when you use the App, and the Author does not use any tracking technology to track your use of the App. The Author also does not allow third parties to collect personal information about you when you use the App, or to use tracking technology to track your use of the App. Any information that you provide to us when you communicate with our customer or technical support departments will only be used for purposes of addressing your specific support request.
+This Privacy Notice describes the privacy practices applicable to your use of the **ThunderBit** Android application (the "App"), maintained by **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
 
-### B. Third Party App Stores. 
-If you purchase or access the App through a third party app store, such as iTunes or Google Play (an “App Store”), you will have a separate, additional account relationship with that App Store and the information you provide to that App Store will be handled in accordance with the privacy practices of the applicable App Store. App Stores are not partners or representatives of the Author and the Author is not responsible for the acts or omissions of an App Store with regard to the collection, use, maintenance or disclosure of your information. If you want to change your preferences with regard to how an applicable App Store collects or uses your information, you should review the privacy practices of the applicable App Store and adjust your privacy or other settings directly through the applicable App Store. The Author will not receive or have access to any of the information you provide to, or that is collected by, an applicable App Store.
+## 1. Zero Telemetry & Zero Tracking
 
-### C. No Use by Children. 
-The App is not intended for use by children under the age of eighteen (18). If you are under the age of eighteen (18), please do not use the App.
+ThunderBit is a self-custodial, open-source Bitcoin Lightning node remote control. PersianLightning does **not** collect, store, transmit, or share personal data, analytics, crash telemetry, or tracking identifiers. There are no ads, third-party analytics SDKs, or user accounts.
 
-### D. Modifications to this Privacy Notice. 
-We will notify you of material changes to this Privacy Notice, including changes regarding how we collect, use, maintain or share your information, by posting the modified privacy notice on the App at least thirty (30) days before the effective date of the changes. If you do not agree to the changes, you should discontinue your use of the App prior to the time the modified privacy notice takes effect. If you continue using the App after the modified privacy notice takes effect, you will be bound by the modified privacy notice.
+## 2. Network Connections You Control
 
-### E. How to Contact Us. 
-Please also feel free to contact us at bitbananawallet@proton.me if you have any questions about this Privacy Notice.
+- **Your Lightning Node**: ThunderBit connects directly to the node(s) you configure (Core Lightning gRPC, LND gRPC, LndHub, or Nostr Wallet Connect). All credentials and certificates are stored locally on your device in encrypted storage.
+- **Optional CLN REST (`clnrest`) & Rune**: If you optionally configure a `CLN REST URL` and `Rune` for Core Lightning TEOS watchtower management, ThunderBit sends RPC requests exclusively to your configured endpoint and never transmits your Rune to any third party.
+- **Explorer, Exchange Rates & Fee Estimation**: By default, ThunderBit queries `https://mempool.guide` for block explorer links, fiat exchange rates, and fee estimates. You can switch fee estimation to your node's **Internal** estimator or configure any **Custom** self-hosted Mempool instance in Advanced Settings.
+- **Tor & VPN Support**: ThunderBit includes built-in Tor support (with automatic `.onion` routing) and optional VPN automation so you can route traffic privately.
+
+## 3. Third-Party Distribution
+
+If you install ThunderBit from F-Droid, GitHub, or another distribution channel, that platform's own privacy practices apply to your download.
+
+## 4. Contact
+
+For privacy or security questions, open an issue or review documentation at [https://thunderbit.persianlightning.com](https://thunderbit.persianlightning.com) or [https://github.com/PersianLightning/ThunderBit/issues](https://github.com/PersianLightning/ThunderBit/issues).

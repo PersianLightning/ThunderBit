@@ -23,7 +23,7 @@
     <string name="today">Днес</string>
     <string name="yesterday">Вчера</string>
     <string name="fee">Такса</string>
-    <string name="confirmExit">Наистина ли искате да излезете от BitBanana?</string>
+    <string name="confirmExit">Наистина ли искате да излезете от ThunderBit?</string>
     <string name="or">или</string>
     <string name="max_amount">Максимално Кол-во:</string>
     <string name="min_amount">Минимално Кол-во:</string>
@@ -108,7 +108,7 @@
     <string name="channel_open">Отвори Канал</string>
     <string name="channel_open_success">Отварянето на канала бе инициализирано успешно</string>
     <string name="channel_open_error">Грешка при отварянето на канала</string>
-    <string name="setup_connect_heading">Как искате да ползвате BitBanana?</string>
+    <string name="setup_connect_heading">Как искате да ползвате ThunderBit?</string>
     <string name="setup_connect_local_description">Създава портфейл на този телефон.</string>
     <string name="setup_connect_local_button">Създаване на Портфейл</string>
     <string name="setup_connect_remote_description">Контролира Ваш собствен нод дистанционно.</string>
@@ -134,7 +134,7 @@
     <string name="guardian_copyToClipboard_lightning">Ако копирате тези данни в клипборда, други приложения (включително злонамерени) ще могат да ги достигнат и модифицират.\n\nЗа да сте сигурни, че нищо не е променено при поставянето, сравнете края с:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Винаги проверявайте последните 3-5 знака, когато поставяте от клипборда. Злонамерено приложение може да е променило адреса без Вие да сте забелязали.</string>
     <string name="guardian_disableScrambledPin"> Ако ПИН-ът Ви не е разбъркан е лесно той да бъде познат само като се наблюдават движенията на пръстите Ви.</string>
-    <string name="guardian_disableScreenProtection">Ако разрешите записване на екрана, злонамерен софтуер  би могъл да запише видео или да заснеме екрана Ви докато използвате BitBanana. Препоръчваме да деактивирате това само докато искате да запишете видео или да правите скрийншотове.</string>
+    <string name="guardian_disableScreenProtection">Ако разрешите записване на екрана, злонамерен софтуер  би могъл да запише видео или да заснеме екрана Ви докато използвате ThunderBit. Препоръчваме да деактивирате това само докато искате да запишете видео или да правите скрийншотове.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">На път сте да платите %1$s%% в такси към копачите.\n\nВъзможни решения:\n- опитайте lightning плащане вместо това\n- изберете по-ниска такса и чакайте по-дълго\n- опитайте по-късно\n- транзактирайте с по-голямо кол-во\n\nИскате ли да продължите въпреки това?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Вие сте заявили кол-во във фиат, но данните за курса са стари (получени преди %1$s часа).\nУверете се, че имате Интернет връзка или обмислете възможността да заявите сумата директно в Биткойн.\n\nИскате ли да продължите въпреки това?</string>
     <string name="guardian_remoteConnect">Сигурни ли сте, че искате да се свържете с\n\n%1$s\n\nМоля проверете адреса внимателно.</string>
@@ -146,7 +146,7 @@
     <string name="settings_currency">Вторична единица</string>
     <string name="settings_language">Език</string>
     <string name="settings_scan_clipboard">Проверка на клипборда</string>
-    <string name="settings_scan_clipboard_summary">Автоматично проверява клипборда за данни, които BitBanana може да използва.</string>
+    <string name="settings_scan_clipboard_summary">Автоматично проверява клипборда за данни, които ThunderBit може да използва.</string>
     <string name="settings_hapticPin">Осезаема ПИН обратна връзка</string>
     <string name="settings_systemLanguage">Системен Език</string>
     <string name="settings_manageChannels">Управление на lightning канали</string>
@@ -156,9 +156,9 @@
     <string name="settings_resetSecurityWarnings">Нулиране на Предупрежденията за Сигурност</string>
     <string name="settings_help">Нужда от помощ?</string>
     <string name="settings_reportIssue">Докладване на проблем</string>
-    <string name="settings_about">За BitBanana</string>
+    <string name="settings_about">За ThunderBit</string>
     <string name="settings_advanced_settings">Разширени настройки</string>
-    <string name="settings_restartRequired">BitBanana ще бъде рестартиран, за да направи тази промяна. Искате ли да продължите?</string>
+    <string name="settings_restartRequired">ThunderBit ще бъде рестартиран, за да направи тази промяна. Искате ли да продължите?</string>
     <string name="settings_enableBiometrics">Включване на Биометрична Автентикация</string>
     <string name="settings_changePin">Смени/Премахни ПИН</string>
     <string name="settings_addPin">Защити с ПИН</string>
@@ -175,7 +175,7 @@
     <string name="error_useTestnetRequest">Свързани сте с TESTNET. Моля използвайте TESTNET адреси или заявки за плащания.</string>
     <string name="error_useMainnetRequest">Свързани сте с MAINNET. Моля използвайте MAINNET адреси или заявки за плащания.</string>
     <string name="error_useRegtestRequest">Свързани сте с REGTEST. Моля използвайте REGTEST адреси или заявки за плащания.</string>
-    <string name="error_cameraPermissionRequired">За да сканирате QR-кодове трябва да разрешите на BitBanana да използва камерата.</string>
+    <string name="error_cameraPermissionRequired">За да сканирате QR-кодове трябва да разрешите на ThunderBit да използва камерата.</string>
     <string name="error_emptyClipboardPayment">Клипбордът Ви не съдържа никакви данни за плащания.</string>
     <string name="error_emptyClipboardConnect">Клипбордът Ви не съдържа никакви данни за свързване.</string>
     <string name="error_qr_code_result_null">Неуспешно четене на QR-Код, моля опитайте отново.</string>
@@ -273,7 +273,7 @@
 \n- pubkey@host:port</string>
     <string name="help_dialog_scanConnectionInfo">QR-Кодове, съдържащи следните, са валидни: \n \n- Lndconnect string (lndconnect://...) \n- BtcPay Server connection (config=...) \n- Пълното съдържание на Вашия BTCPay Server config файл</string>
     <string name="help_dialog_LightningVsOnChain">Lightning:\n\n+ мигновен\n+ ниски такси\n- не винаги възможен\n\nПерфектен за малки транзакции.\nИзползвайте винаги, щом може.\n\n\nOn-Chain:\n\n+ винаги възможен\n- по-бавен\n- по-високи такси\n\nПодходящ за големи транзакции.\nИзползвайте, когато Lightning не е възможен.</string>
-    <string name="help_dialog_scanGeneric">Всичко е разрешено тук.\nСамо сканирайте QR-Код и BitBanana автоматично ще определи какво да направи, взависимост от предоставените данни.</string>
+    <string name="help_dialog_scanGeneric">Всичко е разрешено тук.\nСамо сканирайте QR-Код и ThunderBit автоматично ще определи какво да направи, взависимост от предоставените данни.</string>
     <string name="help_dialog_identity">This is your identity on the lightning network.\n\nWhen you tap on your avatar image you will reveal a QR-Code.\nOthers can scan that code and add you to their contacts, open channels with your or send money to you.\n\nThis avatar is unique.\nIt was automatically generated based on your public key and cannot be changed.</string>
     <string name="delete">Изтрий</string>
     <string name="rename">Преименувай</string>
@@ -303,7 +303,7 @@
     <string name="drawer_menu_channels">Канали</string>
     <string name="drawer_menu_backup">Резерв.Копие</string>
     <string name="drawer_menu_buy">Купете Биткойн</string>
-    <string name="support_contribute_description">Помогнете за подобряването на BitBanana.</string>
+    <string name="support_contribute_description">Помогнете за подобряването на ThunderBit.</string>
     <string name="support_issue_description">Намерихте бъг? Кажете ни!</string>
     <string name="support_privacy_description">Грижим се за Вашата поверителност.</string>
     <string name="support_help_description">Посетете документацията ни.</string>

@@ -24,7 +24,7 @@
     <string name="today">Bugün</string>
     <string name="yesterday">Dün</string>
     <string name="fee">Ücret</string>
-    <string name="confirmExit">Gerçekten BitBanana den çıkmak istiyor musun?</string>
+    <string name="confirmExit">Gerçekten ThunderBit den çıkmak istiyor musun?</string>
     <string name="or">veya</string>
     <string name="max_amount">Maksimum ücret:</string>
     <string name="retry">Yeniden dene</string>
@@ -83,7 +83,7 @@
     <string name="settings_resetSecurityWarnings">Güvenlik ayarlarını sıfırla</string>
     <string name="settings_help">Yardım ister misin?</string>
     <string name="settings_reportIssue">Bir Sorunu Bildirin</string>
-    <string name="settings_about">BitBanana hakkında</string>
+    <string name="settings_about">ThunderBit hakkında</string>
     <string name="settings_advanced_settings">Gelişmiş ayarlar</string>
     <string name="settings_enableBiometrics">Biyometrik kimlik doğrulamayı etkinleştirme</string>
     <string name="settings_blockExplorer">Blok Gezgini</string>
@@ -93,7 +93,7 @@
     <string name="error_paymentRequestExpired">Bu ödeme isteğinin süresi doldu.</string>
     <string name="error_useTestnetRequest">TESTNET\'e bağlısınız. Lütfen TESTNET adreslerini veya ödeme isteklerini kullanın.</string>
     <string name="error_useMainnetRequest">MAINNET\'e bağlısınız. Lütfen MAINNET adreslerini veya ödeme isteklerini kullanın.</string>
-    <string name="error_cameraPermissionRequired">QR-Codes\'u taratmak için BitBanana\'e kamerayı kullanmasına izin vermelisin.</string>
+    <string name="error_cameraPermissionRequired">QR-Codes\'u taratmak için ThunderBit\'e kamerayı kullanmasına izin vermelisin.</string>
     <string name="error_emptyClipboardPayment">Panonuz herhangi bir ödeme verisi içermez.</string>
     <string name="error_emptyClipboardConnect">Panonuz herhangi bir bağlantı verisi içermez.</string>
     <string name="error_qr_code_result_null">QR-Code\'u okuyamıyor, lütfen yeniden deneyin.</string>

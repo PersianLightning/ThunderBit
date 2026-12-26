@@ -1,0 +1,7 @@
+ThunderBit 0.9.1 (based on BitBanana 1.1.2):
+- Rebranded to ThunderBit with new icon and English/Persian UI
+- Added selectable XBT and mXBT display units
+- Set mempool.guide as default explorer, rate, and fee provider (fixed fractional rate truncation)
+- Added native CLN internal fee estimation (feerates) and BOLT12 decode resilience
+- Added CLN TEOS watchtower management via optional clnrest + Rune
+- Updated channel liquidity link to NodeX (L2L)

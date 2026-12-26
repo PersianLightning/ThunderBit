@@ -104,16 +104,17 @@ public class RefConstants {
     public static final int LN_MAX_PARTS = 10;
 
     // URLS
-    public static final String URL_HELP = "https://docs.bitbanana.app/";
-    public static final String URL_HELP_SETUP = "https://docs.bitbanana.app/";
-    public static final String URL_PRIVACY = "https://bitbanana.app/privacy";
-    public static final String URL_CONTRIBUTE = "https://bitbanana.app/contribute";
-    public static final String URL_DONATE = "https://bitbanana.app/donate";
+    public static final String URL_WEBSITE = "https://thunderbit.persianlightning.com";
+    public static final String URL_HELP = URL_WEBSITE + "/help";
+    public static final String URL_HELP_SETUP = URL_WEBSITE + "/help";
+    public static final String URL_PRIVACY = URL_WEBSITE + "/privacy";
+    public static final String URL_CONTRIBUTE = URL_WEBSITE + "/contribute";
+    public static final String URL_DONATE = URL_WEBSITE + "/donate";
     public static final String URL_ISSUES = "https://github.com/PersianLightning/ThunderBit/issues";
-    public static final String URL_LNPLUS = "https://lightningnetwork.plus";
-    public static final String URL_DOCS_QUICK_RECEIVE_SETUP = "https://docs.bitbanana.app/using-bitbanana/quick-receive-setup";
-    public static final String URL_DOCS_LIGHTNING_ADDRESS = "https://docs.bitbanana.app/using-bitbanana/lightning-address";
-    public static final String URL_DOCS_EMERGENCY_PASSWORD_PIN = "https://docs.bitbanana.app/using-bitbanana/emergency-password-pin";
+    public static final String URL_LNPLUS = "https://nodex.kilombino.com/l2l";
+    public static final String URL_DOCS_QUICK_RECEIVE_SETUP = URL_WEBSITE + "/docs/quick-receive";
+    public static final String URL_DOCS_LIGHTNING_ADDRESS = URL_WEBSITE + "/docs/lightning-address";
+    public static final String URL_DOCS_EMERGENCY_PASSWORD_PIN = URL_WEBSITE + "/docs/emergency-pin";
 
     // Age in seconds for alias entries to be considered outdated.
     public static final int ALIAS_CACHE_AGE = 3600;

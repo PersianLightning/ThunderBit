@@ -1,1 +1,1 @@
-Unleash your Bitcoin Lightning node!
+Bitcoin & Lightning node remote with XBT & CLN TEOS watchtower support

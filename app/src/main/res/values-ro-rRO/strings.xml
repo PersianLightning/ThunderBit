@@ -22,7 +22,7 @@
     <string name="today">Azi</string>
     <string name="yesterday">Ieri</string>
     <string name="fee">Taxa</string>
-    <string name="confirmExit">Chiar dorești să închizi BitBanana?</string>
+    <string name="confirmExit">Chiar dorești să închizi ThunderBit?</string>
     <string name="or">sau</string>
     <string name="max_amount">Suma maximă:</string>
     <string name="min_amount">Suma minimă:</string>
@@ -110,7 +110,7 @@
     <string name="guardian_copyToClipboard_lightning">Dacă copiezi aceste informații în clipboard, alte aplicații vor putea să obțină acces la ele și să le modifice.\n\nPentru a te asigura că nimic nu s-a schimbat în timpul lipirii, compară sfârșitul cu:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Întotdeauna verifică ultimele 3 sau 5 cifre atunci când lipești din clipboard. O aplicație rautăcioasă ar fi putut schimba adresa în fundal fără să știi.</string>
     <string name="guardian_disableScrambledPin">Dacă nu este amestecat este ușor de ghicit codul PIN observând mișcările degetelor.</string>
-    <string name="guardian_disableScreenProtection">Dacă permiți înregistrarea ecranului, softuri răutăcioase ar putea să înregistreze un clip video sau să facă poze în timp de utilizezi BitBanana. Recomandăm să dezactivezi aceasta doar atunci când dorești să înregistrezi un clip video sau să faci o captură de ecran.</string>
+    <string name="guardian_disableScreenProtection">Dacă permiți înregistrarea ecranului, softuri răutăcioase ar putea să înregistreze un clip video sau să facă poze în timp de utilizezi ThunderBit. Recomandăm să dezactivezi aceasta doar atunci când dorești să înregistrezi un clip video sau să faci o captură de ecran.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Ești pe cale să plătești %1$s%% pentru taxe de rețea.\n\nSoluții posibile:\n- încearcă o plată Lightning în schimb\n- selectează o plată mai mică, vei aștepta mai mult\n- încearcă mai târziu\n- tranzacționează o sumă mai mare\n\nDorești să continui oricum?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Ai cerut o sumă în fiat, însă informațiile despre rata de schimb sunt vechi (obținute cu %1$s ore în urmă).\nAsigură-te că ai o conexiune la internet sau consideră să primești direct în Bitcoin.\n\nDorești să continui oricum?</string>
     <string name="guardian_remoteConnect">Ești sigur că dorești să te conectezi la \n\n%1$s\n\nVerifică atent numele de gazdă.</string>
@@ -123,13 +123,13 @@
     <string name="settings_manageChannels">Gestionează canalele Lightning</string>
     <string name="settings_scramblePin">Amestecă ecranul PIN</string>
     <string name="settings_preventScreenRecording">Împiedică înregistrarea ecranului</string>
-    <string name="settings_hideTotalBalance_explanation">Când funcția e activată, apasă logoul BitBanana de pe pagina de acasă pentru a afișa suma disponibilă.</string>
+    <string name="settings_hideTotalBalance_explanation">Când funcția e activată, apasă logoul ThunderBit de pe pagina de acasă pentru a afișa suma disponibilă.</string>
     <string name="settings_resetSecurityWarnings">Resetează avertizările de securitate</string>
     <string name="settings_help">Ai nevoie de ajutor?</string>
     <string name="settings_reportIssue">Raportează o problemă</string>
-    <string name="settings_about">Despre BitBanana</string>
+    <string name="settings_about">Despre ThunderBit</string>
     <string name="settings_advanced_settings">Setări avansate</string>
-    <string name="settings_restartRequired">BitBanana va fi restartat pentru a face această schimbare. Dorești să continui?</string>
+    <string name="settings_restartRequired">ThunderBit va fi restartat pentru a face această schimbare. Dorești să continui?</string>
     <string name="settings_enableBiometrics">Activează autentificarea biometrică</string>
     <string name="settings_blockExplorer_tor_toast">Este necesar Browserul Tor pentru Android.</string>
     <string name="settings_addressType">Tip adresă bitcoin</string>
@@ -140,7 +140,7 @@
     <string name="error_paymentRequestExpired">Cererea de plată a expirat.</string>
     <string name="error_useTestnetRequest">Ești conectat la TESTNET. Utilizează adrese sau cereri de plată TESTNET.</string>
     <string name="error_useMainnetRequest">Ești conectat la MAINNET. Utilizează adrese sau cereri de plată MAINNET.</string>
-    <string name="error_cameraPermissionRequired">Pentru a scana coduri QR trebuie să permiți aplicației BitBanana să folosească camera.</string>
+    <string name="error_cameraPermissionRequired">Pentru a scana coduri QR trebuie să permiți aplicației ThunderBit să folosească camera.</string>
     <string name="error_emptyClipboardPayment">Clipboardul nu conține informații despre plăți.</string>
     <string name="error_emptyClipboardConnect">Clipboardul nu conține informații despre conexiuni.</string>
     <string name="error_qr_code_result_null">Imposibil de citit codul QR, încearcă din nou.</string>

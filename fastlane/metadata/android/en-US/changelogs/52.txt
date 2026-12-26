@@ -1,2 +1,0 @@
-- LNURL Auth support
-- Bug fixes

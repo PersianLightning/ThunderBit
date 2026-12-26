@@ -21,7 +21,7 @@
     <string name="today">Idag</string>
     <string name="yesterday">Igår</string>
     <string name="fee">Avgift</string>
-    <string name="confirmExit">Vill du verkligen avsluta BitBanana?</string>
+    <string name="confirmExit">Vill du verkligen avsluta ThunderBit?</string>
     <string name="or">Eller</string>
     <string name="max_amount">Högsta belopp:</string>
     <string name="min_amount">Minsta belopp:</string>
@@ -220,7 +220,7 @@
     <string name="channel_close_type_coop">Samverkande</string>
     <string name="channel_close_type_force_close">Tvångsstängning</string>
     <string name="channel_close_type_breach">Intrång</string>
-    <string name="setup_connect_heading">Hur vill du använda BitBanana?</string>
+    <string name="setup_connect_heading">Hur vill du använda ThunderBit?</string>
     <string name="setup_connect_local_description">Skapa en plånbok på den här telefonen.</string>
     <string name="setup_connect_local_button">Skapa plånbok</string>
     <string name="setup_connect_remote_description">Fjärrstyr din egen nod.</string>
@@ -248,13 +248,13 @@
     <string name="guardian_copyToClipboard_lightning">Om du kopierar dessa data till urklipp kan andra appar, även skadliga sådana, få åtkomst till och ändra dem.\n\nFör att säkerställa att inget har ändrats vid inklistringen, jämför slutet med:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Kontrollera alltid de sista 3 till 5 siffrorna när du klistrar in från urklipp. En skadlig app kan ha ändrat adressen i bakgrunden utan att du märker det.</string>
     <string name="guardian_disableScrambledPin">Om PIN-koden inte blandas är den lätt att gissa genom att se dina fingerrörelser.</string>
-    <string name="guardian_disableScreenProtection">Om du tillåter skärminspelning kan skadlig programvara spela in video eller ta skärmbilder medan du använder BitBanana. Vi rekommenderar att du endast inaktiverar detta medan du vill spela in video eller ta en skärmbild.</string>
+    <string name="guardian_disableScreenProtection">Om du tillåter skärminspelning kan skadlig programvara spela in video eller ta skärmbilder medan du använder ThunderBit. Vi rekommenderar att du endast inaktiverar detta medan du vill spela in video eller ta en skärmbild.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Du är på väg att betala %1$s %% i nätverksavgifter.\n\nMöjliga lösningar:\n- försök med en Lightning-betalning i stället\n- välj en lägre avgift och vänta längre\n- försök igen senare\n- överför ett större belopp\n\nVill du fortsätta ändå?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Du angav ett belopp som fiatvärde, men växelkursdata är gamla (hämtades för %1$s timmar sedan).\nKontrollera att du har en internetanslutning eller överväg att begära direkt i bitcoin.\n\nVill du fortsätta ändå?</string>
     <string name="guardian_remoteConnect">Vill du verkligen ansluta till \n\n%1$s\n\nKontrollera värdnamnet noggrant.</string>
     <string name="guardian_remoteConnect_nwc">Vill du verkligen ansluta till \n\n%1$s\n\nKontrollera den offentliga nyckeln innan du lägger till plånboken.</string>
-    <string name="guardian_externalLink">Du är på väg att öppna en länk med känsliga data i webbläsaren. BitBanana anonymiserar all trafik med Tor-nätverket, men det gör inte din webbläsare. Om du vill hålla dessa data privata använder du en Tor-webbläsare för att öppna länken.</string>
-    <string name="guardian_oldNodeSoftwareVersion">Dags för en uppdatering!\n\nNoden du är ansluten till kör en föråldrad version av %1$s. Versioner före %2$s stöds inte längre av BitBanana.</string>
+    <string name="guardian_externalLink">Du är på väg att öppna en länk med känsliga data i webbläsaren. ThunderBit anonymiserar all trafik med Tor-nätverket, men det gör inte din webbläsare. Om du vill hålla dessa data privata använder du en Tor-webbläsare för att öppna länken.</string>
+    <string name="guardian_oldNodeSoftwareVersion">Dags för en uppdatering!\n\nNoden du är ansluten till kör en föråldrad version av %1$s. Versioner före %2$s stöds inte längre av ThunderBit.</string>
     <string name="guardian_zero_amount_invoice">Den här fakturan anger inget belopp. Fakturor utan ett specifikt belopp kan, även om det är mycket osannolikt, utnyttjas så att mottagaren får mindre än förväntat. Använd om möjligt en faktura med ett specifikt belopp.</string>
     <string name="guardian_certificate_verification">Om certifikatverifiering är inaktiverad är du sårbar för en man-in-the-middle-attack. Gör bara detta om du vet vad du gör.\n\nDet rekommenderas att konfigurera certifikatet korrekt i stället.\nDet innebär att certifikatet från din nod måste innehålla det värdnamn som du använder i denna anslutningsinställning. Lägg till värdnamnet i tlsextradomain i lnd.conf innan du återskapar certifikatet.</string>
     <string name="guardian_backup_overrides_existing_data">Vissa data finns redan!\nNär en säkerhetskopia återställs raderas följande data före återställningen:\n\n- Nodanslutningsdata\n- Kontakter\n- Etiketter\n\nFortsätta?</string>
@@ -264,7 +264,7 @@
     <string name="guardian_low_onchain_fee" comment="Parameters are:  %1$d: Number of hours. E.g: 7.5">Den aktuella avgiftsberäkningen föreslår att denna transaktion med avgiftssatsen %1$d sat/vB kanske aldrig bekräftas. Överväg att höja avgiften så att transaktionen inte fastnar under lång tid.\n\nVill du fortsätta ändå?</string>
     <string name="guardian_remove_watchtower">Om du tar bort vaktorn avslutas alla aktuella sessioner som är kopplade till den. Vissa sessioner är inte förbrukade ännu. Återstående säkerhetskopior går förlorade och återbetalas inte, även om du har betalat för tjänsten.</string>
     <string name="guardian_custodial_lnd_accounts">Du har endast åtkomst till ett konto på LND-noden. Om du inte är nodoperatören är upplägget förvaltande. Den som hanterar noden kontrollerar dina pengar och kan se din transaktionshistorik. Sätt endast in belopp som du är villig att anförtro personen.</string>
-    <string name="guardian_release_utxo">Denna UTXO låstes inte av dig med BitBananas gränssnitt och är troligen låst av en god anledning. Lås endast upp den om du är säker på att det är nödvändigt.</string>
+    <string name="guardian_release_utxo">Denna UTXO låstes inte av dig med ThunderBits gränssnitt och är troligen låst av en god anledning. Lås endast upp den om du är säker på att det är nödvändigt.</string>
     <string name="guardian_copy_logs">Tänk på att den kopierade loggen kan innehålla känsliga data. Kontrollera och ta bort konfidentiell information innan du delar den med någon.</string>
     <string name="guardian_consolidate_utxos">Att konsolidera UTXO:er kan försämra din integritet genom att koppla ihop adresser. Det visar att ingångsadresserna sannolikt tillhör samma part, vilket gör transaktionshistoriken lättare att analysera och spåra i blockkedjan.</string>
     <string name="guardian_emergency_unlock_ineffective">Eftersom biometrisk autentisering är aktiverad kan denna funktion kringgås, eftersom biometrin utlöser vanlig upplåsning i stället för nödupplåsning. Inaktivera biometrisk autentisering för att säkerhetsåtgärden ska vara effektiv.</string>
@@ -282,21 +282,21 @@
     <string name="settings_tor">Tor</string>
     <string name="settings_tor_summary">Anonymisera all webbtrafik med Tor-nätverket. Detta påverkar bara exempelvis hämtning av växelkurser och interaktion med LNURL-tjänster. Om Tor används för anslutning till en nod ställs in separat för varje nod i dess anslutningsinställningar.</string>
     <string name="settings_scan_clipboard">Kontrollera urklipp</string>
-    <string name="settings_scan_clipboard_summary">Kontrollera automatiskt urklipp efter data som BitBanana kan hantera.</string>
+    <string name="settings_scan_clipboard_summary">Kontrollera automatiskt urklipp efter data som ThunderBit kan hantera.</string>
     <string name="settings_hapticPin">Haptisk återkoppling för PIN</string>
     <string name="settings_systemLanguage">Systemspråk</string>
     <string name="settings_payer_data">Betalningsidentifiering</string>
     <string name="settings_manageChannels">Hantera Lightning-kanaler</string>
     <string name="settings_scramblePin">Blanda PIN-skärmen</string>
     <string name="settings_preventScreenRecording">Förhindra skärminspelning</string>
-    <string name="settings_hideTotalBalance_explanation">Det totala saldot är nu dolt. Tryck på BitBanana-logotypen på startsidan för att visa det.</string>
-    <string name="settings_hideAllBalances_explanation">Alla saldon är nu suddiga och totalsaldot är dolt bakom BitBanana-logotypen. Tryck på ett suddigt fält eller BitBanana-logotypen för att tillfälligt visa saldot.</string>
+    <string name="settings_hideTotalBalance_explanation">Det totala saldot är nu dolt. Tryck på ThunderBit-logotypen på startsidan för att visa det.</string>
+    <string name="settings_hideAllBalances_explanation">Alla saldon är nu suddiga och totalsaldot är dolt bakom ThunderBit-logotypen. Tryck på ett suddigt fält eller ThunderBit-logotypen för att tillfälligt visa saldot.</string>
     <string name="settings_resetSecurityWarnings">Återställ säkerhetsvarningar</string>
     <string name="settings_help">Behöver du hjälp?</string>
     <string name="settings_reportIssue">Rapportera ett problem</string>
-    <string name="settings_about">Om BitBanana</string>
+    <string name="settings_about">Om ThunderBit</string>
     <string name="settings_advanced_settings">Avancerade inställningar</string>
-    <string name="settings_restartRequired">BitBanana startas om för att verkställa ändringen. Vill du fortsätta?</string>
+    <string name="settings_restartRequired">ThunderBit startas om för att verkställa ändringen. Vill du fortsätta?</string>
     <string name="settings_enableBiometrics">Aktivera biometrisk autentisering</string>
     <string name="settings_hideBalance">Dölj saldo</string>
     <string name="settings_hideBalanceType_total">Endast totalt saldo</string>
@@ -306,7 +306,7 @@
     <string name="settings_addPin">Skydda med PIN-kod</string>
     <string name="settings_removePin">Ta bort PIN-kod</string>
     <string name="settings_lockScreenTimeout">Tidsgräns för automatisk låsning</string>
-    <string name="settings_lockScreenTimeout_description">Fördröjning innan BitBanana låses efter att appen minimerats.</string>
+    <string name="settings_lockScreenTimeout_description">Fördröjning innan ThunderBit låses efter att appen minimerats.</string>
     <string name="settings_add_password">Skydda med lösenord</string>
     <string name="settings_remove_password">Ta bort lösenord</string>
     <string name="settings_change_password">Ändra/ta bort lösenord</string>
@@ -348,7 +348,7 @@
     <string name="settings_featureWatchtowers">Hantering av vaktorn</string>
     <string name="settings_featureWatchtowers_summary">Om noden är frånkopplad under en längre tid skyddar vaktorn dina medel mot bedräglig aktivitet.</string>
     <string name="settings_featureSignVerify_summary">Gör det möjligt att signera och verifiera meddelanden med noden.</string>
-    <string name="settings_featureLogs_summary">Om den aktiveras registrerar BitBanana loggar som kan visas i avsnittet Logg i huvudmenyn. Aktivera den endast när du felsöker ett problem och behöver granska loggarna.</string>
+    <string name="settings_featureLogs_summary">Om den aktiveras registrerar ThunderBit loggar som kan visas i avsnittet Logg i huvudmenyn. Aktivera den endast när du felsöker ett problem och behöver granska loggarna.</string>
     <string name="settings_featureLabels">Etiketter</string>
     <string name="settings_featureLabels_summary">Håll ordning genom att lägga till egna anteckningar till transaktioner och andra objekt så att de blir lättare att spåra och förstå.</string>
     <string name="settings_exchangeRateProvider">Växelkursleverantör</string>
@@ -387,13 +387,13 @@
     <string name="error">Fel</string>
     <string name="error_blockExplorer_title">Blockutforskare</string>
     <string name="error_blockExplorer_message" comment="Parameters are:  %1$s: Name of selected block explorer, %2$s: 'mainnet' or 'testnet'">Den valda blockutforskaren (%1$s) stöder inte %2$s. \nGå till inställningarna och välj en annan blockutforskare för att fortsätta.</string>
-    <string name="error_zeroAmountPaymentRequest">Detta är en betalningsbegäran med nollbelopp. BitBanana stöder inte sådana begäranden på grund av säkerhetsriskerna.</string>
+    <string name="error_zeroAmountPaymentRequest">Detta är en betalningsbegäran med nollbelopp. ThunderBit stöder inte sådana begäranden på grund av säkerhetsriskerna.</string>
     <string name="error_paymentRequestExpired">Den här betalningsbegäran har förfallit.</string>
     <string name="error_bolt12_expired">Den här betalningskoden har förfallit.</string>
     <string name="error_useTestnetRequest">Du är ansluten till TESTNET. Använd TESTNET-adresser eller betalningsbegäranden.</string>
     <string name="error_useMainnetRequest">Du är ansluten till MAINNET. Använd MAINNET-adresser eller betalningsbegäranden.</string>
     <string name="error_useRegtestRequest">Du är ansluten till REGTEST-nätverket. Använd REGTEST-adresser eller betalningsbegäranden.</string>
-    <string name="error_cameraPermissionRequired">För att skanna QR-koder måste du tillåta BitBanana att använda kameran.</string>
+    <string name="error_cameraPermissionRequired">För att skanna QR-koder måste du tillåta ThunderBit att använda kameran.</string>
     <string name="error_emptyClipboardPayment">Urklipp innehåller inga betalningsdata.</string>
     <string name="error_emptyClipboardConnect">Urklipp innehåller inga anslutningsdata.</string>
     <string name="error_qr_code_result_null">Det gick inte att läsa QR-koden, försök igen.</string>
@@ -416,13 +416,13 @@
     <string name="error_connection_unknown">Anslutningen misslyckades.</string>
     <string name="error_connection_no_internet">Ingen internetanslutning!</string>
     <string name="error_connection_tor_unreachable">Tor-anslutningen misslyckades.\nAktivera Tor i nodens anslutningsinställningar.</string>
-    <string name="error_connection_tor_bootstrapping">Tor kunde inte startas.\n\nBitBanana har inbyggt stöd för Tor. Om du använder Orbot tar du bort BitBanana från Orbots lista över Tor-aktiverade appar eller stänger av Orbot helt.</string>
+    <string name="error_connection_tor_bootstrapping">Tor kunde inte startas.\n\nThunderBit har inbyggt stöd för Tor. Om du använder Orbot tar du bort ThunderBit från Orbots lista över Tor-aktiverade appar eller stänger av Orbot helt.</string>
     <string name="error_connection_wallet_locked">Lås upp plånboken.</string>
     <string name="error_connection_btcpay_invalid_json">JSON-syntaxen för BTCPay-serverkonfigurationen är ogiltig.</string>
     <string name="error_connection_btcpay_invalid_config">BTCPay-serverkonfigurationen innehåller ingen BTC GRPC-konfiguration.</string>
     <string name="error_connection_internal_server">Noden kan nås men returnerar ett internt fel. Felet kan orsakas av fel port.</string>
     <string name="error_connection_internal_server_clearnet">Noden kan nås men returnerar ett internt fel. Felet kan orsakas av fel port. Eftersom du försöker ansluta till en nod på clearnet kan det hjälpa att inaktivera Tor i nodens anslutningsinställningar.</string>
-    <string name="error_connection_no_c_lightning_rest_support">Det går inte att ansluta BitBanana till Core Lightning via C-Lightning-Rest. Kontrollera om noden delar clngrpc-anslutningsuppgifter och använd dem i stället.</string>
+    <string name="error_connection_no_c_lightning_rest_support">Det går inte att ansluta ThunderBit till Core Lightning via C-Lightning-Rest. Kontrollera om noden delar clngrpc-anslutningsuppgifter och använd dem i stället.</string>
     <string name="error_connection_clngrpc_invalidConnectString">Ogiltig clngrpc-anslutningssträng.\nKontrollera att du använder följande format:\n\nclngrpc://[ip]:[port]?pubkey=[…]&amp;certs=[…]</string>
     <string name="error_connection_clngrpc_invalidCertificateOrKey">Ett angivet certifikat eller en nyckel är ogiltig.</string>
     <string name="error_connection_clngrpc_missingClientCert">Det obligatoriska klientcertifikatet saknas.</string>
@@ -483,7 +483,7 @@
     <string name="error_input_macaroon_hex">Macaroonen måste anges i hexformat.</string>
     <string name="error_duplication">Duplicering misslyckades.</string>
     <string name="error_unsupported_network">Bitcoin-nätverket du är ansluten till stöds inte.</string>
-    <string name="error_feature_not_supported_by_backend">När %1$s används stöder BitBanana inte följande funktion: %2$s</string>
+    <string name="error_feature_not_supported_by_backend">När %1$s används stöder ThunderBit inte följande funktion: %2$s</string>
     <string name="error_reading_qrCode_in_image">Det gick inte att skanna eller hitta QR-koden i bilden.</string>
     <string name="error_exchange_rate_requires_tor_toast">Det gick inte att hämta växelkurser. Den valda leverantören kräver Tor.</string>
     <string name="error_fee_estimation_requires_tor_toast">Det gick inte att hämta avgiftsberäkningar. Den valda leverantören kräver Tor.</string>
@@ -565,12 +565,12 @@
     <string name="lnurl_payer_data_identifier">Lightning-adress</string>
     <string name="lnurl_payer_data_identifier_explanation">En Lightning-adress är som en e-postadress, men för bitcoin!</string>
     <string name="lnurl_payer_data_email">E-post</string>
-    <string name="lnurl_payer_data_not_supported">Den här betalningen kräver en autentiseringstyp som BitBanana ännu inte stöder.</string>
+    <string name="lnurl_payer_data_not_supported">Den här betalningen kräver en autentiseringstyp som ThunderBit ännu inte stöder.</string>
     <string name="lnurl_payer_data_description">Information till betalningsmottagaren</string>
     <string name="lnurl_payer_data_choose">Välj vilka data som ska skickas:</string>
     <string name="string_analyzer_unrecognized_data">Okända data.</string>
     <string name="rest_port">REST stöds inte.\n\nVill du försöka ansluta via gRPC?</string>
-    <string name="backup_data_create_description">Det huvudsakliga syftet med denna säkerhetskopia är att flytta till en ny telefon. Den innehåller varken seed för att återställa dina medel i kedjan eller kanalsäkerhetskopian för att återställa Lightning-medel. Säkerhetskopiorna för att återställa medlen måste skapas utanför BitBanana.\n\nDenna säkerhetskopia innehåller endast följande data:\n\n- Nodkonfigurationer\n- Etiketter \n- Kontakter\n- Appinställningar</string>
+    <string name="backup_data_create_description">Det huvudsakliga syftet med denna säkerhetskopia är att flytta till en ny telefon. Den innehåller varken seed för att återställa dina medel i kedjan eller kanalsäkerhetskopian för att återställa Lightning-medel. Säkerhetskopiorna för att återställa medlen måste skapas utanför ThunderBit.\n\nDenna säkerhetskopia innehåller endast följande data:\n\n- Nodkonfigurationer\n- Etiketter \n- Kontakter\n- Appinställningar</string>
     <string name="backup_data_confirm_description">Jag har redan säkerhetskopierat min seed och mina kanaler och förstår att denna säkerhetskopia INTE hjälper till att återställa mina medel.\n\nJag förstår att säkerhetskopian fortfarande innehåller all nödvändig information för att få åtkomst till mina medel om noden är online. Jag använder därför ett säkert lösenord i nästa steg.</string>
     <string name="backup_data_confirm_headline">Bekräfta</string>
     <string name="backup_data_confirm">Jag bekräftar</string>
@@ -591,7 +591,7 @@
     <string name="backup_data_open_backupfile_error">Kunde inte öppna den valda filen.</string>
     <string name="backup_data_no_data">Inga data att säkerhetskopiera.</string>
     <string name="backup_data_version_too_old">Säkerhetskopian skapades med en nyare version. Uppdatera appen innan du importerar säkerhetskopian.</string>
-    <string name="backup_data_backupVersion_too_old">Denna säkerhetskopia skapades med en mycket gammal version av BitBanana. Den stöds tyvärr inte längre.</string>
+    <string name="backup_data_backupVersion_too_old">Denna säkerhetskopia skapades med en mycket gammal version av ThunderBit. Den stöds tyvärr inte längre.</string>
     <string name="backup_data_invalid_file_chosen">Detta är inte en giltig säkerhetskopia. Välj en fil som skapats med denna app.</string>
     <string name="dialog_open_url">Datan länkar till en webbsida. Vill du öppna följande webbsida?\n\n%1$s</string>
     <string name="utxo_no_utxos">Inga UTXO:er</string>
@@ -660,8 +660,8 @@
         <item quantity="other">%d år</item>
     </plurals>
     <string name="channel_commitment_type">Åtagandetyp</string>
-    <string name="stealth_mode_explanation_popup">Från och med nu ser BitBanana ut som en enkel kalkylator. För att komma åt BitBanana använder du kalkylatorn och utför en beräkning som blir 21.</string>
-    <string name="stealth_mode_description_calc">BitBanana ser nu ut som en kalkylator!</string>
+    <string name="stealth_mode_explanation_popup">Från och med nu ser ThunderBit ut som en enkel kalkylator. För att komma åt ThunderBit använder du kalkylatorn och utför en beräkning som blir 21.</string>
+    <string name="stealth_mode_description_calc">ThunderBit ser nu ut som en kalkylator!</string>
     <string name="stealth_mode_enable">Aktivera smygläge:</string>
     <string name="stealth_mode_enable_instruction">Stäng appen</string>
     <string name="stealth_mode_disable">Inaktivera smygläge:</string>
@@ -706,7 +706,7 @@
     <string name="vpn_wireguard_additional_info">För att automatisera WireGuard måste du öppna WireGuard-appen, gå till inställningarna och tillåta styrning från externa appar.</string>
     <string name="vpn_unable_to_start">Hoppsan! VPN:en kan inte startas automatiskt.</string>
     <string name="vpn_unable_to_start_not_installed" comment="Parameters are:  %1$s: appName">Du måste installera appen %1$s för att använda VPN:en som anges i anslutningsinställningarna.</string>
-    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Du måste ge BitBanana behörighet att styra %1$s.</string>
+    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Du måste ge ThunderBit behörighet att styra %1$s.</string>
     <string name="vpn_change_battery_settings">Ändra batteriinställningar</string>
     <string name="connection_state_disconnecting">Rensar senaste anslutning…</string>
     <string name="connection_state_starting_vpn">Startar VPN…</string>
@@ -770,7 +770,7 @@
     <string name="drawer_menu_routing">Routning</string>
     <string name="drawer_menu_category_current_node">Aktuell nod</string>
     <string name="drawer_menu_category_app">App</string>
-    <string name="support_contribute_description">Hjälp till att förbättra BitBanana.</string>
+    <string name="support_contribute_description">Hjälp till att förbättra ThunderBit.</string>
     <string name="support_issue_description">Hittade du ett fel? Berätta för oss!</string>
     <string name="support_privacy_description">Vi värnar om din integritet.</string>
     <string name="support_help_description">Besök vår dokumentation.</string>
@@ -824,7 +824,7 @@
     <string name="label_edit">Redigera etikett</string>
     <string name="pulling_payment_data">Hämtar betalningsdata…</string>
     <string name="notification_permission_rationale_title">Tillåt aviseringar</string>
-    <string name="notification_permission_rationale">För att anslutningen ska vara stabil när du växlar app kör BitBanana en bakgrundstjänst efter att appen minimerats. Android kräver en avisering för att tjänsten ska fungera, så aviseringar gör att anslutningen förblir aktiv i bakgrunden några minuter.</string>
+    <string name="notification_permission_rationale">För att anslutningen ska vara stabil när du växlar app kör ThunderBit en bakgrundstjänst efter att appen minimerats. Android kräver en avisering för att tjänsten ska fungera, så aviseringar gör att anslutningen förblir aktiv i bakgrunden några minuter.</string>
     <string name="notification_permission_rationale_cancelled">Utan behörighet för aviseringar förlorar appen anslutningen när den minimeras. Överväg att tillåta aviseringar.</string>
     <string name="keep_alive_notification_title">Aktiv anslutning</string>
     <string name="keep_alive_notification_description">Anslutningen är fortfarande aktiv.</string>
@@ -888,54 +888,54 @@
     <string name="help_dialog_scanContact">QR-koder med följande innehåll är giltiga:\n\n- Lightning-adress\n- pubkey\n- pubkey@host\n- pubkey@host:port\n- Betalningskod</string>
     <string name="help_dialog_scanConnectionInfo">QR-koder med följande innehåll är giltiga:\n\n- Lndconnect-sträng (lndconnect://…)\n- Core Lightning grpc (clngrpc://…)\n- Nostr Wallet Connect (nostr+walletconnect://…)\n- LndHub (lndhub://…)\n- BtcPay Server-anslutning (config=…)\n- Hela innehållet i din BTCPay Server-konfigurationsfil</string>
     <string name="help_dialog_LightningVsOnChain">Lightning:\n\n+ direkt\n+ låga avgifter\n- inte alltid möjligt\n\nPerfekt för små transaktioner.\nAnvänd när det går.\n\n\nI kedjan:\n\n+ alltid möjligt\n- långsammare\n- högre avgifter\n\nBra för stora transaktioner.\nAnvänd när Lightning inte är möjligt.</string>
-    <string name="help_dialog_scanGeneric">Allt är tillåtet här.\nSkanna bara en QR-kod så avgör BitBanana automatiskt vilken åtgärd som ska vidtas utifrån data.</string>
+    <string name="help_dialog_scanGeneric">Allt är tillåtet här.\nSkanna bara en QR-kod så avgör ThunderBit automatiskt vilken åtgärd som ska vidtas utifrån data.</string>
     <string name="help_dialog_private_channels">Privata kanaler är inte säkrare, de är bara inte synliga i nätverket.\nAnvänd endast privata kanaler om du öppnar en kanal till en nod som inte dirigerar betalningar eller om du inte dirigerar betalningar själv.\nFör att dirigera betalningar bör noden ha mycket hög tillgänglighet. Om du kör noden på en mobil enhet eller en enhet som ofta är frånkopplad bör du inte dirigera betalningar utan hålla dig till privata kanaler.</string>
     <string name="help_dialog_identity">Detta är din nod på Lightning-nätverket.\n\nNär du trycker på din avatarbild visas en QR-kod.\nAndra kan skanna koden och lägga till dig i sina kontakter, öppna kanaler med dig eller skicka pengar till dig.\n\nDenna avatar är unik.\nDen skapades automatiskt från din offentliga nyckel och kan inte ändras.</string>
     <string name="help_dialog_utxos">Listan med UTXO:er representerar alla dina medel i kedjan.\nPå samma sätt som mynt kan oanvända transaktionsutdata (UTXO:er) endast användas i sin helhet. Eftersom UTXO:er kan ha vilket värde som helst får du helt enkelt växel i form av en annan UTXO när du skickar transaktioner.</string>
-    <string name="help_dialog_utxos_locking">Genom att låsa specifika UTXO:er här ser du till att de inte väljs för transaktioner i kedjan eller kanalöppningar. UTXO:er som låsts med BitBanana förblir låsta i 24 timmar, men du kan låsa upp dem manuellt när det behövs.</string>
+    <string name="help_dialog_utxos_locking">Genom att låsa specifika UTXO:er här ser du till att de inte väljs för transaktioner i kedjan eller kanalöppningar. UTXO:er som låsts med ThunderBit förblir låsta i 24 timmar, men du kan låsa upp dem manuellt när det behövs.</string>
     <string name="help_dialog_utxos_select">Genom att välja specifika UTXO:er kan du förbättra integriteten eller i vissa fall spara avgifter.</string>
     <string name="help_dialog_sign_verify">Genom att signera ett meddelande med noden kan du bevisa att du äger noden. Eftersom signaturen innehåller nodens offentliga nyckel kan andra verifiera ett sådant signerat meddelande.\n\nFunktionen kan användas i olika situationer, exempelvis för att styrka identitet eller logga in med noden på vissa tjänster.</string>
-    <string name="help_dialog_stealth_mode">Använd smygläge för att skydda telefonen mot snabba fysiska genomsökningar och ge intrycket att BitBanana inte finns på enheten. Det görs genom att byta appens ikon och namn och starta en lockbeteapp. Observera att ikon och namn inte ändras i applistan i systeminställningarna.\n\nDet är ingen perfekt lösning, men den gör närvaron av bitcoinprogramvaran mindre uppenbar.</string>
+    <string name="help_dialog_stealth_mode">Använd smygläge för att skydda telefonen mot snabba fysiska genomsökningar och ge intrycket att ThunderBit inte finns på enheten. Det görs genom att byta appens ikon och namn och starta en lockbeteapp. Observera att ikon och namn inte ändras i applistan i systeminställningarna.\n\nDet är ingen perfekt lösning, men den gör närvaron av bitcoinprogramvaran mindre uppenbar.</string>
     <string name="help_dialog_watchtowers">För att en vaktorn ska fungera måste vissa data utbytas med den. Det innebär att viss information lämnas ut till vaktorns underhållare. Följande okrypterade data lämnas ut:\n- Frekvensen för kanaluppdateringar\n\nKanalbalanserna förblir konfidentiella om inte motparten fuskar och vaktorn upptäcker det. I så fall visar du saldona för att skydda dina medel.\n\nEn vaktornstjänst kan inte ta dina medel. Dess enda åtgärd vid ett intrång är att starta en strafftransaktion där medlen går direkt till dig.</string>
     <string name="help_dialog_offers">Betalningskoder kan användas flera gånger. Alla med koden kan betala dig utan att du behöver delta direkt. Noden måste dock vara online för att betalningen ska genomföras. Betalningskoder har dessutom avancerade funktioner som återkommande betalningar och bättre integritet för mottagaren.</string>
     <string name="help_dialog_utxos_consolidate">När du konsoliderar UTXO:er kombinerar du flera oanvända utdata till en större. Det gör framtida transaktioner billigare eftersom transaktionsavgifter i kedjan bestäms av storleken i byte, inte värdet. Genom att konsolidera under perioder med låga avgifter kan du betala för det blockkedjeutrymme du behöver när det är billigt och minska framtida avgifter under perioder med höga avgifter. Tänk dock på att konsolidering kostar en avgift och kan försämra integriteten genom att länka adresser.</string>
-    <string name="help_dialog_emergency_pin_password">Ett nödlösenord eller en nöd-PIN-kod är avsett för situationer där någon annan tvingar dig att låsa upp plånboken. Om du anger nödlösenordet eller nöd-PIN-koden i stället för den vanliga kommer BitBanana att se ut att låsas upp normalt medan ytterligare skyddsåtgärder utförs i det tysta. Beroende på valt nödläge kan appen radera alla anslutningar eller bara visa en plånbok med ett litet belopp. Se dokumentationen för hur du konfigurerar och använder funktionen säkert.</string>
+    <string name="help_dialog_emergency_pin_password">Ett nödlösenord eller en nöd-PIN-kod är avsett för situationer där någon annan tvingar dig att låsa upp plånboken. Om du anger nödlösenordet eller nöd-PIN-koden i stället för den vanliga kommer ThunderBit att se ut att låsas upp normalt medan ytterligare skyddsåtgärder utförs i det tysta. Beroende på valt nödläge kan appen radera alla anslutningar eller bara visa en plånbok med ett litet belopp. Se dokumentationen för hur du konfigurerar och använder funktionen säkert.</string>
     <string name="help_dialog_connect_node_help">Tyvärr är dessa QR-koder så stora att vissa enheter inte kan skanna dem. Om det gäller dig måste du använda kopiera/klistra in.\n\nOm du behöver mer hjälp, se konfigurationsdokumentationen.</string>
     <string name="help_dialog_base_fee">Oavsett transaktionens värde får du en fast grundavgift för varje transaktion du vidarebefordrar genom kanalen. Den totala avgiften du får är summan av grundavgiften och avgiftssatsen.</string>
     <string name="help_dialog_fee_rate">Avgiftssatsen är en avgift som skalar med värdet på transaktionen du vidarebefordrar genom kanalen. Den totala avgiften du får är summan av avgiftssatsen och grundavgiften.</string>
     <string name="help_dialog_minHTLC">Det minsta värde du är villig att vidarebefordra på denna kanal i en enskild transaktion.\n\nLämna fältet tomt om du inte vill ändra det nuvarande värdet.</string>
     <string name="help_dialog_maxHTLC">Det högsta värde du är villig att vidarebefordra på denna kanal i en enskild transaktion.\n\nLämna fältet tomt om du inte vill ändra det nuvarande värdet.</string>
-    <string name="help_dialog_settings_features">BitBanana vill även betjäna experter och erbjuder därför många funktioner. Vi förstår dock att alla inte behöver dem. Med anpassningsbara inställningar kan du dölja funktioner som inte är relevanta för dina behov och få en skräddarsydd upplevelse.</string>
+    <string name="help_dialog_settings_features">ThunderBit vill även betjäna experter och erbjuder därför många funktioner. Vi förstår dock att alla inte behöver dem. Med anpassningsbara inställningar kan du dölja funktioner som inte är relevanta för dina behov och få en skräddarsydd upplevelse.</string>
     <string name="help_dialog_scanPeer">QR-koder med följande innehåll är giltiga:\n\n- pubkey\n- pubkey@host\n- pubkey@host:port</string>
     <string name="help_dialog_lnurl_auth">Noden fungerar som en privat autentiseringsmetod för åtkomst till en tjänst. Förfarandet bygger på meddelandesignering och delar ingen information om noden. Om noden slutar fungera förlorar du möjligheten att logga in på det kopplade kontot.</string>
     <string name="help_dialog_vpn_automation">Den här inställningen gör VPN-användning smidigare genom att automatisera den. Du kan fortfarande ansluta med VPN utan att välja något här, men måste då starta och stoppa VPN manuellt varje gång du vill ansluta.</string>
-    <string name="help_dialog_node_nickname">Namnet används endast för att organisera noderna i BitBanana. Det har ingen annan effekt.</string>
+    <string name="help_dialog_node_nickname">Namnet används endast för att organisera noderna i ThunderBit. Det har ingen annan effekt.</string>
     <string name="help_dialog_scan_watchtower">QR-koder med följande innehåll är giltiga:\n\n- pubkey@host:port</string>
     <string name="help_dialog_bolt12_label">Etiketten är endast till för att organisera betalningskoder och syns inte för någon som använder betalningskoden.</string>
     <string name="help_dialog_bolt12_description">Alla som använder betalningskoden ser denna beskrivning.</string>
     <string name="help_dialog_settings_currencies">När du trycker på ett beloppsfält kan du växla mellan de valutor du har ställt in här. Om du bara väljer Bitcoin-enheter slutar appen kontakta växelkursleverantörer.</string>
-    <string name="help_dialog_allFunds_1">Om denna ruta är markerad använder BitBanana alla dina medel i kedjan.</string>
-    <string name="help_dialog_allFunds_1_utxo_selection">Om denna ruta är markerad använder BitBanana alla medel från de UTXO:er du valt.</string>
+    <string name="help_dialog_allFunds_1">Om denna ruta är markerad använder ThunderBit alla dina medel i kedjan.</string>
+    <string name="help_dialog_allFunds_1_utxo_selection">Om denna ruta är markerad använder ThunderBit alla medel från de UTXO:er du valt.</string>
     <string name="help_dialog_allFunds_2">Om du har öppna kanaler kan en del av dessa medel dock hållas som nödreserver för att kanalerna ska fungera stabilt. Du kan även få tillbaka en del som växel.</string>
-    <string name="help_dialog_label">Etiketter låter dig lägga till personliga anteckningar för enklare spårning och kontext. De sparas lokalt i BitBanana och syns därför bara här, inte i andra appar du använder för att komma åt noden eller plånboken.</string>
+    <string name="help_dialog_label">Etiketter låter dig lägga till personliga anteckningar för enklare spårning och kontext. De sparas lokalt i ThunderBit och syns därför bara här, inte i andra appar du använder för att komma åt noden eller plånboken.</string>
     <string name="explanation_channel_commitment_type">Varje part har en åtagandetransaktion som bara den kan sända till blockkedjan för att ta ut sin andel av bitcoin. Olika typer av åtagandetransaktioner gör att kanaler får olika egenskaper.</string>
     <string name="vpn_unable_to_start_unknown" comment="Parameters are:  %1$s: appName">Kontrollera att appen %1$s körs i bakgrunden. Om den gör det, kontrollera att alla Android-batterioptimeringar är inaktiverade för %1$s och starta sedan om appen %1$s. Använd knappen nedan för att gå till inställningarna.\n\nOm det inte heller hjälper öppnar du appen %1$s och startar VPN:en manuellt för att lösa problemet.</string>
     <string name="help_dialog_own_watchtower">Detta är din vaktorn på Lightning-nätverket.\n\nNär du trycker på avatarbilden visas en QR-kod.\nAndra kan skanna koden och lägga till din vaktorn i sin lista så att den kan övervaka deras kanaler. Var försiktig: detta förbrukar resurser, så dela inte anslutningsdata offentligt på internet.\n\nDenna avatar är unik.\nDen skapades automatiskt från din offentliga nyckel och kan inte ändras.</string>
     <string name="help_dialog_lastHop">Använd endast alternativet för sista hoppet när du vill balansera om kanalerna. Då kan du i praktiken skicka medel till dig själv. Skapa en faktura och betala den med en viss uppsättning egna kanaler: välj en med hög sändningskapacitet för första hoppet och en med högt inkommande saldo för sista hoppet. Metoden kostar avgifter men balanserar om kanalerna.</string>
     <string name="help_dialog_rebalancing">Kanalombalansering gör betalningskanalerna redo att användas. Om ena sidan får låg balans fungerar kanalen bara i en riktning och betalningar kan börja misslyckas. Genom att skicka en Lightning-betalning i en cirkulär rutt till dig själv fördelas saldon om mellan kanalerna utan transaktioner i kedjan. I denna vy kan du genomföra en sådan cirkulär betalning. Välj helst en kanal med hög sändningskapacitet och kombinera den med en med överskott av mottagningskapacitet.</string>
-    <string name="help_dialog_quick_receive_setup">Att ta emot bitcoin innebär flera val: i kedjan, Lightning, BOLT12 med mera.\nDet är bra, men det kan krävas flera tryckningar bara för att visa QR-koden för mottagning. BitBanana snabbar upp detta. Välj en standardmetod för mottagning här så är du redo med ett tryck, samtidigt som allt fortfarande kan anpassas.\n\nOsäker på hur det ställs in? Dokumentationen nedan kan hjälpa dig.</string>
+    <string name="help_dialog_quick_receive_setup">Att ta emot bitcoin innebär flera val: i kedjan, Lightning, BOLT12 med mera.\nDet är bra, men det kan krävas flera tryckningar bara för att visa QR-koden för mottagning. ThunderBit snabbar upp detta. Välj en standardmetod för mottagning här så är du redo med ett tryck, samtidigt som allt fortfarande kan anpassas.\n\nOsäker på hur det ställs in? Dokumentationen nedan kan hjälpa dig.</string>
     <string name="advanced_channel_details_explanation_local_routing_fee">Avgifterna du får när du vidarebefordrar en transaktion genom denna kanal. Den totala avgiften är summan av grundavgiften och avgiftssatsen.\nGrundavgiften är vad du får för varje vidarebefordring, oavsett transaktionens belopp.\nBeloppet från avgiftssatsen beror på transaktionens belopp.</string>
     <string name="advanced_channel_details_explanation_remote_routing_fee">Avgifterna som den andra noden får när den vidarebefordrar en transaktion genom denna kanal. Detta gäller endast vidarebefordrade transaktioner. Du behöver inte betala något när du använder kanalen för dina transaktioner.</string>
     <string name="advanced_channel_details_explanation_local_channel_reserve">Det minsta belopp som denna nod måste reservera i kanalens saldo. Du kan inte använda detta belopp. Det säkerställer att du alltid har något att förlora om du försöker fuska mot kanalpartnern.</string>
     <string name="advanced_channel_details_explanation_remote_channel_reserve">Det minsta belopp som den andra noden måste reservera i kanalens saldo. Det säkerställer att den andra noden alltid har något att förlora om den försöker fuska mot dig.</string>
     <string name="help_dialog_forwarding">Den här vyn visar alla betalningar som du vidarebefordrat för andra deltagare i Lightning-nätverket. Du ser även de medel du tjänat på att tillhandahålla tjänsten.\n\nI Lightning-nätverket används kanaler för betalningar. När två deltagare vill skicka medel till varandra men saknar en öppen kanal mellan sig måste de hitta andra deltagare i nätverket som har kanaler.\n\nExempel:\nAlice vill skicka medel till Carol men har ingen kanal med Carol. En direkt betalning är därför omöjlig. Men om Alice har en kanal till Bob och Bob har en kanal till Carol finns en lösning: Bob kan vidarebefordra betalningen till Carol.\n\nBetalningar använder ofta flera vidarebefordringar (hopp) för att slutligen nå sitt mål.</string>
-    <string name="help_dialog_channels">Listan med Lightning-kanaler visar dina Lightning-medel. Lightning-kanaler krävs för att delta i Lightning-nätverket som möjliggör snabba och billiga bitcoinbetalningar.\n\nFör att ”omvandla” medel i kedjan till Lightning-medel måste du öppna en kanal. För att ”omvandla” Lightning-medel tillbaka till medel i kedjan måste du stänga en befintlig kanal.\nBåda åtgärderna, att öppna och stänga kanaler, genomförs med en transaktion i kedjan som kostar avgifter. Försök därför att hålla kanaler öppna så länge som möjligt!\n\nEtt enkelt sätt att komma igång med kanalöppning är att använda lightningnetwork.plus.</string>
+    <string name="help_dialog_channels">Listan med Lightning-kanaler visar dina Lightning-medel. Lightning-kanaler krävs för att delta i Lightning-nätverket som möjliggör snabba och billiga bitcoinbetalningar.\n\nFör att ”omvandla” medel i kedjan till Lightning-medel måste du öppna en kanal. För att ”omvandla” Lightning-medel tillbaka till medel i kedjan måste du stänga en befintlig kanal.\nBåda åtgärderna, att öppna och stänga kanaler, genomförs med en transaktion i kedjan som kostar avgifter. Försök därför att hålla kanaler öppna så länge som möjligt!\n\nEtt enkelt sätt att komma igång med kanalöppning är att använda NodeX (L2L).</string>
     <string name="help_dialog_payer_data_settings">Vissa betalningsmottagare stöder eller kräver att du skickar ytterligare uppgifter om dig själv. För enkelhets skull kan du ange standardvärden här så att du inte behöver skriva in dem varje gång. Dessa data lagras endast lokalt på telefonen.\n\nÄven med angivna standardvärden kan du ändra uppgifterna när du genomför en betalning. Du kan också alltid välja vilka data som ska skickas.\n\nDu ansvarar för att avgöra om riktiga eller påhittade data ska användas. Som tumregel rekommenderar vi att endast skicka riktiga uppgifter när det behövs av någon anledning, till exempel när du ska få en kod per post.</string>
     <string name="help_dialog_payer_data_payment">Den här betalningsmottagaren stöder eller kräver att du skickar ytterligare uppgifter om dig själv.\n\nDu ansvarar för att avgöra om riktiga eller påhittade data ska användas. Som tumregel rekommenderar vi att endast skicka riktiga uppgifter när det behövs av någon anledning, till exempel när du ska få en kod per post.\n\nOm en kryssruta inte kan avmarkeras har mottagaren markerat uppgiften som obligatorisk. Om du inte vill skicka uppgiften måste du avbryta betalningen.</string>
     <string name="help_dialog_inbound_fee">Att vidarebefordra en betalning omfattar två kanaler: en inkommande kanal som tar emot ett visst belopp och en utgående kanal som skickar samma belopp till en annan motpart. Detta är avgiften som tas ut när kanalen väljs som inkommande kanal.\n\nTekniskt kan en avgift endast anges för den utgående kanalen. För ett valt kanalpar (inkommande och utgående) justerar den inkommande avgiften därför i praktiken den utgående avgiften genom en enkel addition. Ett negativt tal ger alltså rabatt på den utgående avgiften medan ett positivt tal höjer den. Av säkerhetsskäl kan den sammanlagda routningsavgiften inte vara negativ, så att medel inte går förlorade vid routning.\n\nGrundavgift och avgiftssats fungerar på samma sätt som för utgående avgifter.</string>
     <string name="help_dialog_peers">Den här listan visar alla motparter som för närvarande är anslutna till din nod. Motparter är i praktiken andra noder i nätverket. De samarbetar genom att utbyta information så att varje nod får en tydlig bild av nätverkets status.\n\nNär din nod exempelvis vill ändra något, såsom uppdatera en kanalprincip, meddelar den alla anslutna motparter. Dessa vidarebefordrar i sin tur informationen till sina anslutna motparter, vilket skapar en spridning som håller hela nätverket informerat.\n\nNoden upprättar anslutningar till motparter automatiskt och prioriterar normalt motparter med aktiva kanaler. Du kan ändå själv upprätta eller bryta anslutningar och se mer information om motparterna här.</string>
     <string name="advanced_channel_details_explanation_inbound_routing_fee">Att vidarebefordra en betalning omfattar två kanaler: en inkommande kanal som tar emot ett visst belopp och en utgående kanal som skickar samma belopp till en annan motpart. Detta är avgiften som tas ut när kanalen väljs som inkommande kanal.\n\nTekniskt kan en avgift endast anges för den utgående kanalen. För ett valt kanalpar (inkommande och utgående) justerar den inkommande avgiften därför i praktiken den utgående avgiften genom en enkel addition. Ett negativt tal ger alltså rabatt på den utgående avgiften medan ett positivt tal höjer den. Av säkerhetsskäl kan den sammanlagda routningsavgiften inte vara negativ, så att medel inte går förlorade vid routning.\n\nGrundavgift och avgiftssats fungerar på samma sätt som för utgående avgifter.</string>
     <string name="explanation_timelock_delta">I en betalningsrutt anger varje mellanliggande steg ett visst tidsfönster, i block, inom vilket steget måste behandla transaktionen. Annars anses den misslyckad på grund av att tiden löpt ut. Vid betalningsfel eller osamverkande beteende är tidsfönstret avgörande eftersom deltagarna i steget då kan vidta nödvändiga åtgärder, exempelvis återställa transaktionen i samförstånd genom att avveckla HTLC:n eller reglera den i blockkedjan utan samförstånd.\n\nEtt högre värde gör kanalen mer motståndskraftig mot tillfälliga nodfel. Det kan dock göra kanalen mindre attraktiv för routning eftersom betalningar i värsta fall kan försenas länge. Dessutom kan deltagarnas medel som är avsatta för en vidarebefordring låsas under hela tidsfönstret i sällsynta fall av fastnade betalningar.\n\n144 block är ungefär en dag.</string>
-    <string name="lnurl_insecure_connection" comment="Parameters:  %1$s: Host name of the service">%1$s använder en okrypterad anslutning (http). För att skydda dig ansluter BitBanana endast till LNURL-tjänster som använder https eller Tor (.onion).</string>
+    <string name="lnurl_insecure_connection" comment="Parameters:  %1$s: Host name of the service">%1$s använder en okrypterad anslutning (http). För att skydda dig ansluter ThunderBit endast till LNURL-tjänster som använder https eller Tor (.onion).</string>
     <string name="sign_message_lnurl_auth_phrase_refused">Detta meddelande kan inte signeras. Signaturen skulle ge åtkomst till alla konton du loggar in på med LNURL-auth. Den som bad dig signera det försöker med största sannolikhet stjäla din identitet.</string>
 </resources>

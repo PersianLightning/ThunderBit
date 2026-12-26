@@ -63,7 +63,7 @@ public class DataBackupCreateFragment extends Fragment implements DataBackupCrea
         mTempPassword = password;
         hideKeyboard();
         String timeStamp = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        openSaveFileDialog("BitBananaBackup_" + timeStamp);
+        openSaveFileDialog("ThunderBitBackup_" + timeStamp);
         mViewPager.setCurrentItem(2);
     }
 

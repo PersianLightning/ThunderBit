@@ -23,7 +23,7 @@
     <string name="today">Hôm nay</string>
     <string name="yesterday">Hôm qua</string>
     <string name="fee">Phí</string>
-    <string name="confirmExit">Bạn có muốn thoát BitBananap?</string>
+    <string name="confirmExit">Bạn có muốn thoát ThunderBitp?</string>
     <string name="or">hoặc</string>
     <string name="max_amount">Lượng lớn nhất:</string>
     <string name="min_amount">Lượng nhỏ nhất:</string>
@@ -105,7 +105,7 @@
     <string name="channel_visibility_private">riêng tư</string>
     <string name="channel_visibility_public">công khai</string>
     <string name="channel_visibility">Thấy được</string>
-    <string name="setup_connect_heading">Bạn có muốn dùng BitBanana ?</string>
+    <string name="setup_connect_heading">Bạn có muốn dùng ThunderBit ?</string>
     <string name="setup_connect_local_description">Tạo ví trên điện thoại này.</string>
     <string name="setup_connect_local_button">Tạo ví</string>
     <string name="setup_connect_remote_description">Điều khiển từ xa nốt mạng của riêng bạn.</string>

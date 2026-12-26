@@ -569,7 +569,7 @@ public class ManageChannelsActivity extends BaseAppCompatActivity implements Cha
         int id = item.getItemId();
 
         if (id == R.id.helpButton) {
-            HelpDialogUtil.showDialogWithLink(ManageChannelsActivity.this, R.string.help_dialog_channels, "LIGHTNINGNETWORk.PLUS", RefConstants.URL_LNPLUS);
+            HelpDialogUtil.showDialogWithLink(ManageChannelsActivity.this, R.string.help_dialog_channels, "NodeX (L2L)", RefConstants.URL_LNPLUS);
             return true;
         } else if (id == R.id.sort_by_name_asc) {
             setCurrentSortCriteria(ChannelListItem.SortCriteria.NAME_ASC);

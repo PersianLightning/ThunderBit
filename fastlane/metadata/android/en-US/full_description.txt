@@ -1,19 +1,14 @@
-⚡️ Superpowers for you and your Bitcoin Lightning node! Use and manage your node wherever you are. ⚡️
+ThunderBit is a free, open-source, self-custodial Android remote control for managing your own Bitcoin Lightning node (Core Lightning or LND) over Tor or VPN.
 
-BitBanana is a native Android app for node operators focused on user experience and ease of use.
-While it is not a wallet on its own, BitBanana works like a remote control, allowing you to use your node as a wallet wherever you go.
-The app is designed with an educational approach, providing the user with guidance on every aspect of node operation.
+Maintained by PersianLightning as a fork of BitBanana, ThunderBit preserves full node-management capabilities while adding XBT-first display units, mempool.guide defaults, and native Core Lightning enhancements.
 
-BitBanana is open source and fully self-custodial, which means you are in full control of your funds.
-
-Features:
-- Manage multiple nodes
-- On-chain transactions and lightning payments
-- Channel management
-- Routing summary
-- Contacts
-- Sign/Verify
-- NFC support
-- Tor support
-- 100% open source
-... and many other features to explore!
+Highlights:
+- Selectable XBT and mXBT display units alongside BTC, mBTC, bit, and sat, with accurate fiat conversions
+- mempool.guide as the default block explorer, exchange rate, and fee estimation provider (with Custom self-hosted and Internal node options)
+- Native Core Lightning (CLN) internal fee estimation via feerates
+- CLN TEOS watchtower management via optional clnrest URL & Rune (list, inspect, register, ping, retry, and abandon towers over clearnet or Tor .onion)
+- BOLT12 offer resilience on CLN
+- NodeX (L2L) liquidity swaps link in channel help
+- Full channel, peer, UTXO (Coin Control), routing, LNURL, Keysend, and NFC support
+- Built-in Tor support, VPN automation, Stealth Mode, PIN/password lock, and encrypted backups
+- 100% open source (MIT), reproducible builds, zero telemetry, and zero tracking

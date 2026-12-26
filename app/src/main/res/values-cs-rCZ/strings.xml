@@ -24,7 +24,7 @@
     <string name="today">Dnes</string>
     <string name="yesterday">Včera</string>
     <string name="fee">Poplatek</string>
-    <string name="confirmExit">Opravdu chcete vypnout BitBanana?</string>
+    <string name="confirmExit">Opravdu chcete vypnout ThunderBit?</string>
     <string name="or">nebo</string>
     <string name="max_amount">Maximální částka:</string>
     <string name="min_amount">Minimální částka:</string>
@@ -123,7 +123,7 @@
     <string name="channel_visibility_private">soukromý</string>
     <string name="channel_visibility_public">veřejný</string>
     <string name="channel_visibility">Viditelnost</string>
-    <string name="setup_connect_heading">Jak chcete používat BitBanana?</string>
+    <string name="setup_connect_heading">Jak chcete používat ThunderBit?</string>
     <string name="setup_connect_local_description">Vytvořit peněženku na tomto telefonu.</string>
     <string name="setup_connect_local_button">Vytvořit peněženku</string>
     <string name="setup_connect_remote_description">Vzdálený přístup k vlastnímu uzlu.</string>
@@ -149,7 +149,7 @@
     <string name="guardian_copyToClipboard_lightning">Pokud tato data zkopírujete do své schránky, budou k nim mít přístup a upravovat je i další aplikace (i ty škodlivé).\n\nChcete-li se ujistit, že se během vkládání nic nezměnilo, porovnejte konec s:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Při vkládání ze schránky vždy zkontrolujte poslední 3 až 5 číslic. Škodlivá aplikace mohla změnit adresu na pozadí, aniž byste si toho všimli.</string>
     <string name="guardian_disableScrambledPin">Pokud není zamíchán, je snadné uhádnout svůj PIN pouhým sledováním pohybů prstu.</string>
-    <string name="guardian_disableScreenProtection">Pokud povolíte nahrávání obrazovky, může být škodlivý software schopen nahrávat video nebo pořizovat snímky obrazovky, když používáte BitBanana. Doporučujeme deaktivovat pouze v případě, že chcete nahrát video nebo pořídit snímek obrazovky.</string>
+    <string name="guardian_disableScreenProtection">Pokud povolíte nahrávání obrazovky, může být škodlivý software schopen nahrávat video nebo pořizovat snímky obrazovky, když používáte ThunderBit. Doporučujeme deaktivovat pouze v případě, že chcete nahrát video nebo pořídit snímek obrazovky.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Chystáte se zaplatit %1$s%% v síťových poplatcích.
 \n
 \nMožná řešení:
@@ -161,7 +161,7 @@
 \nChcete přesto pokračovat\?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Částku jste požadovali jako hodnotu fiat, ale vaše data směnného kurzu jsou stará (načtena před%1$s hodinami).\nUjistěte se, že máte připojení k internetu nebo zvažte žádost přímo v bitcoinech.\n\nChcete přesto pokračovat?</string>
     <string name="guardian_remoteConnect">Opravdu se chcete připojit k \n\n%1$s\n\nProsím pečlivě zkontrolujte název hostitele.</string>
-    <string name="guardian_externalLink">V prohlížeči se chystáte otevřít odkaz s citlivými údaji. Zatímco BitBanana anonymizuje veškerý váš provoz pomocí sítě Tor, váš prohlížeč tak nečiní. Pokud chcete zachovat soukromí těchto údajů, použijte k otevření odkazu prohlížeč Tor.</string>
+    <string name="guardian_externalLink">V prohlížeči se chystáte otevřít odkaz s citlivými údaji. Zatímco ThunderBit anonymizuje veškerý váš provoz pomocí sítě Tor, váš prohlížeč tak nečiní. Pokud chcete zachovat soukromí těchto údajů, použijte k otevření odkazu prohlížeč Tor.</string>
     <string name="settings_category_general">Obecné</string>
     <string name="settings_category_security">Zabezpečení</string>
     <string name="settings_category_help">Pomoc</string>
@@ -171,19 +171,19 @@
     <string name="settings_language">Jazyk</string>
     <string name="settings_tor">Tor</string>
     <string name="settings_scan_clipboard">Zkontrolovat schránku</string>
-    <string name="settings_scan_clipboard_summary">Automaticky zkontrolovat schránku na data, které dokáže BitBanana zpracovat.</string>
+    <string name="settings_scan_clipboard_summary">Automaticky zkontrolovat schránku na data, které dokáže ThunderBit zpracovat.</string>
     <string name="settings_hapticPin">Hmatová zpětná vazba PIN</string>
     <string name="settings_systemLanguage">Systémový jazyk</string>
     <string name="settings_manageChannels">Správa Lightning kanálů</string>
     <string name="settings_scramblePin">Zamíchaná PIN obrazovka</string>
     <string name="settings_preventScreenRecording">Zabraňte nahrávání obrazovky</string>
-    <string name="settings_hideTotalBalance_explanation">Celkový zůstatek je nyní skrytý. Kliknutím na logo BitBanana na domovské obrazovce jej odhalíte.</string>
+    <string name="settings_hideTotalBalance_explanation">Celkový zůstatek je nyní skrytý. Kliknutím na logo ThunderBit na domovské obrazovce jej odhalíte.</string>
     <string name="settings_resetSecurityWarnings">Resetujte bezpečnostní varování</string>
     <string name="settings_help">Potřebujete pomoc?</string>
     <string name="settings_reportIssue">Nahlásit problém</string>
-    <string name="settings_about">O BitBanana</string>
+    <string name="settings_about">O ThunderBit</string>
     <string name="settings_advanced_settings">Pokročilé nastavení</string>
-    <string name="settings_restartRequired">BitBanana bude restartován, aby provedl tuto změnu. Chcete pokračovat?</string>
+    <string name="settings_restartRequired">ThunderBit bude restartován, aby provedl tuto změnu. Chcete pokračovat?</string>
     <string name="settings_enableBiometrics">Povolit biometrickou autentizaci</string>
     <string name="settings_changePin">Změnit/Odebrat PIN</string>
     <string name="settings_addPin">Ochránit pomocí PINu</string>
@@ -203,12 +203,12 @@
     <string name="error">Chyba</string>
     <string name="error_blockExplorer_title">Blok Explorer</string>
     <string name="error_blockExplorer_message" comment="Parameters are:  %1$s: Name of selected block explorer, %2$s: 'mainnet' or 'testnet'">"Váš aktuálně vybraný průzkumník bloků (%1$s) nepodporuje %2$s. \nPřejděte na nastavení a pokračujte volbou jiného průzkumníku bloků."</string>
-    <string name="error_zeroAmountPaymentRequest">Jedná se o žádost o platbu s nulovou částkou. Systém BitBanana nepodporuje žádosti o platbu s nulovou částkou z bezpečnostních důvodů.</string>
+    <string name="error_zeroAmountPaymentRequest">Jedná se o žádost o platbu s nulovou částkou. Systém ThunderBit nepodporuje žádosti o platbu s nulovou částkou z bezpečnostních důvodů.</string>
     <string name="error_paymentRequestExpired">Tato platební žádost vypršela.</string>
     <string name="error_useTestnetRequest">Jste připojeni k TESTNETu. Použijte adresy nebo žádosti o platbu TESTNETu.</string>
     <string name="error_useMainnetRequest">Jste připojeni k MAINNETu. Použijte adresy nebo žádosti o platbu MAINNETu.</string>
     <string name="error_useRegtestRequest">Jste připojeni k síti REGTEST. Použijte REGTEST adresy nebo žádosti o platbu.</string>
-    <string name="error_cameraPermissionRequired">Chcete-li skenovat QR-kódy, musíte BitBananau povolit používání kamery.</string>
+    <string name="error_cameraPermissionRequired">Chcete-li skenovat QR-kódy, musíte ThunderBitu povolit používání kamery.</string>
     <string name="error_emptyClipboardPayment">Schránka neobsahuje žádné platební údaje.</string>
     <string name="error_emptyClipboardConnect">Schránka neobsahuje žádná data připojení.</string>
     <string name="error_qr_code_result_null">Nelze přečíst QR-kód, zkuste to znovu.</string>
@@ -233,7 +233,7 @@
     <string name="error_connection_unknown">Připojení se nezdařilo.</string>
     <string name="error_connection_tor_bootstrapping">Tor se nepodařilo spustit.
 \n
-\nBitBanana nativně podporuje Tor. Pokud používáte Orbot, odstraňte prosím BitBanana ze seznamu aktivovaných Torů v Orbotu nebo Orbot úplně vypněte.</string>
+\nThunderBit nativně podporuje Tor. Pokud používáte Orbot, odstraňte prosím ThunderBit ze seznamu aktivovaných Torů v Orbotu nebo Orbot úplně vypněte.</string>
     <string name="error_connection_wallet_locked">Odemkněte prosím peněženku.</string>
     <string name="error_connection_btcpay_invalid_json">Syntaxe JSON konfiguračního souboru BTCPay Serveru je neplatná.</string>
     <string name="error_connection_btcpay_invalid_config">Konfigurace BTCPay Serveru neobsahuje konfiguraci BTC GRPC.</string>
@@ -263,7 +263,7 @@
     <string name="error_payment_invalid_details">Platební údaje se neshodovaly s údaji uvedenými na faktuře, kterou se pokoušíte zaplatit.</string>
     <string name="error_payment_timeout">Čas vypršel. Nebyla nalezena žádná cesta.</string>
     <string name="error_payment_no_route">Nebyla nalezena cesta, která by odpovídala vašemu limitu %1$.1f%% pro poplatky. Problém může vyřešit otevření nových lightning kanálů nebo zvýšení limitu pro poplatky.</string>
-    <string name="error_payment_insufficient_balance">Částka k BitBananalacení je větší než to, co můžete poslat přes lightning se svými současnými otevřenými kanály.</string>
+    <string name="error_payment_insufficient_balance">Částka k ThunderBitlacení je větší než to, co můžete poslat přes lightning se svými současnými otevřenými kanály.</string>
     <string name="error_payment_keysend_not_enabled_on_remote">Ujistěte se, že příjemce povolil funkci keyend.</string>
     <string name="error_only_payment_data_allowed">Zde jsou povoleny pouze údaje o platbě.</string>
     <string name="error_tor_blocked_lnurl" comment="Parameters are:  %1$s: hostname">Zdá se, že %1$s blokuje požadavky přicházející ze sítě Tor. Můžete zkusit vypnout Tor v nastavení nebo kontaktovat službu a požádat ji o aktualizaci pravidel cloudflare.</string>
@@ -343,7 +343,7 @@
 \n- pubkey@host:port</string>
     <string name="help_dialog_scanConnectionInfo">QR-kódy obsahující následující informace jsou platné: \n \n- Lndconnect řetězec (lndconnect://...) \n- BtcPay Server připojení (config=...) \n- Celý obsah vašeho BTCPay Server config souboru</string>
     <string name="help_dialog_LightningVsOnChain">Lightning:\n\n+ okamžité\n+ nízké poplatky\n- není vždy možné\n\nIdeální pro malé transakce.\nPoužívejte, kdykoli je to možné.\n\n\nOn-Chain:\n\n+ vždy možné\n-pomalejší\n- vyšší poplatky\n\nDobré pro velké transakce.\nPoužijte, pokud není možné použít Lightning.</string>
-    <string name="help_dialog_scanGeneric">Zde je povoleno cokoli.\nVyhledejte pouze QR kód a BitBanana automaticky určí, která akce bude provedena v závislosti na datech.</string>
+    <string name="help_dialog_scanGeneric">Zde je povoleno cokoli.\nVyhledejte pouze QR kód a ThunderBit automaticky určí, která akce bude provedena v závislosti na datech.</string>
     <string name="help_dialog_identity">Toto je vaše identita v lightning síti.\n\nKlepnutím na obrázek svého avatara zobrazíte QR kód.\nOstatní mohou tento kód naskenovat a přidat si vás ke svým kontaktům, otevřít s vámi kanály nebo vám poslat peníze.\n\nTento avatar je jedinečný.\nByl vygenerován automaticky na základě vašeho veřejného klíče a nelze jej změnit.</string>
     <string name="delete">Smazat</string>
     <string name="rename">Přejmenovat</string>
@@ -378,7 +378,7 @@
     <string name="drawer_menu_contacts">Kontakty</string>
     <string name="drawer_menu_backup">Záloha</string>
     <string name="drawer_menu_buy">Koupit bitcoiny</string>
-    <string name="support_contribute_description">Pomozte vylepšit BitBanana.</string>
+    <string name="support_contribute_description">Pomozte vylepšit ThunderBit.</string>
     <string name="support_issue_description">Našli jste chybu? Dej nám vědět!</string>
     <string name="support_privacy_description">Záleží nám na vašem soukromí.</string>
     <string name="support_help_description">Navštivte naši dokumentaci.</string>
@@ -406,7 +406,7 @@
     <string name="advanced_channel_details_explanation_lifetime">Toto ukazuje, jak dlouho již tento kanál existuje.</string>
     <string name="advanced_channel_details_explanation_visibility">Kanál může být veřejný nebo soukromý. Soukromé kanály nejsou bezpečnější, pouze nejsou viditelné v síti.</string>
     <string name="advanced_channel_details_commit_fee">Poplatek za závazek</string>
-    <string name="advanced_channel_details_explanation_commit_fee">Částka, která má být BitBananalacena na poplatcích při uzavření kanálu. Tato částka se může v průběhu času měnit, protože poplatky podléhají transakčním poplatkům základní vrstvy bitcoinu.</string>
+    <string name="advanced_channel_details_explanation_commit_fee">Částka, která má být ThunderBitlacena na poplatcích při uzavření kanálu. Tato částka se může v průběhu času měnit, protože poplatky podléhají transakčním poplatkům základní vrstvy bitcoinu.</string>
     <string name="advanced_channel_details_time_lock">Časová zámek</string>
     <string name="advanced_channel_details_explanation_time_lock">V případě nespolupracujícího uzavření (nuceného uzavření) tohoto kanálu je časový zámek počtem bloků, které budete muset počkat, než budete mít opět přístup ke svým prostředkům.</string>
     <string name="advanced_channel_details_explanation_local_routing_fee">Poplatky, které obdržíte při předání transakce tímto kanálem. Celkový poplatek, který obdržíte, je součtem základního poplatku a sazby poplatku.
@@ -417,7 +417,7 @@
     <string name="advanced_channel_details_explanation_local_channel_reserve">Minimální částka, kterou musí tento uzel rezervovat v tomto zůstatku kanálů. Tuto částku nebudete moci utratit. Tím je zajištěno, že vždy budete mít o co přijít, pokud se pokusíte svého partnera v kanálu podvést.</string>
     <string name="advanced_channel_details_remote_channel_reserve">Rezerva vzdáleného kanálu</string>
     <string name="advanced_channel_details_explanation_remote_channel_reserve">Minimální částka, kterou musí druhý uzel rezervovat v tomto zůstatku kanálů. Tím je zajištěno, že druhý uzel bude mít vždy co ztratit, pokud se vás pokusí podvést.</string>
-    <string name="backup_data_create_description">Hlavním účelem této zálohy je migrace telefonu. Neobsahuje ani zálohu seedu pro obnovu on-chain prostředků, ani zálohu kanálu pro obnovu lightning prostředků. Zálohy pro obnovu vašich prostředků je třeba vytvořit mimo BitBanana.\n\nTato záloha obsahuje pouze následující data:\n\n- Data pro připojení BitBanana k vašim běžícím uzlům\n- Kontakty</string>
+    <string name="backup_data_create_description">Hlavním účelem této zálohy je migrace telefonu. Neobsahuje ani zálohu seedu pro obnovu on-chain prostředků, ani zálohu kanálu pro obnovu lightning prostředků. Zálohy pro obnovu vašich prostředků je třeba vytvořit mimo ThunderBit.\n\nTato záloha obsahuje pouze následující data:\n\n- Data pro připojení ThunderBit k vašim běžícím uzlům\n- Kontakty</string>
     <string name="backup_data_confirm_description">Již jsem si zálohoval/a svůj seed a své kanály a chápu, že tato záloha NEPOMŮŽE k obnovení mých prostředků.\n\nChápu, že tato záloha stále obsahuje všechny potřebné informace pro přístup k mým prostředkům. V dalším kroku proto použiji bezpečné heslo.</string>
     <string name="backup_data_confirm_headline">Potvrďte prosím</string>
     <string name="backup_data_confirm">Potvrzuji</string>
@@ -528,7 +528,7 @@
     <string name="lnurl_payer_data_identifier">Lightning adresa</string>
     <string name="lnurl_payer_data_identifier_explanation">Lightning adresa je jako emailová adresa ale pro Bitcoin!</string>
     <string name="lnurl_payer_data_email">Email</string>
-    <string name="lnurl_payer_data_not_supported">Tato platba vyžaduje druh autentizace, který BitBanana zatím nepodporuje.</string>
+    <string name="lnurl_payer_data_not_supported">Tato platba vyžaduje druh autentizace, který ThunderBit zatím nepodporuje.</string>
     <string name="lnurl_payer_data_description">Informace pro příjemce</string>
     <string name="lnurl_payer_data_choose">Vyberte, která data se mají odeslat:</string>
     <string name="drawer_menu_routing">Přeposílání</string>
@@ -569,7 +569,7 @@
 \nPro převedení on-chain prostředků na lightning prostředky je potřeba otevřít kanál. Pro převedení lightning prostředků zpět na on-chain je potřeba existující kanál zavřít.
 \nObě tyto operace, otevření a zavření kanálu, jsou dosaženy on-chain transakcí, která stojí poplatek. Proto se vyplatí nechat kanály otevřené co nejdéle.
 \n
-\nJednoduchý způsob, jak začít s otevíráním kanálů, je web lightningnetwork.plus.</string>
+\nJednoduchý způsob, jak začít s otevíráním kanálů, je web NodeX (L2L).</string>
     <string name="help_dialog_forwarding">Tento seznam zobrazuje všechny platby, které váš uzel přeposlal pro ostatní účastníky sítě. Navíc zobrazuje váš zisk, kterého jste za provozování této služby dosáhl(a).
 \n
 \nV lightning síti se kanály používají pro směrování plateb. Pokud chce plátce zaplatit někomu, ke komu nemá otevřený kanál, musí k tomu využít jiného účastníka sítě, který k němu kanál otevřený má.
@@ -584,7 +584,7 @@
 \n
 \nTato funkce může být použita například při ověřování identity nebo pro přihlášení do některých služeb.</string>
     <string name="help_dialog_connect_node_help">Bohužel jsou tyto QR kódy tak velké, že je některá zařízení nejsou schopná naskenovat. Pokud se vám to stane, budete jej muset ručně zkopírovat. \n \nPokud potřebujete pomoct, zkuste naši dokumentaci.</string>
-    <string name="help_dialog_stealth_mode">Díky režimu utajení se bude při zběžném fyzickém prohledání vašeho telefonu zdát, že aplikace BitBanana není nainstalována. Toho je docíleno změnou jména a ikonky aplikace a spuštěním zdánlivě jiné aplikace. V systémovém nastavení bude nicméně BitBanana vidět pod svým skutečným jménem a ikonkou.
+    <string name="help_dialog_stealth_mode">Díky režimu utajení se bude při zběžném fyzickém prohledání vašeho telefonu zdát, že aplikace ThunderBit není nainstalována. Toho je docíleno změnou jména a ikonky aplikace a spuštěním zdánlivě jiné aplikace. V systémovém nastavení bude nicméně ThunderBit vidět pod svým skutečným jménem a ikonkou.
 \n
 \nNení to dokonalé řešení, ale mělo by to trochu pomoci udělat váš bitcoinový software méně nápadný.</string>
     <string name="forwarding_avg_events_per_day">Průměrně událostí za den</string>
@@ -667,10 +667,10 @@
     <string name="settings_featureCoinControl">Coin Control</string>
     <string name="settings_on_off">Zapnuto / Vypnuto</string>
     <string name="settings_customBlockExplorer_host_description">Zadejte prosím adresu svého block explorera. Když si ho hostujete sami, zůstane vaše soukromí zcela zachováno.</string>
-    <string name="settings_hideAllBalances_explanation">Všechny zůstatky jsou nyní rozmazané a celkový zůstatek je schovaný za logem BitBanana. Pro chvilkové zobrazení zůstatku klikněte na libovolné rozmazané pole nebo logo BitBanana.</string>
+    <string name="settings_hideAllBalances_explanation">Všechny zůstatky jsou nyní rozmazané a celkový zůstatek je schovaný za logem ThunderBit. Pro chvilkové zobrazení zůstatku klikněte na libovolné rozmazané pole nebo logo ThunderBit.</string>
     <string name="settings_customBlockExplorer_address_suffix_description">Při vyhledání adresy v exploreru vypadá link následovně:
 \nHost + Suffix + Adresa.</string>
-    <string name="stealth_mode_description_calc">BitBanana teď vypadá jako kalkulačka!</string>
+    <string name="stealth_mode_description_calc">ThunderBit teď vypadá jako kalkulačka!</string>
     <string name="settings_stealth_mode">Režim utajení</string>
     <string name="settings_stealth_mode_summary">Zapněte režim utajení, abyste se chránili proti fyzickému prohledávání vašeho zařízení</string>
     <string name="help_dialog_peers">Tento seznam obsahuje všechny protistrany momentálně připojené k vašemu uzlu. Protistrany jsou vesměs další uzly v síti. Vzájemně si vyměňují informace, aby každá měla přehled o zbytku sítě.
@@ -704,7 +704,7 @@
     <string name="vpn_unable_to_start">Uups! Vypadá to, že VPN nejde automaticky nastartovat.</string>
     <string name="vpn_unable_to_start_not_installed" comment="Parameters are:  %1$s: appName">Pro použití VPN dle Vašeho nastavení si musíte nainstalovat aplikaci %1$s.</string>
     <string name="connection_state_disconnecting">Mazání existujících připojení…</string>
-    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Aplikaci BitBanana musíte udělit oprávnění abys mohla ovládat %1$s.</string>
+    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Aplikaci ThunderBit musíte udělit oprávnění abys mohla ovládat %1$s.</string>
     <string name="connection_state_starting_vpn">Startování VPN…</string>
     <string name="connection_state_starting_tor">Startování Toru…</string>
     <string name="duplication_successful">Duplikace proběhla úspěšně.</string>
@@ -719,13 +719,13 @@
     <string name="error_block_explorer_setup_invalid">Neplatné nastavení Block Exploreru.</string>
     <string name="error_input_macaroon_hex">Macaroon musí být v hex formátu.</string>
     <string name="help_dialog_lnurl_auth">Váš uzel slouží jako soukromý způsob přihlášení ke službám. Tento postup je založen na podepisování zpráv a nedojde u něj k odhalení žádných detailů o Vašem uzlu. Pokud Váš uzel přestane fungovat, přijdete o možnost se k Vašemu účtu přihlásit.</string>
-    <string name="help_dialog_settings_features">Příslib aplikace BitBanana je sloužit exportům a nabídnout jim širokou škálu funkcí. Nicméně chápeme, že ne každý potřebuje veškerou funkcionalitu. Proto si můžete v nastavení funkce, které nepotřebujete, schovat.</string>
+    <string name="help_dialog_settings_features">Příslib aplikace ThunderBit je sloužit exportům a nabídnout jim širokou škálu funkcí. Nicméně chápeme, že ne každý potřebuje veškerou funkcionalitu. Proto si můžete v nastavení funkce, které nepotřebujete, schovat.</string>
     <string name="error_routing_policy_fee_rate_too_high" comment="Parameters are:  %1$.2f: percent">Sazba poplatků je příliš vysoká. Maximálně je povoleno %1$.2f%%.</string>
     <string name="vpn_install_vpn_app_hint" comment="Parameters are:  %1$s: appName">Abyste mohli použít tuto VPN musíte nejdřív nainstalovat aplikaci%1$s.</string>
     <string name="error_insufficient_lightning_sending_liquidity">Nedostatečná lightning likvidita pro odesílání. Pro její zvýšení otevřete další kanály.
 \nSoučasné maximum:</string>
     <string name="error_tor_might_cause_problem">Může to být způsobeno Torem. Zkuste ho v nastavení vypnout.</string>
-    <string name="help_dialog_node_nickname">Jméno se používá pouze pro seřazení Vašich uzlů v aplikaci BitBanana. Nemá žádný jiný efekt.</string>
+    <string name="help_dialog_node_nickname">Jméno se používá pouze pro seřazení Vašich uzlů v aplikaci ThunderBit. Nemá žádný jiný efekt.</string>
     <string name="error_no_permission_to_read_file">Přístup odepřen: Soubor nelze přečíst. Doporučujeme ho přesunout na jiné místo, např. složka \"Stažené\"/\"Downloads\" a otevřít ho tam.</string>
     <string name="settings_featureCoinControl_summary">Pokročilá správa on-chain prostředků. Poskytuje seznam všech UTXO a umožňuje jejich manuální výběr při zasílání prostředků. Pokud je zakázáno je výběr mincí automatický.</string>
     <string name="error_insufficient_on_chain_funds">Nedostatek on-chain prostředků. Maximálně dostupných:</string>

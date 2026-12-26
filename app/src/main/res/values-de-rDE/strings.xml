@@ -25,7 +25,7 @@
     <string name="today">Heute</string>
     <string name="yesterday">Gestern</string>
     <string name="fee">Gebühr</string>
-    <string name="confirmExit">BitBanana wirklich beenden?</string>
+    <string name="confirmExit">ThunderBit wirklich beenden?</string>
     <string name="or">oder</string>
     <string name="max_amount">Maximaler Betrag:</string>
     <string name="min_amount">Minimaler Betrag:</string>
@@ -137,7 +137,7 @@
     <string name="channel_visibility_private">privat</string>
     <string name="channel_visibility_public">öffentlich</string>
     <string name="channel_visibility">Sichtbarkeit</string>
-    <string name="setup_connect_heading">Wie möchtest du BitBanana verwenden?</string>
+    <string name="setup_connect_heading">Wie möchtest du ThunderBit verwenden?</string>
     <string name="setup_connect_local_description">Eine Wallet auf diesem Smartphone erstellen.</string>
     <string name="setup_connect_local_button">Wallet erstellen</string>
     <string name="setup_connect_remote_description">Einen eigenen Node fernsteuern.</string>
@@ -165,11 +165,11 @@
     <string name="guardian_copyToClipboard_lightning">Wenn du diese Daten in die Zwischenablage kopierst, können andere Apps (auch bösartige) darauf zugreifen und sie verändern.\n\nUm sicher zu gehen, dass bis zum Einfügen nichts geändert wurde, vergleiche das Ende mit:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Überprüfe vorsichtshalber immer die letzten 3 bis 5 Stellen wenn du etwas von der Zwischenablage einfügst. Eine bösartige App könnte die Daten geändert haben, ohne dass du es bemerkt hast.</string>
     <string name="guardian_disableScrambledPin">Wenn die Ziffern bei der PIN-Eingabe nicht durchmischt sind, kann die PIN leicht durch deine Fingerbewegung erraten werden.</string>
-    <string name="guardian_disableScreenProtection">Wenn du Bildschirmaufnahmen ermöglichst, könnte bösartige Software unbemerkt Videos oder Screenshots aufnehmen, während du BitBanana nutzt. Wir empfehlen deshalb diese Funktion nur dann vorübergehend zu deaktivieren, wenn du selbst ein Video oder Screenshot aufnehmen möchtest.</string>
+    <string name="guardian_disableScreenProtection">Wenn du Bildschirmaufnahmen ermöglichst, könnte bösartige Software unbemerkt Videos oder Screenshots aufnehmen, während du ThunderBit nutzt. Wir empfehlen deshalb diese Funktion nur dann vorübergehend zu deaktivieren, wenn du selbst ein Video oder Screenshot aufnehmen möchtest.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Du wirst %1$s%% als Netzwerkgebühr bezahlen, wenn du fortfährst.\n\nMögliche Lösungen:\n- Zahle mit dem Lightning Netzwerk\n- Wähle eine niedrigere Gebühr und warte länger\n- Versuche es später nochaml\n- Sende einen größeren Betrag\n\nMöchtest du trotzdem fortfahren?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Du hast einen Fiat Betrag angefordert, aber dein Umrechnungskurs ist nicht mehr aktuell. (Zuletzt aktualisiert vor %1$s Stunden)\nStelle sicher, dass du eine Internetverbindung hast, oder fordere den Betrag direkt in Bitcoin an.\n\nMöchtest du trotzdem fortfahren?</string>
     <string name="guardian_remoteConnect">Willst du eine Verbindung mit \n\n%1$s\n\naufbauen? Bitte überprüfe den Host-Namen genau.</string>
-    <string name="guardian_externalLink">Du bist dabei, einen Link mit sensiblen Informationen in deinem Browser zu öffnen. Während BitBanana den kompletten Netzwerkverkehr mit Hilfe des Tor Netzwerks anonymisiert, tut das dein Browser nicht. Wenn du diese Daten privat halten möchtest, benutze einen Tor Browser um den Link zu öffnen.</string>
+    <string name="guardian_externalLink">Du bist dabei, einen Link mit sensiblen Informationen in deinem Browser zu öffnen. Während ThunderBit den kompletten Netzwerkverkehr mit Hilfe des Tor Netzwerks anonymisiert, tut das dein Browser nicht. Wenn du diese Daten privat halten möchtest, benutze einen Tor Browser um den Link zu öffnen.</string>
     <string name="settings_category_general">Allgemein</string>
     <string name="settings_category_security">Sicherheit &amp; Privatsphäre</string>
     <string name="settings_category_help">Hilfe</string>
@@ -180,19 +180,19 @@
     <string name="settings_tor">Tor</string>
     <string name="settings_tor_summary">Anonymisiert den gesamten Web-Datenverkehr über das Tor Netzwerk. Das betrifft nur Dinge wie Anfragen für Wechselkurse oder Interaktionen mit LNURL Services. Ob Tor für die Verbindung eines Knotens verwendet wird, kann für jeden Knoten separat in seinen Verbindungseinstellungen eingestellt werden.</string>
     <string name="settings_scan_clipboard">Zwischenablage scannen</string>
-    <string name="settings_scan_clipboard_summary">Automatisch Daten in der Zwischenablage erkennen, die BitBanana verarbeiten kann.</string>
+    <string name="settings_scan_clipboard_summary">Automatisch Daten in der Zwischenablage erkennen, die ThunderBit verarbeiten kann.</string>
     <string name="settings_hapticPin">Haptische PIN-Eingabe</string>
     <string name="settings_systemLanguage">Systemsprache</string>
     <string name="settings_manageChannels">Lightning-Kanäle verwalten</string>
     <string name="settings_scramblePin">PIN-Eingabe durchmischen</string>
     <string name="settings_preventScreenRecording">Bildschirmaufnahmen blockieren</string>
-    <string name="settings_hideTotalBalance_explanation">Das Gesamtguthaben ist jetzt ausgeblendet. Tippe auf das BitBanana-Logo auf dem Startbildschirm, um es einzublenden.</string>
+    <string name="settings_hideTotalBalance_explanation">Das Gesamtguthaben ist jetzt ausgeblendet. Tippe auf das ThunderBit-Logo auf dem Startbildschirm, um es einzublenden.</string>
     <string name="settings_resetSecurityWarnings">Sicherheitswarnungen zurücksetzen</string>
     <string name="settings_help">Du brauchst Hilfe?</string>
     <string name="settings_reportIssue">Feedback senden</string>
-    <string name="settings_about">Über BitBanana</string>
+    <string name="settings_about">Über ThunderBit</string>
     <string name="settings_advanced_settings">Erweiterte Einstellungen</string>
-    <string name="settings_restartRequired">BitBanana wird neugestartet, um diese Änderung vorzunehmen. Fortfahren?</string>
+    <string name="settings_restartRequired">ThunderBit wird neugestartet, um diese Änderung vorzunehmen. Fortfahren?</string>
     <string name="settings_enableBiometrics">Biometrische Authentifizierung</string>
     <string name="settings_changePin">PIN ändern/entfernen</string>
     <string name="settings_addPin">Mit PIN schützen</string>
@@ -207,12 +207,12 @@
     <string name="error">Fehler</string>
     <string name="error_blockExplorer_title">Block-Explorer</string>
     <string name="error_blockExplorer_message" comment="Parameters are:  %1$s: Name of selected block explorer, %2$s: 'mainnet' or 'testnet'">"Der momentan ausgewählte Block-Explorer (%1$s) unterstützt das %2$s nicht. \nBitte wähle in den Einstellungen einen anderen Block-Explorer um fortzufahren."</string>
-    <string name="error_zeroAmountPaymentRequest">Das ist eine Zahlungsanfrage ohne Betrag. BitBanana unterstützt keine Zahlungsanfrage ohne Betrag aufgrund von Sicherheitsbedenken in diesem Zusammenhang.</string>
+    <string name="error_zeroAmountPaymentRequest">Das ist eine Zahlungsanfrage ohne Betrag. ThunderBit unterstützt keine Zahlungsanfrage ohne Betrag aufgrund von Sicherheitsbedenken in diesem Zusammenhang.</string>
     <string name="error_paymentRequestExpired">Die Zahlungsanfrage is abgelaufen.</string>
     <string name="error_useTestnetRequest">Du bist mit dem TESTNET verbunden. Bitte verwende TESTNET Adressen oder Zahlungsanfragen.</string>
     <string name="error_useMainnetRequest">Du bist mit dem MAINNET verbunden. Bitte verwende MAINNET Adressen oder Zahlungsanfragen.</string>
     <string name="error_useRegtestRequest">Du bist mit einem REGTEST Netzwerk verbunden. Bitte verwende REGTEST Adressen oder Zahlungsanfragen.</string>
-    <string name="error_cameraPermissionRequired">Um QR-Codes zu scannen musst du BitBanana die Erlaubnis geben, die Kamera zu verwenden.</string>
+    <string name="error_cameraPermissionRequired">Um QR-Codes zu scannen musst du ThunderBit die Erlaubnis geben, die Kamera zu verwenden.</string>
     <string name="error_emptyClipboardPayment">Die Zwischenablage enthält keine Zahlungsinformationen.</string>
     <string name="error_emptyClipboardConnect">Die Zwischenablage enthält keine Verbindungsinformationen.</string>
     <string name="error_qr_code_result_null">QR-Code konnte nicht gelesen werden, bitte versuch es noch einmal.</string>
@@ -241,7 +241,7 @@
 \nBitte aktiviere Tor in den Verbindungseinstellungen des Knotens.</string>
     <string name="error_connection_tor_bootstrapping">Tor konnte nicht gestartet werden.
 \n
-\nBitBanana unterstützt nun Tor standardmäßig. Falls du Orbot nutzt, entferne bitte BitBanana aus der Liste der Tor-aktivierten Apps, oder beende Orbot ganz.</string>
+\nThunderBit unterstützt nun Tor standardmäßig. Falls du Orbot nutzt, entferne bitte ThunderBit aus der Liste der Tor-aktivierten Apps, oder beende Orbot ganz.</string>
     <string name="error_connection_wallet_locked">Bitte entsperre die Wallet.</string>
     <string name="error_connection_btcpay_invalid_json">Die BTCPay Serverkonfiguration hat eine ungültige JSON syntax.</string>
     <string name="error_connection_btcpay_invalid_config">Die BTCPay Serverkonfiguration enthält keine Konfiguration für BTC GRPC.</string>
@@ -344,7 +344,7 @@
 \n- Zahlungscode</string>
     <string name="help_dialog_scanConnectionInfo">QR-Codes, die Folgendes enthalten, sind gültig:\n\n- Lndconnect string (lndconnect://...)\n- Core Lightning grpc (clngrpc://…)\n- Nostr Wallet Connect (nostr+walletconnect://…)\n- LndHub (lndhub://…)\n- BtcPay Server Verbindung (config=...)\n- Gesamter Inhalt deiner BtcPay Server Konfigurationsdatei</string>
     <string name="help_dialog_LightningVsOnChain">Lightning:\n\n+ sofort Bestätigt\n+ kaum Gebühren\n- nicht immer möglich\n\nPerfekt für kleine Transaktionen.\nWenn möglich verwenden.\n\n\nOn-Chain:\n\n+ immer möglich\n- langsamer\n- höhere Gebühren\n\nGeeignet für große Transaktionen.\nNur verwenden wenn Lightning nicht möglich.</string>
-    <string name="help_dialog_scanGeneric">Alles ist hier erlaubt.\nScanne einfache einen QR-Code und BitBanana wird automatisch die entsprechende Aktion ausführen.</string>
+    <string name="help_dialog_scanGeneric">Alles ist hier erlaubt.\nScanne einfache einen QR-Code und ThunderBit wird automatisch die entsprechende Aktion ausführen.</string>
     <string name="help_dialog_private_channels">Private Kanäle sind nicht sicherer, sie sind nur nicht für das Netzwerk sichtbar.
 \nBenutze nur dann private Kanäle, wenn du einen Kanal zu einem Knoten aufmachst, der keine Zahlungen weiterleitet, oder wenn du selbst keine Zahlungen weiterleitest.
 \nUm Zahlungen weiterzuleiten, sollte dein Knoten eine sehr hohe Uptime haben. D.h. er sollte so gut wie immer online sein. Wenn dein Knoten auf einem mobilen Gerät läuft oder oft offline ist, solltest du private Kanäle verwenden.</string>
@@ -388,7 +388,7 @@
     <string name="drawer_menu_contacts">Kontakte</string>
     <string name="drawer_menu_backup">Backup</string>
     <string name="drawer_menu_buy">Bitcoin kaufen</string>
-    <string name="support_contribute_description">Hilf mit BitBanana zu verbessern.</string>
+    <string name="support_contribute_description">Hilf mit ThunderBit zu verbessern.</string>
     <string name="support_issue_description">Du hast einen Fehler gefunden? Lass es uns wissen!</string>
     <string name="support_privacy_description">Uns ist deine Privatsphäre wichtig.</string>
     <string name="support_help_description">Schau dir unsere Dokumentation an.</string>
@@ -428,7 +428,7 @@
     <string name="advanced_channel_details_explanation_local_channel_reserve">Der minimale Betrag, den du im Guthaben des Kanals zurücklegen musst. Du kannst diesen Betrag nicht ausgeben. Das stellt sicher, dass du immer etwas zu verlieren hast, falls du versuchen würdest, deinen Kanalpartner zu betrügen.</string>
     <string name="advanced_channel_details_remote_channel_reserve">Rücklage (Partner)</string>
     <string name="advanced_channel_details_explanation_remote_channel_reserve">Der minimale Betrag, den dein Kanalpartner im Guthaben des Kanals zurücklegen muss. Das stellt sicher, dass dein Kanalpartner immer etwas zu verlieren hat, falls er versuchen würde, dich zu betrügen.</string>
-    <string name="backup_data_create_description">Dieses Backup ist für den Wechsel des Handys gedacht. Es enthält weder die Seed zur Wiederherstellung des On-Chain Guthabens, noch die Channel Backups zur Widerherstellung des Lightning Guthabens. Die Backups zur Wiederherstellung der Guthaben müssen außerhalb von BitBanana erstellt werden.\n\nDieses Backup enthält nur folgende Daten:\n\n- Konfigurationen der Nodes\n- Labels\n- Kontakte\n- App Einstellungen</string>
+    <string name="backup_data_create_description">Dieses Backup ist für den Wechsel des Handys gedacht. Es enthält weder die Seed zur Wiederherstellung des On-Chain Guthabens, noch die Channel Backups zur Widerherstellung des Lightning Guthabens. Die Backups zur Wiederherstellung der Guthaben müssen außerhalb von ThunderBit erstellt werden.\n\nDieses Backup enthält nur folgende Daten:\n\n- Konfigurationen der Nodes\n- Labels\n- Kontakte\n- App Einstellungen</string>
     <string name="backup_data_confirm_description">Ich habe meine Seed und meine Kanäle bereits gesichert und verstehe, dass dieses Backup NICHT dabei hilft Guthaben wiederherzustellen.\n\nIch verstehe, dass dieses Backup trotzdem alle nötige Information enthält, um auf mein Guthaben zuzugreifen wenn der Knoten online ist. Ich verwende deshalb im nächsten Schritt ein sicheres Passwort.</string>
     <string name="backup_data_confirm_headline">Bitte bestätige</string>
     <string name="backup_data_confirm">Ich bestätige</string>
@@ -496,7 +496,7 @@
     <string name="help_dialog_sign_verify">Indem du eine Nachricht mit deinem Knoten signierst, kannst du beweisen, dass du der Eigentümer dieses Knotens bist. Da die Signatur den öffentlichen Schlüssel des Knotens enthält, können andere eine solche signierte Nachricht überprüfen.
 \n
 \nDiese Funktion kann in verschiedenen Szenarien verwendet werden, z. B. zum Nachweis der Identität oder zum Einloggen mit deinem Knoten bei einigen Diensten.</string>
-    <string name="help_dialog_channels">Die Liste der Lightning Channels stellt dein Lightning-Guthaben dar. Lightning-Kanäle sind notwendig, um am Lightning-Netzwerk teilzunehmen, das schnelle und günstige Bitcoin-Zahlungen ermöglicht. \n \nUm On-Chain-Guthaben in Lightning-Guthaben zu \"konvertieren\", musst du einen Kanal öffnen. Um Lightning-Guthaben wieder in On-Chain-Guthaben zu \"konvertieren\", musst du einen bestehenden Kanal schließen. \nBeide Vorgänge, das Öffnen und Schließen von Kanälen, werden durch eine On-Chain-Transaktion erreicht, die Gebühren kostet. Versuche daher, Kanäle so lange wie möglich offen zu halten! \n \nEin einfacher Weg, um mit dem Öffnen von Kanälen zu beginnen, ist die Verwendung von lightningnetwork.plus.</string>
+    <string name="help_dialog_channels">Die Liste der Lightning Channels stellt dein Lightning-Guthaben dar. Lightning-Kanäle sind notwendig, um am Lightning-Netzwerk teilzunehmen, das schnelle und günstige Bitcoin-Zahlungen ermöglicht. \n \nUm On-Chain-Guthaben in Lightning-Guthaben zu \"konvertieren\", musst du einen Kanal öffnen. Um Lightning-Guthaben wieder in On-Chain-Guthaben zu \"konvertieren\", musst du einen bestehenden Kanal schließen. \nBeide Vorgänge, das Öffnen und Schließen von Kanälen, werden durch eine On-Chain-Transaktion erreicht, die Gebühren kostet. Versuche daher, Kanäle so lange wie möglich offen zu halten! \n \nEin einfacher Weg, um mit dem Öffnen von Kanälen zu beginnen, ist die Verwendung von NodeX (L2L).</string>
     <string name="forwarding_volume_description">Im ausgewählten Zeitraum weitergeleitet</string>
     <string name="message_to_sign">Zu signierende Nachricht</string>
     <string name="sign_message">Nachricht signieren</string>
@@ -526,7 +526,7 @@
     <string name="channel_close_type_breach">Vertragsbruch</string>
     <string name="lnurl_payer_data_name">Name</string>
     <string name="lnurl_payer_data_identifier">Lightning Adresse</string>
-    <string name="lnurl_payer_data_not_supported">Diese Zahlung erfordert einen Authentifizierungstyp, der noch nicht von BitBanana unterstützt wird.</string>
+    <string name="lnurl_payer_data_not_supported">Diese Zahlung erfordert einen Authentifizierungstyp, der noch nicht von ThunderBit unterstützt wird.</string>
     <string name="lnurl_payer_data_choose">Wähle aus, welche Daten du senden möchtest:</string>
     <string name="lnurl_payer_data_email">Email</string>
     <string name="lnurl_payer_data_description">Informationen für den Zahlungsempfänger</string>
@@ -592,7 +592,7 @@
     <string name="error_no_permission_to_read_file">Zugriff verweigert: Die Datei kann nicht gelesen werden. Wir empfehlen, die Datei an einen anderen Ort zu verschieben, z. B. in den Ordner \"Downloads\", und von dort aus auf sie zuzugreifen.</string>
     <string name="advanced_channel_details_explanation_local_minHTLC">Der niedrigste Wert, den du bereit bist, auf diesem Kanal in einer einzigen Transaktion weiterzuleiten.</string>
     <string name="you">Du</string>
-    <string name="help_dialog_settings_features">BitBananas Anspruch, auch Experten zu bedienen, bedeutet, dass wir eine Vielzahl von Funktionen anbieten. Wir sind uns jedoch bewusst, dass nicht jeder all diese Funktionen benötigt. Mit unseren anpassbaren Einstellungen hast du die Flexibilität, alle Funktionen auszublenden, die für deine Bedürfnisse nicht relevant sind, um eine maßgeschneiderte und einfache Bedienung zu gewährleisten.</string>
+    <string name="help_dialog_settings_features">ThunderBits Anspruch, auch Experten zu bedienen, bedeutet, dass wir eine Vielzahl von Funktionen anbieten. Wir sind uns jedoch bewusst, dass nicht jeder all diese Funktionen benötigt. Mit unseren anpassbaren Einstellungen hast du die Flexibilität, alle Funktionen auszublenden, die für deine Bedürfnisse nicht relevant sind, um eine maßgeschneiderte und einfache Bedienung zu gewährleisten.</string>
     <string name="error_routing_policy_fee_rate_too_high" comment="Parameters are:  %1$.2f: percent">Gebührensatz zu hoch. Erlaubt sind maximal %1$.2f%%.</string>
     <string name="explanation_timelock_delta">In einer Zahlungsroute legt jeder Zwischenschritt ein bestimmtes Zeitfenster (in Blöcken) fest, innerhalb dessen er die Transaktion erfolgreich abwickeln muss. Andernfalls gilt die Transaktion als gescheitert, weil sie abgelaufen ist. Im Falle von Zahlungsfehlern oder unkooperativem Verhalten ist dieses Zeitfenster von entscheidender Bedeutung, da es den Teilnehmern dieses Schrittes die Möglichkeit gibt, die erforderlichen Maßnahmen zu ergreifen, z. B. die Transaktion kooperativ rückgängig zu machen (Rückabwicklung des HTLC) oder sie unkooperativ auf der Blockchain abzuwickeln.
 \n
@@ -614,12 +614,12 @@
     <string name="stealth_mode_disable">Stealth-Modus deaktivieren:</string>
     <string name="settings_customBlockExplorer_transaction_suffix_description">Bei der Abfrage einer Transaktion im Explorer wird der aufzurufende Link wie folgt lauten:
 \nHost + Suffix für Transaktionen + Transaktions-ID.</string>
-    <string name="settings_hideAllBalances_explanation">Alle Beträge sind jetzt unscharf, und das Gesamtguthaben ist hinter dem BitBanana-Logo versteckt. Tippe einfach auf ein unscharfes Feld oder das BitBanana-Logo, um die Beträge vorübergehend einzublenden.</string>
+    <string name="settings_hideAllBalances_explanation">Alle Beträge sind jetzt unscharf, und das Gesamtguthaben ist hinter dem ThunderBit-Logo versteckt. Tippe einfach auf ein unscharfes Feld oder das ThunderBit-Logo, um die Beträge vorübergehend einzublenden.</string>
     <string name="settings_hideBalanceType_total">Nur Gesamtguthaben</string>
     <string name="settings_custom_block_explorer">Benutzerdefinierter Block-Explorer</string>
-    <string name="stealth_mode_description_calc">BitBanana sieht jetzt aus wie ein Taschenrechner!</string>
+    <string name="stealth_mode_description_calc">ThunderBit sieht jetzt aus wie ein Taschenrechner!</string>
     <string name="stealth_mode_enable_instruction">App schließen</string>
-    <string name="help_dialog_stealth_mode">Nutze den Stealth-Modus, um dein Telefon vor schnellen physischen Durchsuchungen zu schützen, indem du die Illusion erzeugst, dass BitBanana nicht auf deinem Gerät vorhanden ist. Dies wird erreicht, indem das Symbol und der Name deiner App ersetzt werden und eine Täuschungs-App gestartet wird. Beachte jedoch, dass das Symbol und der Name der App nicht in der App-Liste in deinen Systemeinstellungen geändert werden.
+    <string name="help_dialog_stealth_mode">Nutze den Stealth-Modus, um dein Telefon vor schnellen physischen Durchsuchungen zu schützen, indem du die Illusion erzeugst, dass ThunderBit nicht auf deinem Gerät vorhanden ist. Dies wird erreicht, indem das Symbol und der Name deiner App ersetzt werden und eine Täuschungs-App gestartet wird. Beachte jedoch, dass das Symbol und der Name der App nicht in der App-Liste in deinen Systemeinstellungen geändert werden.
 \n
 \nEs ist keine perfekte Lösung, aber sie hilft, die Anwesenheit deiner Bitcoin-Software weniger offensichtlich zu machen.</string>
     <string name="settings_stealth_mode">Stealth-Modus</string>
@@ -694,7 +694,7 @@
     <string name="error_unknown_backend">Unbekannter Backend-Typ.</string>
     <string name="error_input_field_empty">Das %1$s Eingabefeld darf nicht leer sein.</string>
     <string name="error_duplication">Die Duplizierung ist fehlgeschlagen.</string>
-    <string name="help_dialog_node_nickname">Der Name wird nur verwendet, um deine Nodes in BitBanana zu organisieren. Er hat keine anderen Auswirkungen.</string>
+    <string name="help_dialog_node_nickname">Der Name wird nur verwendet, um deine Nodes in ThunderBit zu organisieren. Er hat keine anderen Auswirkungen.</string>
     <string name="name_duplicate">Name des Duplikats</string>
     <string name="name">Name</string>
     <string name="vpn">VPN</string>
@@ -706,7 +706,7 @@
     <string name="vpn_install_vpn_app_hint" comment="Parameters are:  %1$s: appName">Um dieses VPN zu nutzen, musst du zuerst die %1$s-App installieren.</string>
     <string name="vpn_unable_to_start">Ups! Es sieht so aus, als ob das VPN nicht automatisch gestartet werden kann.</string>
     <string name="vpn_unable_to_start_not_installed" comment="Parameters are:  %1$s: appName">Du musst die %1$s-App installieren, um das in deinen Verbindungseinstellungen angegebene VPN zu verwenden.</string>
-    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Du musst BitBanana die Erlaubnis geben, %1$s zu steuern.</string>
+    <string name="vpn_unable_to_start_no_permission" comment="Parameters are:  %1$s: appName">Du musst ThunderBit die Erlaubnis geben, %1$s zu steuern.</string>
     <string name="vpn_change_battery_settings">Batterieeinstellungen ändern</string>
     <string name="connection_state_starting_vpn">VPN wird gestartet…</string>
     <string name="connection_state_disconnecting">Vorhandene Verbindungen werden getrennt…</string>
@@ -738,18 +738,18 @@
     <string name="server_certificate">Host-Zertifikat</string>
     <string name="client_certificate">Client-Zertifikat</string>
     <string name="client_key">Client-Schlüssel</string>
-    <string name="backup_data_backupVersion_too_old">Diese Version wurde mit einer sehr alten Version von BitBanana erstellt. Leider wird sie nicht mehr unterstützt.</string>
+    <string name="backup_data_backupVersion_too_old">Diese Version wurde mit einer sehr alten Version von ThunderBit erstellt. Leider wird sie nicht mehr unterstützt.</string>
     <string name="wallet_load_sate_testing_connection">Verbindung wird getestet…</string>
     <string name="guardian_oldNodeSoftwareVersion">Es ist Zeit für ein Update!
 \n
-\nDer Knoten, mit dem du verbunden bist, verwendet eine veraltete Version von %1$s. Versionen vor %2$s werden von BitBanana nicht mehr unterstützt.</string>
+\nDer Knoten, mit dem du verbunden bist, verwendet eine veraltete Version von %1$s. Versionen vor %2$s werden von ThunderBit nicht mehr unterstützt.</string>
     <string name="guardian_low_onchain_fee" comment="Parameters are:  %1$d: Number of hours. E.g: 7.5">Die aktuelle Gebührenschätzung legt nahe, dass diese Transaktion mit einem Gebührensatz von %1$d sat/vB möglicherweise nie bestätigt wird. Erhöhe die Gebühr, um zu vermeiden, dass die Transaktion für lange Zeit stecken bleibt.
 \n
 \nMöchtest du trotzdem fortfahren?</string>
     <string name="settings_requires_tor_toast">Dafür ist Tor erforderlich. Aktiviere es in den Einstellungen.</string>
     <string name="settings_avatarStyleDisplayValues_0">Gemischt</string>
     <string name="settings_avatarStyleDisplayValues_4">Tiere</string>
-    <string name="error_connection_no_c_lightning_rest_support">Die Verbindung von BitBanana zu Core Lightning über C-Lightning-Rest wird nicht unterstützt. Bitte prüfe, ob dein Knoten clngrpc-Verbindungsdetails bereitstellt und verwende stattdessen diese für die Verbindung.</string>
+    <string name="error_connection_no_c_lightning_rest_support">Die Verbindung von ThunderBit zu Core Lightning über C-Lightning-Rest wird nicht unterstützt. Bitte prüfe, ob dein Knoten clngrpc-Verbindungsdetails bereitstellt und verwende stattdessen diese für die Verbindung.</string>
     <string name="error_connection_clngrpc_invalidConnectString">Ungültige clngrpc-Verbindungsdaten. \nBitte stelle sicher, dass du das folgende Format verwendest: \n \nclngrpc://[ip]:[port]?pubkey=[...]&amp;certs=[...]</string>
     <string name="error_payment_no_route_small_amount">Es wurde keine Route gefunden. Du versuchst, einen Betrag zu senden, der so klein ist, dass viele Kanäle ihn nicht weiterleiten können. Bitte überprüfe die Routing-Einstellungen für deine eigenen Kanäle und passe den MinHTLC-Wert an, falls nötig.</string>
     <string name="error_fee_estimation_requires_tor_toast">Gebührenschätzungen konnten nicht abgefragt werden. Der von dir gewählte Anbieter benötigt tor.</string>
@@ -776,7 +776,7 @@
 \n
 \nDu musst entweder die Zertifikatsüberprüfung in den Verbindungseinstellungen des Knotens deaktivieren oder dein Zertifikat neu erstellen. Stelle sicher, dass der Hostname in der lnd.conf als tlsextradomain eingetragen ist, bevor du es neu erstellst.</string>
     <string name="error_connection_clngrpc_parameterDecodingFailed">Die bereitgestellten Verbindungsdaten für clngrpc sind ungültig, da die Parameter nicht der Spezifikation entsprechen.</string>
-    <string name="error_feature_not_supported_by_backend">Bei Verwendung von %1$s unterstützt BitBanana die folgende Funktion nicht: %2$s</string>
+    <string name="error_feature_not_supported_by_backend">Bei Verwendung von %1$s unterstützt ThunderBit die folgende Funktion nicht: %2$s</string>
     <string name="settings_custom_exchange_rate_provider">Benutzerdefinierter Wechselkursanbieter</string>
     <string name="settings_node_fee_estimates">Intern</string>
     <string name="reactivate">Reaktivieren</string>
@@ -877,7 +877,7 @@
     <string name="settings_currency_none">Keine</string>
     <string name="settings_lockScreenTimeout">Automatische Sperre</string>
     <string name="immediately">Sofort</string>
-    <string name="stealth_mode_explanation_popup">Ab jetzt sieht BitBanana wie ein einfacher Taschenrechner aus. Um auf BitBanana zuzugreifen, verwende diesen Taschenrechner und führe eine Berechnung aus, die 21 ergibt.</string>
+    <string name="stealth_mode_explanation_popup">Ab jetzt sieht ThunderBit wie ein einfacher Taschenrechner aus. Um auf ThunderBit zuzugreifen, verwende diesen Taschenrechner und führe eine Berechnung aus, die 21 ergibt.</string>
     <string name="view_payment_path">Zahlungsweg anzeigen</string>
     <string name="forwarded">Weitergeleitet</string>
     <string name="summary">Zusammenfassung</string>
@@ -889,24 +889,24 @@
     <string name="reset">Zurücksetzen</string>
     <string name="total">Gesamt</string>
     <string name="change">Ändern</string>
-    <string name="help_dialog_utxos_locking">Indem du hier bestimmte UTXOs sperrst, stellst du sicher, dass sie nicht für On-Chain-Transaktionen oder Kanalöffnungen ausgewählt werden. Mit BitBanana gesperrte UTXOs bleiben für 24 Stunden gesperrt, aber du hast die Möglichkeit, sie bei Bedarf manuell zu entsperren.</string>
+    <string name="help_dialog_utxos_locking">Indem du hier bestimmte UTXOs sperrst, stellst du sicher, dass sie nicht für On-Chain-Transaktionen oder Kanalöffnungen ausgewählt werden. Mit ThunderBit gesperrte UTXOs bleiben für 24 Stunden gesperrt, aber du hast die Möglichkeit, sie bei Bedarf manuell zu entsperren.</string>
     <string name="help_dialog_utxos_select">Durch die Auswahl bestimmter UTXOs kannst du deine Privatsphäre verbessern oder in einigen Fällen Gebühren sparen.</string>
     <string name="unlock_utxo">Entsperren</string>
     <string name="locked">Gesperrt</string>
     <string name="utxo_selection">UTXO Auswahl</string>
     <string name="locked_until">Gesperrt bis</string>
     <string name="lock_utxo">Sperren</string>
-    <string name="guardian_release_utxo">Dieser UTXO wurde nicht von dir mit der BitBanana UI gesperrt und ist wahrscheinlich aus einem guten Grund gesperrt. Hebe die Sperrung nur auf, wenn du dir sicher bist, dass es notwendig ist.</string>
+    <string name="guardian_release_utxo">Dieser UTXO wurde nicht von dir mit der ThunderBit UI gesperrt und ist wahrscheinlich aus einem guten Grund gesperrt. Hebe die Sperrung nur auf, wenn du dir sicher bist, dass es notwendig ist.</string>
     <string name="use_all_funds">Gesamtes Guthaben verwenden</string>
-    <string name="help_dialog_allFunds_1">Wenn dieses Kästchen aktiviert ist, verwendet BitBanana dein gesamtes On-Chain-Guthaben.</string>
-    <string name="help_dialog_allFunds_1_utxo_selection">Wenn dieses Kästchen aktiviert ist, wird BitBanana das gesamte Guthaben der von dir gewählten UTXOs ausgeben.</string>
+    <string name="help_dialog_allFunds_1">Wenn dieses Kästchen aktiviert ist, verwendet ThunderBit dein gesamtes On-Chain-Guthaben.</string>
+    <string name="help_dialog_allFunds_1_utxo_selection">Wenn dieses Kästchen aktiviert ist, wird ThunderBit das gesamte Guthaben der von dir gewählten UTXOs ausgeben.</string>
     <string name="use_all_selected_funds">Gesamtes ausgewähltes Guthaben verwenden</string>
     <string name="help_dialog_allFunds_2">Wenn du jedoch offene Kanäle hast, kann ein Teil dieses Guthabens als Notreserve gehalten werden, um einen stabilen Kanalbetrieb zu gewährleisten. Du könntest auch einen Teil dieses Guthabens als Wechselgeld zurückbekommen.</string>
     <string name="error_insufficient_lightning_receive_liquidity" comment="Parameters are:  %1$s: amount">Maximaler Betrag: %1$s\n\nDie Lightning-Liquidität reicht nicht aus. Erhöhe die Empfangskapazität deiner Kanäle um dieses Limit zu erhöhen.</string>
     <string name="logs_no_logs">Keine Logs</string>
     <string name="clear">Löschen</string>
     <string name="copy_all">Alles kopieren</string>
-    <string name="settings_featureLogs_summary">Wenn diese Option aktiviert ist, erfasst BitBanana Logs, die im Abschnitt Logs im Hauptmenü angezeigt werden können. Aktiviere diese Funktion nur, wenn du ein Problem untersuchen willst und die Protokolle einsehen musst.</string>
+    <string name="settings_featureLogs_summary">Wenn diese Option aktiviert ist, erfasst ThunderBit Logs, die im Abschnitt Logs im Hauptmenü angezeigt werden können. Aktiviere diese Funktion nur, wenn du ein Problem untersuchen willst und die Protokolle einsehen musst.</string>
     <string name="logs">Logs</string>
     <string name="guardian_copy_logs">Bitte beachte, dass der kopierte Log sensible Daten enthalten kann. Kontrolliere und lösche alle vertraulichen Informationen, bevor du die Daten an andere weitergibst.</string>
     <string name="error_channel_selection_pending">Du kannst keine Kanäle auswählen, die noch nicht bestätigt sind.</string>
@@ -979,7 +979,7 @@
     <string name="connection_security_info_tls_certificate_issuer">Zertifikatsaussteller</string>
     <string name="info">Info</string>
     <string name="activity_quick_receive_setup">Schnelles Empfangen</string>
-    <string name="help_dialog_quick_receive_setup">Beim Empfang von Bitcoin hast du die Wahl: On-chain, Lightning, BOLT12 und mehr.\nDas ist großartig, aber es kann ein paar Extra-Taps benötigen, nur um deinen Empfangs-QR-Code zu sehen. BitBanana beschleunigt das. Hier kannst du eine Standard-Empfangsmethode auswählen und bist mit einem Fingertipp bereit, während du immer noch die Möglichkeit hast, alles individuell anzupassen.\n\nDu bist nicht sicher, wie du es einrichten sollst? Die Dokumentation unten hilft dir dabei.</string>
+    <string name="help_dialog_quick_receive_setup">Beim Empfang von Bitcoin hast du die Wahl: On-chain, Lightning, BOLT12 und mehr.\nDas ist großartig, aber es kann ein paar Extra-Taps benötigen, nur um deinen Empfangs-QR-Code zu sehen. ThunderBit beschleunigt das. Hier kannst du eine Standard-Empfangsmethode auswählen und bist mit einem Fingertipp bereit, während du immer noch die Möglichkeit hast, alles individuell anzupassen.\n\nDu bist nicht sicher, wie du es einrichten sollst? Die Dokumentation unten hilft dir dabei.</string>
     <string name="quick_receive_info_on_chain_and_bolt12">Diese Methode verwendet die nächste ungenutzte On-Chain-Adresse als Fallback, wenn der Absender keine Zahlungscodes unterstützt.</string>
     <string name="quick_receive_type_on_chain_and_bolt12">On-Chain + Zahlungscode</string>
     <string name="quick_receive_type_on_chain_and_ln_address">On-Chain + Lightning-Adresse</string>
@@ -998,7 +998,7 @@
     <string name="password_changed">Passwort geändert!</string>
     <string name="settings_category_pin_options">PIN-Optionen</string>
     <string name="settings_app_lock">App-Sperre</string>
-    <string name="settings_lockScreenTimeout_description">Zeit bis zur Sperrung von BitBanana, nachdem die Anwendung minimiert wurde.</string>
+    <string name="settings_lockScreenTimeout_description">Zeit bis zur Sperrung von ThunderBit, nachdem die Anwendung minimiert wurde.</string>
     <string name="settings_add_password">Mit Passwort schützen</string>
     <string name="settings_remove_password">Passwort entfernen</string>
     <string name="settings_change_password">Passwort ändern/entfernen</string>
@@ -1007,7 +1007,7 @@
     <string name="settings_app_lock_summary_password_protected">Mit Passwort geschützt</string>
     <string name="settings_featureLabels">Labels</string>
     <string name="settings_featureLabels_summary">Behalte die Übersicht, indem du deine eigenen Notizen zu Transaktionen und anderen Dingen hinzufügst, so dass sie leichter zu verfolgen und zu verstehen sind.</string>
-    <string name="help_dialog_label">Labels ermöglichen es dir, persönliche Notizen hinzuzufügen, um die Übersicht und den Kontext zu erleichtern. Sie werden lokal in BitBanana gespeichert, sind also nur hier sichtbar und erscheinen nicht in anderen Apps, mit denen du auf deinen Node oder deine Wallet zugreifst.</string>
+    <string name="help_dialog_label">Labels ermöglichen es dir, persönliche Notizen hinzuzufügen, um die Übersicht und den Kontext zu erleichtern. Sie werden lokal in ThunderBit gespeichert, sind also nur hier sichtbar und erscheinen nicht in anderen Apps, mit denen du auf deinen Node oder deine Wallet zugreifst.</string>
     <string name="use_biometrics">Biometrie verwenden</string>
     <string name="unlock_app">Entsperren</string>
     <string name="label_add">Label hinzufügen</string>
@@ -1038,7 +1038,7 @@
     <string name="settings_remove_emergency_password">Notfallpasswort entfernen</string>
     <string name="error_pin_and_emergency_pin_equal">Deine PIN und die Notfall-PIN müssen sich unterscheiden.</string>
     <string name="error_password_and_emergency_password_equal">Dein Passwort und das Notfallpasswort müssen sich unterscheiden.</string>
-    <string name="help_dialog_emergency_pin_password">Ein Notfallpasswort oder eine Notfall-PIN ist für Situationen gedacht, in denen du von jemandem gezwungen wirst, deine Wallet zu entsperren. Wenn du dieses Notfallpasswort oder diese Notfall-PIN anstelle deines regulären Passworts oder deiner regulären PIN eingibst, wird BitBanana scheinbar normal entsperrt, während im Hintergrund zusätzliche Schutzmaßnahmen ausgeführt werden. Je nach gewähltem Notfallmodus können dabei alle deine Verbindungen gelöscht oder nur eine Wallet mit einem kleinen Guthaben angezeigt werden. Details zur sicheren Einrichtung und Nutzung dieser Funktion findest du in der Dokumentation.</string>
+    <string name="help_dialog_emergency_pin_password">Ein Notfallpasswort oder eine Notfall-PIN ist für Situationen gedacht, in denen du von jemandem gezwungen wirst, deine Wallet zu entsperren. Wenn du dieses Notfallpasswort oder diese Notfall-PIN anstelle deines regulären Passworts oder deiner regulären PIN eingibst, wird ThunderBit scheinbar normal entsperrt, während im Hintergrund zusätzliche Schutzmaßnahmen ausgeführt werden. Je nach gewähltem Notfallmodus können dabei alle deine Verbindungen gelöscht oder nur eine Wallet mit einem kleinen Guthaben angezeigt werden. Details zur sicheren Einrichtung und Nutzung dieser Funktion findest du in der Dokumentation.</string>
     <string name="lnurl_pay_received_invalid_payment_request_different_amount" comment="Parameters are:  %1$s = name of service (host)">%1$s hat eine ungültige Zahlungsaufforderung gesendet. Du wolltest %2$d msat senden, aber der Betrag der Zahlungsaufforderung beträgt %3$d msat.</string>
     <string name="pulling_payment_data">Zahlungsdaten werden abgerufen…</string>
     <string name="allow">Zulassen</string>
@@ -1051,7 +1051,7 @@
     <string name="transaction_filter_unpaid_requests">Unbezahlte Anfragen</string>
     <string name="error_nwc_min_android_version">Android 11 oder höher ist erforderlich, um Nostr Wallet Connect zu verwenden.</string>
     <string name="notification_permission_rationale_title">Benachrichtigungen zulassen</string>
-    <string name="notification_permission_rationale">Um deine Verbindung beim Wechseln zwischen Apps stabil zu halten, führt BitBanana nach dem Minimieren der App einen Hintergrunddienst aus. Android verlangt dafür eine Benachrichtigung, damit der Dienst funktioniert. Wenn du Benachrichtigungen aktivierst, bleibt die Verbindung noch einige Minuten im Hintergrund bestehen.</string>
+    <string name="notification_permission_rationale">Um deine Verbindung beim Wechseln zwischen Apps stabil zu halten, führt ThunderBit nach dem Minimieren der App einen Hintergrunddienst aus. Android verlangt dafür eine Benachrichtigung, damit der Dienst funktioniert. Wenn du Benachrichtigungen aktivierst, bleibt die Verbindung noch einige Minuten im Hintergrund bestehen.</string>
     <string name="notification_permission_rationale_cancelled">Wenn du keine Benachrichtigungen zulässt, verliert die App die Verbindung, wenn sie minimiert wird. Bitte erwäge, Benachrichtigungen zuzulassen.</string>
     <string name="keep_alive_notification_title">Aktive Verbindung</string>
     <string name="keep_alive_notification_description">Deine Verbindung ist noch aktiv.</string>
@@ -1066,8 +1066,8 @@
     <string name="error_btcpay_config_requires_tor">Die Konfiguration konnte nicht vom BTCPay-Server abgerufen werden. Der Server verwendet eine Tor-Adresse (.onion), die nur über Tor erreichbar ist. Bitte aktiviere Tor in den Einstellungen und versuche es erneut.</string>
     <string name="error_connection_unencrypted_refused" comment="Parameters are:  %1$s: hostname/address">Unverschlüsselte Verbindung abgelehnt.\n\n%1$s nutzt http://, wodurch dein Passwort und deine Zugriffstoken unverschlüsselt über das Internet gesendet würden.\n\nBitte nutze https://, eine Tor-Adresse (.onion) oder stelle eine Verbindung über dein lokales Netzwerk oder ein VPN her.</string>
     <string name="biometric_unlock_disabled_biometrics_changed">Die biometrischen Daten deines Geräts haben sich geändert (z. B. wurde ein neuer Fingerabdruck hinzugefügt). Zu deiner Sicherheit wurde die biometrische Entsperrung deaktiviert.\n\nBitte entsperre das Gerät mit deiner PIN oder deinem Passwort und aktiviere die biometrische Authentifizierung in den Einstellungen der App-Sperre erneut.</string>
-    <string name="lnurl_insecure_connection" comment="Parameters:  %1$s: Host name of the service">%1$s nutzt eine unverschlüsselte Verbindung (http). Zu deinem Schutz stellt BitBanana nur Verbindungen zu LNURL-Diensten her, die https oder Tor (.onion) verwenden.</string>
-    <string name="lnurl_pay_success_url_not_allowed">BitBanana öffnet diese URL nicht, da sie keine sichere Verbindung verwendet oder zu einer anderen Website führt als dem Dienst, für den du bezahlt hast. Öffne sie nur, wenn du ihr vertraust.</string>
+    <string name="lnurl_insecure_connection" comment="Parameters:  %1$s: Host name of the service">%1$s nutzt eine unverschlüsselte Verbindung (http). Zu deinem Schutz stellt ThunderBit nur Verbindungen zu LNURL-Diensten her, die https oder Tor (.onion) verwenden.</string>
+    <string name="lnurl_pay_success_url_not_allowed">ThunderBit öffnet diese URL nicht, da sie keine sichere Verbindung verwendet oder zu einer anderen Website führt als dem Dienst, für den du bezahlt hast. Öffne sie nur, wenn du ihr vertraust.</string>
     <string name="sign_message_lnurl_auth_phrase_refused">Diese Nachricht kann nicht signiert werden. Eine Signatur würde den Zugriff auf alle Konten ermöglichen, bei denen du dich mit LNURL-Auth anmeldest. Wer dich gebeten hat, die Nachricht zu signieren, versucht höchstwahrscheinlich, deine Identität zu stehlen.</string>
     <string name="error_connection_node_starting">Dein Knoten wird gerade noch gestartet und akzeptiert noch keine Verbindungen.\n\nDas kann eine Weile dauern, zum Beispiel nach einem Update deines Knotens. Bitte versuche es später erneut.</string>
     <string name="wallet_load_state_waiting_for_node_start">Warten auf den Start des Knotens…</string>

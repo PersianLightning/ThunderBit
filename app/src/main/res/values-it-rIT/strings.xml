@@ -19,7 +19,7 @@
     <string name="today">Oggi</string>
     <string name="yesterday">Ieri</string>
     <string name="fee">Tassa</string>
-    <string name="confirmExit">Vuoi davvero uscire da BitBanana?</string>
+    <string name="confirmExit">Vuoi davvero uscire da ThunderBit?</string>
     <string name="or">o</string>
     <string name="max_amount">Importo Massimo:</string>
     <string name="min_amount">Importo Minimo:</string>
@@ -114,7 +114,7 @@
     <string name="channel_visibility_private">privato</string>
     <string name="channel_visibility_public">pubblico</string>
     <string name="channel_visibility">Visibilità</string>
-    <string name="setup_connect_heading">Come vuoi usare BitBanana?</string>
+    <string name="setup_connect_heading">Come vuoi usare ThunderBit?</string>
     <string name="setup_connect_local_description">Crea un portafoglio su questo telefono.</string>
     <string name="setup_connect_local_button">Crea Portafoglio</string>
     <string name="setup_connect_remote_description">Controllo remoto del tuo nodo.</string>
@@ -140,7 +140,7 @@
     <string name="guardian_copyToClipboard_lightning">Copiando questo dato negli appunti, alcune app (anche malevoli) potrebbero accedervi e modificarlo.\n\nPer essere certi che non sia stato modificato, confronta la fine con:\n\n%1$s\n</string>
     <string name="guardian_pasteFromClipboard">Controlla sempre le ultime 3 o 5 cifre quando incolli dagli appunti. Un\'app dannosa potrebbe aver modificato l\'indirizzo in background senza che te ne accorgessi.</string>
     <string name="guardian_disableScrambledPin">Se non rimescoli, è molto semplice intuire il tuo PIN semplicemente guardando i movimenti delle tue dita.</string>
-    <string name="guardian_disableScreenProtection">Consentendo la registrazione dello schermo, software malevoli potrebbero essere in grado di registrare un video o effettuare screenshot mentre utilizzi BitBanana. Raccomandiamo di disattivarlo solo mentre vuoi registrare un video o effettuare uno screenshot.</string>
+    <string name="guardian_disableScreenProtection">Consentendo la registrazione dello schermo, software malevoli potrebbero essere in grado di registrare un video o effettuare screenshot mentre utilizzi ThunderBit. Raccomandiamo di disattivarlo solo mentre vuoi registrare un video o effettuare uno screenshot.</string>
     <string name="guardian_highOnChainFee" comment="Parameters are:  %1$s%%: % of transaction value. E.g: 13.2%">Stai per pagare %1$s%% in tasse di network.\n\nSoluzioni possibili:\n\n- prova un pagamento lightning\n- seleziona tasse minori, attendi di più\n- prova di nuovo più tardi\n- effettua una transazione maggiore\n\nVuoi continuare comunque?</string>
     <string name="guardian_oldExchangeRate" comment="Parameters are:  %1$s: Number of hours. E.g: 7.5">Hai richiesto un importo in valuta fiat, ma i dati sul tasso di cambio non sono aggiornati (recuperate %1$s ore fa).\nAssicurati di essere connesso ad internet o considera di richiedere direttamente in Bitcoin.\n\nVuoi continuare comunque?</string>
     <string name="guardian_remoteConnect">Sei sicuro di voler connetterti a \n\n%1$s\n\n Controlla attentamente il nome host.</string>
@@ -152,19 +152,19 @@
     <string name="settings_currency">Unità Secondaria</string>
     <string name="settings_language">Lingua</string>
     <string name="settings_scan_clipboard">Controlla negli appunti</string>
-    <string name="settings_scan_clipboard_summary">Controlla automaticamente gli appunti per i dati che BitBanana può gestire.</string>
+    <string name="settings_scan_clipboard_summary">Controlla automaticamente gli appunti per i dati che ThunderBit può gestire.</string>
     <string name="settings_hapticPin">PIN con Feedback Aptico</string>
     <string name="settings_systemLanguage">Lingua di sistema</string>
     <string name="settings_manageChannels">Gestisci Canali Lightning</string>
     <string name="settings_scramblePin">Rimescola Schermata PIN</string>
     <string name="settings_preventScreenRecording">Previeni Registrazione Schermo</string>
-    <string name="settings_hideTotalBalance_explanation">Quando è attivo, fai tap sul logo BitBanana nella home per mostrare il tuo bilancio.</string>
+    <string name="settings_hideTotalBalance_explanation">Quando è attivo, fai tap sul logo ThunderBit nella home per mostrare il tuo bilancio.</string>
     <string name="settings_resetSecurityWarnings">Ripristina Avvisi di Sicurezza</string>
     <string name="settings_help">Serve aiuto?</string>
     <string name="settings_reportIssue">Segnala un Problema</string>
-    <string name="settings_about">Riguardo BitBanana</string>
+    <string name="settings_about">Riguardo ThunderBit</string>
     <string name="settings_advanced_settings">Impostazioni Avanzate</string>
-    <string name="settings_restartRequired">BitBanana verrà riavviato per apportare queste modifiche. Vuoi continuare?</string>
+    <string name="settings_restartRequired">ThunderBit verrà riavviato per apportare queste modifiche. Vuoi continuare?</string>
     <string name="settings_enableBiometrics">Abilita autenticazione biometrica</string>
     <string name="settings_changePin">Cambia/Rimuovi PIN</string>
     <string name="settings_addPin">Proteggi con PIN</string>
@@ -183,7 +183,7 @@
     <string name="error_useTestnetRequest">Sei connesso alla TESTNET. Utilizza indirizzi TESTNET o richieste di pagamento.</string>
     <string name="error_useMainnetRequest">Sei connesso alla MAINNET. Utilizza indirizzi MAINNET o richieste di pagamento.</string>
     <string name="error_useRegtestRequest">Sei connesso al network REGTEST. Si prega di utilizzare REGTEST indirizzi o richieste di pagamento.</string>
-    <string name="error_cameraPermissionRequired">Per scansionare codici QR devi abilitare BitBanana ad utilizzare la fotocamera.</string>
+    <string name="error_cameraPermissionRequired">Per scansionare codici QR devi abilitare ThunderBit ad utilizzare la fotocamera.</string>
     <string name="error_emptyClipboardPayment">I tuoi appunti non contengono dati di pagamento.</string>
     <string name="error_emptyClipboardConnect">I tuoi appunti non contengono dati di connessione.</string>
     <string name="error_qr_code_result_null">Impossibile scansionare il codice QR, prova di nuovo.</string>
@@ -305,7 +305,7 @@
 \n
 \nBuono per grandi transazioni.
 \nUsalo quando Lightning non è possibile.</string>
-    <string name="help_dialog_scanGeneric">Tutto è permesso qui.\nBasta scansionare un QR-Code e BitBanana determinerà automaticamente quale azione intraprendere in base ai dati.</string>
+    <string name="help_dialog_scanGeneric">Tutto è permesso qui.\nBasta scansionare un QR-Code e ThunderBit determinerà automaticamente quale azione intraprendere in base ai dati.</string>
     <string name="help_dialog_identity">Questaè la tua identità sulla rete lightning.\n\nQuando tocchi l\' immagine del tuo avatar, rivelerai un QR-Code.\nAltri possono scansionare quel codice e aggiungerti ai loro contatti, aprire canali con il tuo o inviarti denaro.\n\nQuesto avatar è unico.\n È stato generato automaticamente in base alla tua chiave pubblica e non può essere modificato.</string>
     <string name="delete">Elimina</string>
     <string name="rename">Rinominare</string>
@@ -334,7 +334,7 @@
     <string name="drawer_menu_channels">Canali</string>
     <string name="drawer_menu_contacts">Contatti</string>
     <string name="drawer_menu_buy">Compra Bitcoin</string>
-    <string name="support_contribute_description">Aiuta a migliorare BitBanana.</string>
+    <string name="support_contribute_description">Aiuta a migliorare ThunderBit.</string>
     <string name="support_issue_description">Hai trovato un bug? faccelo sapere!</string>
     <string name="support_privacy_description">A noi ci importa della tua privacy.</string>
     <string name="support_help_description">Visita la nostra documentazione.</string>

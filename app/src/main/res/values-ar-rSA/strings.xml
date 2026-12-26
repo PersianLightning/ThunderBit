@@ -24,7 +24,7 @@
     <string name="today">اليوم</string>
     <string name="yesterday">الأمس</string>
     <string name="fee">الرسوم</string>
-    <string name="confirmExit">هل تريد حقًا إغلاق BitBanana؟</string>
+    <string name="confirmExit">هل تريد حقًا إغلاق ThunderBit؟</string>
     <string name="or">أو</string>
     <string name="max_amount">الحد الأقصى للمبلغ:</string>
     <string name="retry">إعادة المحاولة</string>
@@ -98,7 +98,7 @@
     <string name="guardian_Title">انتباه</string>
     <string name="guardian_reset">جميع التحذيرات الأمنية مفعلة مرة أخرى.</string>
     <string name="guardian_disableScrambledPin">إذا لم يتم الخلط، فمن السهل تخمين رقم المرور السري \"PIN\" الخاص بك فقط من خلال مشاهدة حركات إصبعك.</string>
-    <string name="guardian_disableScreenProtection">إذا سمحت بتسجيل الشاشة، فقد تتمكن البرامج الضارة من تسجيل مقطع فيديو أو التقاط لقطات أثناء استخدام BitBanana. نوصي بإلغاء تنشيط هذا فقط بينما تريد تسجيل مقطع فيديو أو التقاط لقطة شاشة.</string>
+    <string name="guardian_disableScreenProtection">إذا سمحت بتسجيل الشاشة، فقد تتمكن البرامج الضارة من تسجيل مقطع فيديو أو التقاط لقطات أثناء استخدام ThunderBit. نوصي بإلغاء تنشيط هذا فقط بينما تريد تسجيل مقطع فيديو أو التقاط لقطة شاشة.</string>
     <string name="settings_category_general">عام</string>
     <string name="settings_category_security">حماية</string>
     <string name="settings_category_help">مساعدة</string>

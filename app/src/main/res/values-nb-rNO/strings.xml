@@ -27,7 +27,7 @@
     <string name="coming_soon">Kommer snart …</string>
     <string name="offline">frakoblet</string>
     <string name="today">I dag</string>
-    <string name="confirmExit">Avslutt BitBanana\?</string>
+    <string name="confirmExit">Avslutt ThunderBit\?</string>
     <string name="max_amount">Maksimalt beløp:</string>
     <string name="loading">Laster inn …</string>
     <string name="expiry">Utløp</string>
@@ -134,7 +134,7 @@
     <string name="drawer_menu_nodes">Noder</string>
     <string name="support_help_description">Besøk dokumentasjonen vår.</string>
     <string name="support_privacy_description">Vi bryr oss om ditt personvern.</string>
-    <string name="support_contribute_description">Hjelp til å forbedre BitBanana.</string>
+    <string name="support_contribute_description">Hjelp til å forbedre ThunderBit.</string>
     <string name="drawer_menu_category_app">Program</string>
     <string name="drawer_menu_category_current_node">Nåværende node</string>
     <string name="drawer_menu_buy">Kjøp bitcoin</string>

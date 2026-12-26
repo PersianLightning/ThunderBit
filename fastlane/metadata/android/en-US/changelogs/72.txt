@@ -1,3 +1,0 @@
-- Link to new documentation
-- Bug fixes
-- Updated Translations

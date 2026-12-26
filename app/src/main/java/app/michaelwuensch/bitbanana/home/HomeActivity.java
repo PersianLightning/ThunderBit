@@ -183,7 +183,7 @@ public class HomeActivity extends BaseAppCompatActivity implements LifecycleObse
             }
         });
         TextView appVersion = findViewById(R.id.appVersion);
-        String appVersionString = "BitBanana version:  " + BuildConfig.VERSION_NAME + ", build: " + BuildConfig.VERSION_CODE;
+        String appVersionString = "ThunderBit version:  " + BuildConfig.VERSION_NAME + ", build: " + BuildConfig.VERSION_CODE;
         appVersion.setText(appVersionString);
         updateDrawerBackendVersion();
 
@@ -330,7 +330,7 @@ public class HomeActivity extends BaseAppCompatActivity implements LifecycleObse
     // This function gets called when app is moved to foreground.
     @OnLifecycleEvent(Lifecycle.Event.ON_START)
     public void onMoveToForeground() {
-        BBLog.d(LOG_TAG, "BitBanana moved to foreground");
+        BBLog.d(LOG_TAG, "ThunderBit moved to foreground");
         App.getAppContext().getBackgroundCloseHandler().removeCallbacksAndMessages(null);
 
         // Test if lock screen should be shown. If no HomeActivity exists, App does this instead (see App.onActivityStarted).
@@ -374,7 +374,7 @@ public class HomeActivity extends BaseAppCompatActivity implements LifecycleObse
     // This function gets called when app is moved to background.
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
     public void onMoveToBackground() {
-        BBLog.d(LOG_TAG, "BitBanana moved to background");
+        BBLog.d(LOG_TAG, "ThunderBit moved to background");
 
         // The app lock timeout is started in App, as this lifecycle event is not reliable for it (see App.onActivityStopped).
 

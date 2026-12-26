@@ -1,167 +1,41 @@
-# BitBanana
+# ThunderBit
 
-![Screenshot of BitBanana app](docs/media/screenshot.png)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub Release](https://badgen.net/github/release/PersianLightning/ThunderBit/?color=yellow)](https://github.com/PersianLightning/ThunderBit/releases/latest)
 
-[![GitHub license](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Translated](https://hosted.weblate.org/widgets/bitbanana/-/svg-badge.svg)](https://hosted.weblate.org/engage/bitbanana/)
-[![GitHub Release](https://badgen.net/github/release/michaelWuensch/BitBanana/?color=yellow)](https://github.com/michaelWuensch/BitBanana/releases/latest)
+**ThunderBit** is an open-source, self-custodial Android remote control for Bitcoin Lightning nodes, maintained by **PersianLightning** ([thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)).
 
-⚡️ Superpowers for you and your bitcoin lightning node! Use and manage your node wherever you are. ⚡️
+ThunderBit is a fork of upstream [BitBanana](https://github.com/michaelWuensch/BitBanana) by Michael Wuensch (which itself forked from Zap Android). All upstream MIT attribution and core node-management capabilities are preserved.
 
-BitBanana is a native android app for node operators focused on user experience and ease of use.
-While it is not a wallet on its own, BitBanana works like a remote control allowing you to use your node as a wallet wherever you go.  
-The app is designed with an educational approach, providing the user with guidance on every aspect of node operation.
+## Key Additions in ThunderBit
 
-BitBanana forked from Zap Android. You can find more information about this on the [Rebranding](docs/REBRANDING.md) page.
+- **XBT & mXBT Display Units**: First-class selectable `XBT` and `mXBT` units alongside `BTC`, `mBTC`, `bit`, and `sat`, with full fiat conversion support.
+- **`mempool.guide` Defaults**: Pre-configured with `https://mempool.guide` as the sole default provider for block explorer, exchange rates (with fractional-rate precision fix), and fee estimation—with full support for **Custom** self-hosted instances and **Internal** node fee estimation.
+- **Core Lightning (CLN) Internal Fee Estimation**: Native on-chain fee estimation via CLN `feerates` (`PERKB`) RPC.
+- **CLN TEOS Watchtower Management**: Manage TEOS `watchtower-plugin` towers directly from ThunderBit using an optional per-node `CLN REST URL` (`clnrest`) and `Rune` (supports `listtowers`, `gettowerinfo`, `registertower`, `pingtower`, `retrytower`, and `abandontower`, over clearnet or Tor `.onion`).
+- **BOLT12 Offer Resilience**: Guards against undecodable BOLT12 offers so a single incompatible offer never blocks wallet load on CLN.
+- **NodeX (L2L) Liquidity Swaps**: Channel help links directly to [NodeX (L2L)](https://nodex.kilombino.com/l2l) for Lightning liquidity swaps.
 
-## Getting started
+## Core Features
 
-Download and install the app from [GitHub](https://github.com/michaelWuensch/BitBanana/releases/latest) or any of the following sources.
+- **Multi-Backend Support**: Core Lightning (gRPC + optional `clnrest` for TEOS), LND (gRPC), Nostr Wallet Connect, and LndHub.
+- **Node & Channel Management**: Manage multiple nodes, peers, channels, routing policies, routing summaries, UTXOs (Coin Control), watchtowers, and BOLT12 offers.
+- **Payments**: On-chain & Lightning send/receive, Lightning Addresses, LNURL (pay, withdraw, auth, channel), Keysend, NFC, transaction filters, and labels.
+- **Security & Privacy**: 100% self-custodial, zero telemetry ([PRIVACY.md](PRIVACY.md)), built-in Tor support, VPN automation, PIN/password lock, emergency PIN/password, Stealth Mode, screen-recording protection, and encrypted backups.
+- **Multi-Language & RTL**: Full right-to-left (RTL) support including Persian (`fa`) and Arabic.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80" width="220">](https://f-droid.org/packages/app.michaelwuensch.bitbanana/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80" width="220">](https://play.google.com/store/apps/details?id=app.michaelwuensch.bitbanana)
-[<img src="https://www.openapk.net/images/openapk-badge.png"
-     alt="Get it on OpenApk"
-     height="80" width="220">](https://www.openapk.net/bitbanana/app.michaelwuensch.bitbanana/)
-[<img src="https://www.androidfreeware.net/images/androidfreeware-badge.png"
-     alt="Get it on Android Freeware"
-     height="80" width="220">](https://www.androidfreeware.net/download-bitbanana-apk.html)
+## Reproducible Builds & F-Droid Readiness
 
-For setup instructions and to get everything up and running, check out our [documentation](https://docs.bitbanana.app/).
+ThunderBit is designed for verifiable, reproducible builds with zero proprietary dependencies and dependency metadata disabled (`dependenciesInfo` off). See [docs/REPRODUCE.md](docs/REPRODUCE.md) and the `reproducible-builds/` directory for verification instructions.
 
-## Features
-**General**
-- [x] Connect to remote lightning nodes/wallets (LND, Core Lightning, Nostr Wallet Connect & LndHub)
-- [x] Explanations and help across the app
-- [x] Available in many languages
-- [x] Full right-to-left (RTL) compatibility for Arabic languages
-- [x] Convenient VPN automation
-- [x] And of course, BitBanana is Bitcoin only!
+## Links & Support
 
-**Node Management**
-- [x] Use your node as a lightning wallet wherever you are
-- [x] Manage multiple nodes
-- [x] Manage peers
-- [x] Manage channels
-- [x] Manage routing fees
-- [x] Routing summary
-- [x] Manage watchtowers
+- **Website**: [https://thunderbit.persianlightning.com](https://thunderbit.persianlightning.com)
+- **Source & Releases**: [https://github.com/PersianLightning/ThunderBit](https://github.com/PersianLightning/ThunderBit)
+- **Bug Reports & Issues**: [https://github.com/PersianLightning/ThunderBit/issues](https://github.com/PersianLightning/ThunderBit/issues)
+- **Privacy Notice**: [PRIVACY.md](PRIVACY.md)
 
-**Wallet**
-- [x] 100% free. The only fees you pay are to the bitcoin network. BitBanana won't charge you a single sat.
-- [x] Send & receive on-chain and off-chain
-- [x] Contacts (with [Avatars](https://github.com/michaelWuensch/avathor-rfc#avathor))
-- [x] Send funds to lightning addresses (email like addresses)
-- [x] Send funds without an invoice (keysend)
-- [x] Bolt 12 support (Core Lightning only)
-- [x] NFC support
-- [x] Transaction filters
-- [x] Label transactions & UTXOs
-- [x] BTC, mBTC, bit & Satoshi units
-- [x] Display payment paths
-- [x] Fiat currency prices
-- [x] Support for SegWit & Taproot
-- [x] Sign/Verify
-- [x] LNURL support (pay, withdraw, auth, channel)
+## License & Attribution
 
-**Security & Privacy**
-- [x] 100% Self-custodial
-- [x] 100% open source code with [reproducible](docs/REPRODUCE.md) releases
-- [x] ZERO data collection
-- [x] Available on F-Droid
-- [x] Coin Control
-- [x] Tor support
-- [x] Password/PIN protected access
-- [x] Emergency password/PIN
-- [x] Scrambled PIN by default
-- [x] Stealth mode (hide app)
-- [x] Hide balances
-- [x] User guardian system (BitBanana warns you when you are about to perform a potentially dangerous or privacy leaking action)
-- [x] Supports self-hosted block explorers
-- [x] Supports self-hosted exchange rate providers
-- [x] Supports self-hosted fee estimation providers
-- [x] Protection against screen recording
-
-
-## Security
-
-If you discover or learn about a potential error, weakness, or threat that can compromise the security of BitBanana, we ask you to keep it confidential and [submit your concern directly to the BitBanana developer](mailto:bitbananasecurity@proton.me?subject=[GitHub]%20BitBanana%20Security).
-
-## Self-custodial
-
-BitBanana is fully self-custodial. When using the app there is absolutely no interaction with any BitBanana team or service. We do not even know you are using our app.
-
-## Get Help
-
-If you are having problems with BitBanana, please report the issue in [GitHub][issues] or on [discord][discord] with screenshots and/or how to reproduce the bug/error.
-
-
-## Code of conduct
-
-If you participate in any communication please follow our [Code of Conduct](docs/CODE_OF_CONDUCT.md).  
-
-In short:   
-Please behave as you would expect others to behave towards you.
-
-
-## Contribute
-
-Hey! Do you like BitBanana? Awesome! We could actually really use your help!
-
-Open source isn't just writing code. You can help BitBanana with any of the following:
-
-- [Donate](https://bitbanana.app/donate)
-- Drop a star on github
-- Share a positive review and rate the app in the [app store](https://play.google.com/store/apps/details?id=app.michaelwuensch.bitbanana)
-- Tell your friends about it
-- [Translate](docs/TRANSLATING.md) the app using Weblate
-- Find and report bugs, [Open an issue][issues]
-- Suggest new features
-- Provide support to fellow users on BitBanana's [discord][discord]
-- Contribute to our documentation
-- Review pull requests
-- Fix bugs, implement new features
-
-If you would like to contribute to the project code, please see the [Contributing Guide](docs/CONTRIBUTING.md)
-
-If you want to setup a testing environment, please see the [Regtest Guide](docs/REGTEST.md)
-
-## Build
-
-If you want to build the app yourself take a look at the [Installation Guide](docs/INSTALL.md)
-
-## Verify/Reproduce
-
-BitBanana is reproducible.  
-You want to verify that the app distributed in the app store is actually built from the source available here on github?  
-See these [reproduce](docs/REPRODUCE.md) instructions.
-
-BitBanana is also one of the rare wallets that has passed WalletScrutiny.com's detailed reproducibility check:
-
-[![BitBanana Badge](https://walletscrutiny.com/images/social/android/app.michaelwuensch.bitbanana.png)](https://walletscrutiny.com/android/app.michaelwuensch.bitbanana/)
-
-
-## Maintainers
-- [Michael Wünsch](https://github.com/michaelWuensch)
-
-##  Acknowledgements
-
-We are incredibly thankful to GitBook and Weblate for supporting our project by providing their services free of charge.
-
-- [GitBook](https://www.gitbook.com/) helps us maintain and share our documentation effectively.
-- [Weblate](https://weblate.org/) makes it easy for our community to contribute translations and keep our project accessible to users worldwide.
-
-Their support is invaluable and greatly appreciated! 🙌
-
-## License
-
-This project is open source under the MIT license, which means you have full access to the source code and can modify it to fit your own needs. See [LICENSE](LICENSE) for more information.
-
-[MIT](LICENSE) © Jack Mallers, Michael Wuensch
-
-[issues]: https://github.com/michaelWuensch/BitBanana/issues
-[discord]: https://discord.gg/Xg85BuTc9A
+ThunderBit is released under the **MIT License** — see [LICENSE](LICENSE).
+Based on [BitBanana](https://github.com/michaelWuensch/BitBanana) (Copyright © 2019–present Michael Wuensch) and Zap Android (Copyright © 2019–present Jack Mallers).
